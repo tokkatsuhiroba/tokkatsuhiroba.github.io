@@ -100,6 +100,18 @@ addEventListener('load', function(){ setTimeout(function(){
     var s = getComputedStyle(e);
     if (s.textOverflow === 'ellipsis' || s.visibility === 'hidden') return;
     if (e.scrollWidth > e.clientWidth + 1) {
+      // 角に重ねた札（position:absolute。こよみの「同じ日に2件」の .hi-kazu）は
+      // 字ではありません。いったん隠して測り直し、それでも出るときだけ数えます
+      // （2026-12-04、12/11 に2件重なって初めて出た見あやまり）。
+      var kakusu = [].filter.call(e.children, function(c){
+        return getComputedStyle(c).position === 'absolute';
+      });
+      if (kakusu.length) {
+        kakusu.forEach(function(c){ c.dataset.hhMae = c.style.display; c.style.display = 'none'; });
+        var deru = e.scrollWidth > e.clientWidth + 1;
+        kakusu.forEach(function(c){ c.style.display = c.dataset.hhMae; delete c.dataset.hhMae; });
+        if (!deru) return;
+      }
       var a = e.closest('[id]');
       deta.push({tag: e.tagName.toLowerCase() + (e.classList.length ? '.' + [].join.call(e.classList, '.') : '') + '（字）',
                  w: e.clientWidth, right: e.scrollWidth, id: a ? a.id : '',
