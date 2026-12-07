@@ -587,6 +587,9 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 .bk-p-view { flex: 1; overflow: auto; position: relative; background: #eef1f5; }
 .bk-p-img { position: relative; margin: 10px; background: #fff; box-shadow: 0 0 0 1px #c9d2df; }
 .bk-p-img img { display: block; width: 100%; height: auto; }
+.bk-mark { animation: bk-pika .45s ease-in-out 0s 4 alternate; }
+@keyframes bk-pika { from { outline-color: var(--ink, #1d3a6b); } to { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .bk-mark { animation: none; } }
 .bk-mark { position: absolute; background: rgba(255, 214, 0, .38); outline: 3px solid #1d3a6b; outline-offset: 1px; border-radius: 2px; }
 .bk-mark-tag { position: absolute; transform: translate(-4px, -100%); background: #1d3a6b; color: #fff; font-size: 13px;
   font-weight: 700; padding: 2px 8px; border-radius: 6px 6px 6px 0; white-space: nowrap; }
@@ -713,7 +716,7 @@ body { font-family: var(--f-hon); color: var(--ink); }
 .bk-bu { color: var(--accent); }
 .bk-p-view { background: var(--men-sora); }
 .bk-p-img { box-shadow: 0 0 0 2px var(--ink); }
-.bk-mark { background: rgba(232, 197, 71, .45); outline-color: var(--ink); }
+.bk-mark { background: rgba(232, 197, 71, .40); outline: 3px solid var(--ink); outline-offset: 2px; }
 .bk-mark-tag { background: var(--shu); color: #fff; font-family: var(--f-maru); }
 .bk-p-quote { background: var(--men-ki); border: 1.5px solid var(--ink); }
 .bk-p-quote::before { color: var(--ink); }
@@ -924,7 +927,7 @@ body { font-family: var(--f-hon); color: var(--ink); }
   <aside class="bk-right" id="bk-panel" aria-label="原文">
     <div class="bk-p-empty" id="bk-empty">
       <p><b>原文の窓</b></p>
-      <p>左の図解やキーワード集で言葉を押すと、ここに答申（案）の原文のページが出ます。印の付いた所が、その言葉の出どころです。</p>
+      <p>左の図解やキーワード集で言葉を押すと、ここに答申（案）の原文のページが出ます。黄色の地と黒い枠の所が、その言葉の出どころです。</p>
       <p>「概要」は2枚のまとめ資料（資料2）、「本文」は答申（案）の本体（資料1-1）です。本文のページ番号は、紙に印刷されている番号です。</p>
     </div>
     <div id="bk-show" hidden style="display:flex;flex-direction:column;height:100%">
@@ -1078,12 +1081,7 @@ body { font-family: var(--f-hon); color: var(--ink); }
       m.style.left = (r[0] * 100) + '%'; m.style.top = (r[1] * 100) + '%';
       m.style.width = (r[2] * 100) + '%'; m.style.height = (r[3] * 100) + '%';
       box.appendChild(m);
-      if (k === 0) {
-        var tg = document.createElement('div');
-        tg.className = 'bk-mark-tag'; tg.textContent = 'ここ';
-        tg.style.left = (r[0] * 100) + '%'; tg.style.top = (r[1] * 100) + '%';
-        box.appendChild(tg);
-      }
+      // 「ここ」の札は原文の字に重なるのでやめた（2026-12-07 スマホで文字被り）。枠を太くし、開いたときに2回だけ点滅させる
     });
     // 印がまん中に来るように動かす
     var r0 = s.rects[0];
