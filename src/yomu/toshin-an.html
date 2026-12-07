@@ -189,14 +189,19 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 .bk-shutten { font-size: 13px; color: #5a6575; line-height: 1.7; margin: 8px 0 0; }
 .bk-title { font-size: 16px; font-weight: 700; color: #1d3a6b; margin-right: auto; }
 .bk-title small { display: block; font-size: 12px; font-weight: 400; color: #5a6575; }
-.bk-tabs { display: flex; gap: 6px; }
+.bk-tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; }
+.bk-tab { white-space: nowrap; padding: 0 10px; flex: none; }
+@media (max-width: 1250px) { .bk-title small { display: none; } .bk-head { gap: 8px; } }
+@media (min-width: 861px) { .bk-head { flex-wrap: nowrap; } .bk-title { min-width: 0; } }
+.bk-pdf { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 1.5px solid #1f6b45; color: #1f6b45; border-radius: 10px; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.bk-pdf:hover { background: #eef6f1; }
 .bk-tab, .bk-btn { min-height: 44px; min-width: 44px; padding: 0 14px; font: inherit; font-size: 15px;
   border: 1.5px solid #1d3a6b; background: #fff; color: #1d3a6b; border-radius: 10px; cursor: pointer; }
 .bk-tab[aria-selected="true"] { background: #1d3a6b; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .bk-btn[aria-pressed="true"] { background: #1d3a6b; color: #fff; }
 .bk-wrap { display: flex; align-items: flex-start; }
 .bk-left { flex: 1 1 56%; min-width: 0; padding: 12px 12px 40px; }
-.bk-right { flex: 0 0 44%; width: 44%; min-width: 0; overflow: hidden; position: sticky; top: 58px; height: calc(100vh - 58px); border-left: 1px solid #c9d2df;
+.bk-right { flex: 0 0 44%; width: 44%; min-width: 0; overflow: hidden; position: sticky; top: var(--bk-hd, 58px); height: calc(100vh - var(--bk-hd, 58px)); border-left: 1px solid #c9d2df;
   display: flex; flex-direction: column; background: #fff; }
 .bk-hint { font-size: 14px; color: #3d4756; margin: 0 0 10px; line-height: 1.6; }
 .bk-hint b { background: #fff3b0; border-bottom: 2px dotted #1d3a6b; padding: 0 2px; font-weight: 700; }
@@ -248,6 +253,55 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 .bk-kakusu .bk-card.bk-mieru p::before { content: none; }
 .bk-none { font-size: 15px; color: #5a6575; }
 [hidden] { display: none !important; }
+/* 覚えた・メモ */
+.bk-card-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.bk-oboe[aria-pressed="true"] { background: #1f6b45; border-color: #1f6b45; color: #fff; }
+.bk-card.bk-oboeta { border-color: #1f6b45; background: #f6faf7; }
+.bk-card.bk-oboeta h3::after { content: "覚えた"; font-size: 12px; font-weight: 700; color: #1f6b45; border: 1.5px solid #1f6b45; border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.bk-memo { width: 100%; box-sizing: border-box; min-height: 64px; font: inherit; font-size: 14px; line-height: 1.6; padding: 6px 8px; border: 1.5px solid #8a96a8; border-radius: 8px; margin-top: 6px; resize: vertical; }
+.bk-memo-lb { font-size: 13px; color: #3d4756; display: block; margin-top: 6px; }
+/* たしかめ */
+.bk-qbox { border: 1.5px solid #c3ccd9; border-radius: 12px; padding: 14px 16px; margin-top: 8px; }
+.bk-qno { font-size: 14px; color: #5a6575; }
+.bk-qtext { font-size: 17px; line-height: 1.8; margin: 6px 0 12px; }
+.bk-qtext .bk-ana { display: inline-block; min-width: 6em; border-bottom: 2px solid #1d3a6b; text-align: center; color: #1d3a6b; font-weight: 700; }
+.bk-qsrc { font-size: 13px; color: #5a6575; }
+.bk-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bk-choice { min-height: 52px; font: inherit; font-size: 15px; text-align: left; padding: 8px 12px; border: 1.5px solid #8a96a8; background: #fff; border-radius: 10px; cursor: pointer; color: #1f2733; }
+.bk-choice.bk-ok { border: 3px solid #1f6b45; background: #eef6f1; }
+.bk-choice.bk-ok::before { content: "正解　"; color: #1f6b45; font-weight: 700; }
+.bk-choice.bk-ng { border: 3px dashed #9a3412; background: #fdf1ea; }
+.bk-choice.bk-ng::before { content: "ちがう　"; color: #9a3412; font-weight: 700; }
+.bk-qafter { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bk-qafter p { flex-basis: 100%; margin: 0; font-size: 14px; line-height: 1.7; }
+/* 歩み */
+@media (min-width: 861px) { .bk-hiroi .bk-right { display: none; } .bk-hiroi .bk-left { max-width: 1100px; margin: 0 auto; } }
+.bk-fig { overflow-x: auto; border: 1px solid #c9d2df; border-radius: 10px; }
+.bk-fig table { border-collapse: collapse; font-size: 13px; min-width: 760px; width: 100%; }
+.bk-fig th, .bk-fig td { border: 1px solid #d5dbe5; padding: 6px 6px; vertical-align: middle; text-align: center; line-height: 1.45; }
+.bk-fig thead th { background: #f4f6fa; color: #1d3a6b; }
+.bk-fig thead th button { font: inherit; font-weight: 700; color: #1d3a6b; background: none; border: 0; min-height: 44px; min-width: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.bk-fig tbody th { background: #f4f6fa; color: #1d3a6b; white-space: nowrap; text-align: left; }
+.bk-fig td.bk-on { background: #edf2f9; color: #1d3a6b; font-weight: 600; }
+.bk-fig td.bk-tsugi { background: #eef6f1; color: #1f6b45; font-weight: 700; border: 2px dashed #1f6b45; }
+.bk-era { border: 1.5px solid #c3ccd9; border-radius: 12px; padding: 10px 14px; margin-top: 10px; scroll-margin-top: 70px; }
+.bk-era.bk-ima { border-color: #1d3a6b; }
+.bk-era.bk-tsugi { border: 2px dashed #1f6b45; background: #f6faf7; }
+.bk-era h3 { margin: 0; font-size: 17px; color: #1d3a6b; }
+.bk-era h3 small { font-size: 13px; color: #5a6575; font-weight: 400; margin-left: 8px; }
+.bk-era .bk-name { font-size: 15px; font-weight: 700; margin: 4px 0; }
+.bk-era ul { margin: 4px 0 6px 1.2em; padding: 0; font-size: 14px; line-height: 1.7; }
+.bk-era .bk-lb { font-size: 13px; color: #1f6b45; font-weight: 700; margin-top: 6px; }
+.bk-era .bk-src { font-size: 12.5px; color: #5a6575; line-height: 1.6; }
+.bk-era .bk-src a { color: #1d3a6b; }
+.bk-tag-ima { font-size: 12px; border: 1.5px solid #1d3a6b; border-radius: 6px; padding: 0 6px; margin-left: 6px; color: #1d3a6b; }
+@media print {
+  .bk-tools, .bk-card .bk-srcs, .bk-card-tools, .bk-hint { display: none !important; }
+  .bk-left { padding: 0; }
+  .bk-card, .bk-era { break-inside: avoid; }
+  .bk-kakusu .bk-card p { background: none !important; color: inherit !important; }
+  .bk-kakusu .bk-card p::before { content: none !important; }
+}
 @media (max-height: 760px) {
   .bk-p-setsu { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; margin: 4px 0 6px; }
   .bk-p-setsu.bk-zen { display: block; }
@@ -272,8 +326,12 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
   <a class="bk-back" href="news.html">← ニュースへ</a><div class="bk-title">答申（案）を原文で読む<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></div>
   <div class="bk-tabs" role="tablist">
     <button class="bk-tab" role="tab" id="bk-t1" aria-selected="true" aria-controls="bk-v1">図解で読む</button>
+    
     <button class="bk-tab" role="tab" id="bk-t2" aria-selected="false" aria-controls="bk-v2">キーワード集</button>
+    <button class="bk-tab" role="tab" id="bk-t3" aria-selected="false" aria-controls="bk-v3">たしかめ</button>
+    <button class="bk-tab" role="tab" id="bk-t4" aria-selected="false" aria-controls="bk-v4">特活の歩み</button>
   </div>
+  <a class="bk-pdf" href="downloads/chukyoshin-20261207-toshin-an.pdf" download>PDFで保存</a>
 </header>
 <div class="bk-wrap">
   <main class="bk-left">
@@ -330,7 +388,25 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
         <button class="bk-btn" id="bk-kakusu" aria-pressed="false">説明をかくす</button>
       </div>
       <p class="bk-hint">「説明をかくす」にすると、言葉だけが出ます。自分で説明できるか試して、カードを押すと答えが出ます。</p>
+      <div class="bk-tools">
+        <button class="bk-btn" id="bk-mada" aria-pressed="false">まだ覚えていない言葉だけ</button>
+      </div>
       <div id="bk-list"></div>
+    </section>
+    
+    <section id="bk-v3" role="tabpanel" aria-labelledby="bk-t3" hidden>
+      <p class="bk-hint">キーワード集の言葉から10問。原文の一文の中で伏せた言葉や、説明に合う言葉を選びます。答えたら「原文で見る」で、その場所を確かめられます。</p>
+      <div class="bk-tools">
+        <button class="bk-btn" id="bk-q-start">10問はじめる</button>
+        <button class="bk-btn" id="bk-q-mada">まだ覚えていない言葉から</button>
+      </div>
+      <div id="bk-quiz"></div>
+    </section>
+    <section id="bk-v4" role="tabpanel" aria-labelledby="bk-t4" hidden>
+      <p class="bk-hint">特別活動は、学習指導要領が変わるたびに名前や中身が変わってきました。表のます目や年を押すと、その時代のくわしい説明に飛びます。いちばん下が今回の答申（案）です。</p>
+      <div id="bk-ayumi-fig"></div>
+      <div id="bk-ayumi"></div>
+      <p class="bk-shutten" id="bk-ayumi-moto"></p>
     </section>
   </main>
   <aside class="bk-right" id="bk-panel" aria-label="原文">
@@ -361,6 +437,7 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 <script>
 (function () {
   var K = [{"id": "kajitori", "bu": "めざす姿", "go": "自らの人生を舵取りする力", "yomi": "みずからのじんせいをかじとりするちから", "setsu": "これからの子供が身に付けたい力の1つめ。「好き」を育み「得意」を伸ばしながら、自分の生き方を自分で決めていく力。", "src": [{"doc": "g", "p": 1, "find": "自らの人生を舵取りすることができる", "img": "downloads/toshin-an-gaiyo-p1.webp", "rects": [[0.0854, 0.5374, 0.2533, 0.0323]], "ratio": 0.6923}, {"doc": "h", "p": 9, "find": "「自らの人生を舵取りすることがで", "img": "downloads/toshin-an-honbun-p9.webp", "rects": [[0.6551, 0.6124, 0.1988, 0.0263]], "ratio": 0.6923}], "kakeru": ["舵取りする力"]}, {"id": "tsukurite", "bu": "めざす姿", "go": "民主的で持続可能な社会の創り手", "yomi": "みんしゅてきでじぞくかのうなしゃかいのつくりて", "setsu": "もう1つの目標。当事者意識をもって自分の意見をつくり、多様な他者と「対話と合意」ができる人。特活とつながりがいちばん深い。", "src": [{"doc": "g", "p": 1, "find": "民主的で持続可能な社会の創り手", "img": "downloads/toshin-an-gaiyo-p1.webp", "rects": [[0.0879, 0.5762, 0.2449, 0.0314]], "ratio": 0.6923}], "kakeru": ["社会の創り手"]}, {"id": "ryorin", "bu": "めざす姿", "go": "両輪", "yomi": "りょうりん", "setsu": "「好き・得意を伸ばす」と「対話と合意ができる」の2つを、どちらかではなく両方そろえて進めるという考え方。", "src": [{"doc": "g", "p": 1, "find": "特に重視すべき「両輪」", "img": "downloads/toshin-an-gaiyo-p1.webp", "rects": [[0.1689, 0.6416, 0.1068, 0.0197]], "ratio": 0.6923}, {"doc": "h", "p": 9, "find": "の両輪の必要性・関係性", "img": "downloads/toshin-an-honbun-p9.webp", "rects": [[0.8166, 0.5213, 0.1594, 0.0263]], "ratio": 0.6923}], "kakeru": ["両輪"]}, {"id": "taiwagoi", "bu": "めざす姿", "go": "対話と合意", "yomi": "たいわとごうい", "setsu": "社会の分断や格差が言われる中で、学校を「民主的で公正な社会の基盤」にするための中心の言葉。校則を含む学校生活の課題を話し合い、納得解・暫定解を生む。", "src": [{"doc": "g", "p": 1, "find": "対話と合意ができる力を育んでいく", "img": "downloads/toshin-an-gaiyo-p1.webp", "rects": [[0.7646, 0.7026, 0.1822, 0.0231]], "ratio": 0.6923}, {"doc": "h", "p": 10, "find": "校則を含む学校生活の課題を議論し、納得解や暫定解を生み出すことを重視", "img": "downloads/toshin-an-honbun-p10.webp", "rects": [[0.6466, 0.7309, 0.3441, 0.0263], [0.4851, 0.7576, 0.1317, 0.0263]], "ratio": 0.6923}], "kakeru": ["対話と合意"]}, {"id": "togoteki", "bu": "学習指導要領の形", "go": "統合的な理解・総合的な発揮", "yomi": "とうごうてきなりかい・そうごうてきなはっき", "setsu": "各教科の本質をつかむための言葉。ばらばらの知識が結びついて分かった状態（統合的な理解）と、考える力を組み合わせて使える状態（総合的な発揮）を、学習指導要領に示す。", "src": [{"doc": "g", "p": 2, "find": "「知識及び技能に関する統合的な理解」「思考力、判", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.1885, 0.0868, 0.3031, 0.0259]], "ratio": 0.6923}], "kakeru": ["統合的な理解"]}, {"id": "hyokeishiki", "bu": "学習指導要領の形", "go": "構造化・表形式化", "yomi": "こうぞうか・ひょうけいしきか", "setsu": "学習指導要領を、知識と考える力を並べた「表」の形で示し、学びの深まりを見えるようにする。", "src": [{"doc": "g", "p": 2, "find": "「深い学び」を可視化する構造化・表形式化", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.0286, 0.0624, 0.2517, 0.0242]], "ratio": 0.6923}], "kakeru": []}, {"id": "digital", "bu": "学習指導要領の形", "go": "デジタル学習指導要領", "yomi": "でじたるがくしゅうしどうようりょう", "setsu": "学習指導要領をデジタルにして、忙しい中でも、見たい形ですぐ探せるようにする。", "src": [{"doc": "g", "p": 2, "find": "「デジタル学習指導要領」によるUIの刷新", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.0286, 0.2031, 0.24, 0.0242]], "ratio": 0.6923}], "kakeru": ["デジタルで見られる"]}, {"id": "yonyoso", "bu": "学習指導要領の形", "go": "「学びに向かう力」の4つの要素", "yomi": "まなびにむかうちからのよっつのようそ", "setsu": "①初発の思考や行動を起こす力・好奇心 ②学びの主体的な調整 ③他者との対話や協働 ④学びを方向付ける人間性。特活は③と相性がよいと整理された。", "src": [{"doc": "g", "p": 2, "find": "要素を４つ（※）に整理", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.1132, 0.3347, 0.1352, 0.0242]], "ratio": 0.6923}, {"doc": "h", "p": 352, "find": "特活は「他者との対話や協働」を育んでいくことに親和的な特質", "img": "downloads/toshin-an-honbun-p352.webp", "rects": [[0.2476, 0.6683, 0.2517, 0.0263], [0.0455, 0.695, 0.1303, 0.0263]], "ratio": 0.6923}], "kakeru": ["学びに向かう力"]}, {"id": "chosei", "bu": "時数と余白", "go": "調整授業時数制度", "yomi": "ちょうせいじゅぎょうじすうせいど", "setsu": "対象の教科等で、標準より最大15％少ない時数で教育課程を組めるしくみ。生まれた時間は、ほかの教科等への上乗せや「裁量的な時間」に回せる。", "src": [{"doc": "g", "p": 2, "find": "「調整授業時数制度」を創設", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.6532, 0.0999, 0.1667, 0.0259]], "ratio": 0.6923}, {"doc": "h", "p": 31, "find": "義務教育段階における「調整授業時数制度」の創設等", "img": "downloads/toshin-an-honbun-p31.webp", "rects": [[0.075, 0.0436, 0.3938, 0.0349], [0.0681, 0.0792, 0.0614, 0.0349]], "ratio": 0.6923}], "kakeru": ["調整授業時数制度", "調整授業時数"]}, {"id": "sairyo", "bu": "時数と余白", "go": "裁量的な時間（学習枠・研究・研修等枠）", "yomi": "さいりょうてきなじかん", "setsu": "調整授業時数で生まれた時間の使い道。子供向けの「学習枠」（最大70コマ＝週2コマ）と、先生の研究・研修などの「研究・研修等枠」（最大35コマ＝週1コマ）がある。", "src": [{"doc": "g", "p": 2, "find": "学習枠、最大70コマ", "img": "downloads/toshin-an-gaiyo-p2.webp", "rects": [[0.7578, 0.1773, 0.0966, 0.0197]], "ratio": 0.6923}, {"doc": "h", "p": 33, "find": "裁量的な時間（学習枠）については", "img": "downloads/toshin-an-honbun-p33.webp", "rects": [[0.0462, 0.1423, 0.2291, 0.0281]], "ratio": 0.6923}], "kakeru": ["裁量的な時間"]}, {"id": "tokkatsu_jisu", "bu": "時数と余白", "go": "特活の時数には上乗せできない", "yomi": "とっかつのじすう", "setsu": "調整授業時数は、標準授業時数の決まりがある教科等の間での移しかえ。だから、学校行事・クラブ活動・児童会（生徒会）活動の時数の上乗せには使えない。", "src": [{"doc": "h", "p": 32, "find": "標準授業時数の定めのない特別活動の学校行事・クラブ活動・生徒会活動等に係る時数の上乗せに充てることはできない", "img": "downloads/toshin-an-honbun-p32.webp", "rects": [[0.2579, 0.8961, 0.2324, 0.0263], [0.0382, 0.9228, 0.4562, 0.0263], [0.0382, 0.9494, 0.05, 0.0263]], "ratio": 0.6923}], "kakeru": ["上乗せには使えない"]}, {"id": "yohaku", "bu": "時数と余白", "go": "余白", "yomi": "よはく", "setsu": "先生と子供の両方に、教育課程の中のゆとりをつくること。先生の工夫の余地や、授業を良くするための時間を生む。", "src": [{"doc": "g", "p": 3, "find": "「余白」の創出を通じた教育の質の向上", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.0813, 0.005, 0.2483, 0.0355]], "ratio": 0.6923}, {"doc": "h", "p": 8, "find": "教師と子供の双方に教育課程上の「余白」", "img": "downloads/toshin-an-honbun-p8.webp", "rects": [[0.7651, 0.2337, 0.2161, 0.0281], [0.5501, 0.2604, 0.0462, 0.0263]], "ratio": 0.6923}], "kakeru": ["余白"]}, {"id": "koma", "bu": "時数と余白", "go": "週当たりコマ数の平準化", "yomi": "しゅうあたりこますうのへいじゅんか", "setsu": "改訂を待たずに、標準を大きく上回る時数（1086コマ以上）を見直し、週29コマ→28コマなどにならす。めざすのは「週27コマの授業＋研究・研修等枠1コマ」。", "src": [{"doc": "g", "p": 3, "find": "週29コマ→28コマ等", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.2715, 0.1103, 0.1183, 0.0242]], "ratio": 0.6923}, {"doc": "h", "p": 56, "find": "年間1086コマを超える学校が数多く見られた実態がある", "img": "downloads/toshin-an-honbun-p56.webp", "rects": [[0.3627, 0.6451, 0.1028, 0.0283], [0.0293, 0.6718, 0.2453, 0.0263]], "ratio": 0.6923}], "kakeru": ["週29コマ", "週のコマ数", "1086"]}, {"id": "seisen", "bu": "時数と余白", "go": "精選", "yomi": "せいせん", "setsu": "学習指導要領と教科書の中身をしぼること。ただし「減らすための精選」ではなく「学力を上げるための精選」。", "src": [{"doc": "g", "p": 3, "find": "「精選のための精選」ではなく「学力向上に資する精選」", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.0467, 0.3097, 0.307, 0.0242]], "ratio": 0.6923}, {"doc": "h", "p": 59, "find": "内容の削減自体を目的とする「精選のための精選」ではなく", "img": "downloads/toshin-an-honbun-p59.webp", "rects": [[0.2874, 0.3402, 0.2007, 0.0275], [0.041, 0.3662, 0.1473, 0.0258]], "ratio": 0.6923}], "kakeru": ["精選"]}, {"id": "kojinnai", "bu": "評価", "go": "個人内評価と「◯」の付記", "yomi": "こじんないひょうか", "setsu": "「学びに向かう力、人間性等」は、ABCをつけて評定に入れるのをやめる。総合所見欄などで成長を書く個人内評価と、「思考・判断・表現」の中で特に見取れたときの「◯」を組み合わせる。", "src": [{"doc": "g", "p": 3, "find": "「総合所見欄」で成長を記載する", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.2992, 0.5384, 0.1882, 0.0242]], "ratio": 0.6923}], "kakeru": ["個人内評価"]}, {"id": "keisei", "bu": "評価", "go": "形成的評価", "yomi": "けいせいてきひょうか", "setsu": "学習の途中で見取り、声をかけて、子供が学び方を調整できるようにする評価。評定などのまとめの評価は、学年に1度などへ回数の見直しを促す。", "src": [{"doc": "g", "p": 3, "find": "学習の調整を促す「形成的評価」を充実", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.2289, 0.752, 0.2281, 0.0242]], "ratio": 0.6923}], "kakeru": ["総括的な評価"]}, {"id": "tokkatsu_hyoka", "bu": "評価", "go": "特活の評価", "yomi": "とっかつのひょうか", "setsu": "特活では、3つの観点に分けた「目標に準拠した評価」は行わない。「思考・判断・表現」の過程で表れる「学びに向かう力」を、まとめて個人内評価する。", "src": [{"doc": "h", "p": 366, "find": "資質・能力の三つの柱に分節した「目標に準拠した評価」は行わず", "img": "downloads/toshin-an-honbun-p366.webp", "rects": [[0.6776, 0.0606, 0.2956, 0.0281], [0.5426, 0.0873, 0.1053, 0.0263]], "ratio": 0.6923}], "kakeru": ["目標に準拠した評価"]}, {"id": "joho", "bu": "情報と探究", "go": "情報の領域・情報・技術科", "yomi": "じょうほうのりょういき・じょうほう・ぎじゅつか", "setsu": "小学校は総合的な探究の時間の中に「情報の領域」（小3・4は各30コマ、小5・6は各35コマ）、中学校は「情報・技術科」をつくる。", "src": [{"doc": "g", "p": 3, "find": "小学校の総合的な探究の時間に「情報の領域」", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.5953, 0.1603, 0.275, 0.0259]], "ratio": 0.6923}], "kakeru": ["情報の領域", "情報・技術科"]}, {"id": "usuku", "bu": "情報と探究", "go": "3〜4％を「広く薄く」減らす", "yomi": "ひろくうすくへらす", "setsu": "情報の時間は、総授業時数（年1015）を増やさず、各教科等から一律に3〜4％程度ずつ減らして生み出す。", "src": [{"doc": "g", "p": 3, "find": "一律で3-", "img": "downloads/toshin-an-gaiyo-p3.webp", "rects": [[0.9283, 0.7366, 0.0548, 0.0242]], "ratio": 0.6923}, {"doc": "h", "p": 82, "find": "一律で3-4%程度の時数を言わば「広く薄く」減ずることとすべきである", "img": "downloads/toshin-an-honbun-p82.webp", "rects": [[0.202, 0.8177, 0.2893, 0.0263], [0.0248, 0.8444, 0.1286, 0.0263]], "ratio": 0.6923}], "kakeru": ["3〜4％", "3〜4%"]}, {"id": "tankyu", "bu": "情報と探究", "go": "総合的な探究の時間（名前がそろう）", "yomi": "そうごうてきなたんきゅうのじかん", "setsu": "小・中の「総合的な学習の時間」を「総合的な探究の時間」に変え、小学校から高校まで同じ名前にする。", "src": [{"doc": "h", "p": 348, "find": "小学校から高校まで一貫して、「総合的な探究の時間」とすることが適当である", "img": "downloads/toshin-an-honbun-p348.webp", "rects": [[0.2819, 0.5591, 0.1885, 0.0263], [0.0482, 0.5857, 0.2837, 0.0263]], "ratio": 0.6923}], "kakeru": ["総合的な探究の時間"]}, {"id": "kiban", "bu": "特別活動", "go": "民主主義の担い手・共生社会の基盤", "yomi": "みんしゅしゅぎのにないて", "setsu": "特活の新しい位置づけ。「確かな民主主義の担い手を育み、共生社会を実現する基盤」。9月の審議まとめ（案）と同じ。", "src": [{"doc": "g", "p": 5, "find": "「確かな民主主義の担い手を育み、共生社会を実現する基盤」としての特別活動", "img": "downloads/toshin-an-gaiyo-p5.webp", "rects": [[0.5359, 0.6074, 0.4357, 0.0232]], "ratio": 0.6923}, {"doc": "h", "p": 350, "find": "特別活動を「確かな民主主義の担い手を育み、共生社会を実現する基盤」と位置付けることとした", "img": "downloads/toshin-an-honbun-p350.webp", "rects": [[0.0389, 0.6734, 0.4342, 0.0263], [0.0389, 0.7, 0.1564, 0.0263]], "ratio": 0.6923}], "kakeru": ["確かな民主主義の担い手"]}, {"id": "dochoatsu", "bu": "特別活動", "go": "同調圧力から脱却する", "yomi": "どうちょうあつりょく", "setsu": "改訂の出発点となった問題意識。日本の学校が長く抱えてきた「過度な同調圧力」から抜け出し、学校を民主的で公正な社会の基盤にする。", "src": [{"doc": "h", "p": 350, "find": "我が国の積年の課題である過度な「同調圧力」への偏りから脱却し", "img": "downloads/toshin-an-honbun-p350.webp", "rects": [[0.1081, 0.251, 0.3762, 0.0263], [0.0389, 0.2777, 0.0265, 0.0263]], "ratio": 0.6923}], "kakeru": ["同調圧力"]}, {"id": "hosetsu", "bu": "特別活動", "go": "包摂性・創造性・当事者性", "yomi": "ほうせつせい・そうぞうせい・とうじしゃせい", "setsu": "特活の特質の3つの側面。①安心（包摂性）②つくる（創造性）③自分ごと（当事者性）。3つが行ったり来たりする。", "src": [{"doc": "h", "p": 350, "find": "全ての子供の安心を支え、学校生活を充実したものとする「包摂性」", "img": "downloads/toshin-an-honbun-p350.webp", "rects": [[0.5523, 0.4156, 0.4107, 0.0263]], "ratio": 0.6923}], "kakeru": ["包摂性", "創造性", "当事者性"]}, {"id": "nattokukai", "bu": "特別活動", "go": "納得解・暫定解", "yomi": "なっとくかい・ざんていかい", "setsu": "安易な多数決や予定調和に流されず、「対話と合意」でつくる答え。いったん決めて、やってみて、振り返り、また見直す。", "src": [{"doc": "h", "p": 350, "find": "安易な多数決や予定調和に流されることなく、「対話と合意」を通じて納得解や暫定解を形成し", "img": "downloads/toshin-an-honbun-p350.webp", "rects": [[0.6538, 0.6135, 0.3274, 0.0263], [0.5523, 0.6401, 0.2474, 0.0263]], "ratio": 0.6923}], "kakeru": ["納得解"]}, {"id": "shudansei", "bu": "特別活動", "go": "多様性を個人と社会の力に変える集団性", "yomi": "たようせいをこじんとしゃかいのちからにかえるしゅうだんせい", "setsu": "「規律か自由か」「集団か個人か」の二項対立をこえて、特活の意義をいまの言葉で組み直したもの。", "src": [{"doc": "h", "p": 351, "find": "「多様性を個人と社会の力に変える」集団性へと、特別活動の意義を更新する必要がある", "img": "downloads/toshin-an-honbun-p351.webp", "rects": [[0.0944, 0.2575, 0.3917, 0.0263], [0.0337, 0.2841, 0.1502, 0.0263]], "ratio": 0.6923}], "kakeru": ["多様性を個人と社会の力に変える", "二項対立"]}, {"id": "tokkatsu_en", "bu": "特別活動", "go": "Tokkatsu", "yomi": "とっかつ", "setsu": "特活は「Tokkatsu」として多くの国から関心を持たれている。全人的な教育のモデルを日本から世界に示すことにもつながる。", "src": [{"doc": "h", "p": 351, "find": "特別活動が「Tokkatsu」として多くの国から関心を持たれつつある中", "img": "downloads/toshin-an-honbun-p351.webp", "rects": [[0.1109, 0.3219, 0.3824, 0.0281], [0.0337, 0.3486, 0.0271, 0.0263]], "ratio": 0.6923}], "kakeru": ["Tokkatsu"]}, {"id": "kaname", "bu": "特別活動", "go": "学級経営の要", "yomi": "がっきゅうけいえいのかなめ", "setsu": "学級活動は、学校の教育活動全体を下から支える「学級経営の要」であると、はっきり書く。", "src": [{"doc": "h", "p": 354, "find": "学校の教育活動全体を下支えする「学級経営の要（※2）」であることを、明確化することが適当である", "img": "downloads/toshin-an-honbun-p354.webp", "rects": [[0.4092, 0.7651, 0.0742, 0.0263], [0.0415, 0.7918, 0.4477, 0.0263], [0.0415, 0.8185, 0.09, 0.0263]], "ratio": 0.6923}], "kakeru": ["学級経営の要"]}, {"id": "seishido", "bu": "特別活動", "go": "発達支持的生徒指導・自殺予防", "yomi": "はったつしじてきせいとしどう", "setsu": "特活（とくに学級活動）は、すべての子を対象にした生徒指導の第1層の「要」。学級活動（2）では、いじめ防止に加えて自殺予防なども扱うと明示する。", "src": [{"doc": "h", "p": 355, "find": "生徒指導の第１層（発達支持的生徒指導）の機能を教育課程上の「要」として担う", "img": "downloads/toshin-an-honbun-p355.webp", "rects": [[0.3972, 0.3019, 0.0894, 0.0263], [0.0514, 0.3286, 0.4333, 0.0263]], "ratio": 0.6923}, {"doc": "h", "p": 355, "find": "自殺予防等に関わる事項を取り扱うことを「内容の取扱い」で明示することが適当である", "img": "downloads/toshin-an-honbun-p355.webp", "rects": [[0.2641, 0.4464, 0.2215, 0.0263], [0.0514, 0.4731, 0.3022, 0.0263]], "ratio": 0.6923}], "kakeru": ["自殺予防"]}, {"id": "goikeisei", "bu": "特別活動", "go": "合意形成のプロセス", "yomi": "ごういけいせいのぷろせす", "setsu": "みんなで決める流れ。①課題の設定 ②発散（意見表明・受容）③収束（吟味・創造）④実践・振り返り。", "src": [{"doc": "h", "p": 365, "find": "合意形成の典型的なプロセスを", "img": "downloads/toshin-an-honbun-p365.webp", "rects": [[0.8542, 0.3424, 0.1335, 0.0281], [0.5538, 0.369, 0.0586, 0.0263]], "ratio": 0.6923}], "kakeru": ["合意形成"]}, {"id": "ishikettei", "bu": "特別活動", "go": "意思決定のプロセス", "yomi": "いしけっていのぷろせす", "setsu": "自分で決める流れ。①課題の設定 ②発散（情報収集・相互参照）③収束（自己理解・自己決定）④実践・振り返り。合意形成と行ったり来たりする。", "src": [{"doc": "h", "p": 365, "find": "意思決定の典型的なプロセスを", "img": "downloads/toshin-an-honbun-p365.webp", "rects": [[0.5538, 0.7673, 0.1921, 0.0263]], "ratio": 0.6923}], "kakeru": ["意思決定"]}, {"id": "bunka", "bu": "特別活動", "go": "文化・学習発表的行事", "yomi": "ぶんか・がくしゅうはっぴょうてきぎょうじ", "setsu": "学校行事の「文化的行事」に学習発表会の要素を足して名前を変える。「好きや得意」を発表する場をはっきりさせる。", "src": [{"doc": "h", "p": 362, "find": "「文化・学習発表的行事」とすることで", "img": "downloads/toshin-an-honbun-p362.webp", "rects": [[0.8715, 0.8692, 0.1077, 0.0263], [0.5355, 0.8959, 0.1212, 0.0263]], "ratio": 0.6923}], "kakeru": ["文化・学習発表的行事"]}, {"id": "club", "bu": "特別活動", "go": "クラブ活動と裁量的な時間", "yomi": "くらぶかつどう", "setsu": "クラブ活動での学びをさらに深めるために、裁量的な時間を使って「好きの追求による個性の伸長」を実現する道が示された。", "src": [{"doc": "h", "p": 361, "find": "クラブ活動での学びを更に深掘りする形で裁量的な時間を活用し", "img": "downloads/toshin-an-honbun-p361.webp", "rects": [[0.0903, 0.8453, 0.3932, 0.0263]], "ratio": 0.6923}], "kakeru": ["好きの追求"]}, {"id": "careerpass", "bu": "特別活動", "go": "キャリア・パスポートの例示資料の廃止", "yomi": "きゃりあ・ぱすぽーと", "setsu": "国が示していた「例示資料」をやめる。シートを作ることが目的になっていたため。デジタルも使いながら「見通し・振り返り」に役立つ多様な取組へ。", "src": [{"doc": "g", "p": 5, "find": "例示資料を廃止", "img": "downloads/toshin-an-gaiyo-p5.webp", "rects": [[0.7177, 0.7486, 0.0916, 0.0242]], "ratio": 0.6923}, {"doc": "h", "p": 364, "find": "現行の事務連絡に基づく「例示資料」を廃止し", "img": "downloads/toshin-an-honbun-p364.webp", "rects": [[0.4343, 0.7356, 0.0433, 0.0263], [0.0951, 0.7623, 0.2397, 0.0263]], "ratio": 0.6923}], "kakeru": ["キャリア・パスポート"]}, {"id": "ai", "bu": "特別活動", "go": "特活でのAIの活用", "yomi": "えーあい", "setsu": "議事録をまとめる、企画を練るなどに役立つ例がある。ただし「合意形成」「意思決定」の主体はあくまで子供たち。", "src": [{"doc": "h", "p": 367, "find": "生徒会総会の議事録をAIを活用してまとめ", "img": "downloads/toshin-an-honbun-p367.webp", "rects": [[0.6576, 0.3069, 0.263, 0.0263]], "ratio": 0.6923}, {"doc": "h", "p": 367, "find": "「合意形成」や「意思決定」の主体は、あくまでも子供たちが担う", "img": "downloads/toshin-an-honbun-p367.webp", "rects": [[0.7637, 0.5158, 0.2103, 0.0263], [0.5979, 0.5425, 0.172, 0.0263]], "ratio": 0.6923}], "kakeru": ["AIの活用", "AI"]}, {"id": "iken", "bu": "特別活動", "go": "子供の意見表明・社会参画", "yomi": "いけんひょうめい・しゃかいさんかく", "setsu": "こども基本法をふまえ、特活とつなげて、子供が意見を言い、学校や地域に参画する機会を増やす。", "src": [{"doc": "h", "p": 368, "find": "子供の意見表明・社会参画の機会を充実させていくことが重要である", "img": "downloads/toshin-an-honbun-p368.webp", "rects": [[0.8416, 0.1405, 0.1433, 0.0263], [0.5279, 0.1672, 0.2727, 0.0263]], "ratio": 0.6923}], "kakeru": ["意見表明"]}];
+  var AY = {"hist": [{"year": "1947", "when": "昭和22年試案 → 1947年度から", "name": "自由研究（教科の一つ）", "parts": ["教科の学習の発展としての自由な学習", "クラブ組織による活動", "当番や学級委員の仕事"], "points": ["小学校4〜6年に置き、各学年70〜140時間（週2〜4時間）", "1〜3年にはない"], "src": "学習指導要領一般編（試案）昭和22年度 第三章（国立教育政策研究所データベース）", "url": "https://erid.nier.go.jp/files/COFS/s22ej/chap3.htm"}, {"year": "1951", "when": "昭和26年試案", "name": "教科以外の活動", "parts": ["児童全体の集会", "児童の委員会", "遠足・学芸会・展覧会・音楽会", "自由な読書", "クラブ活動"], "points": ["自由研究をなくし、教科以外の活動の時間を設けた", "教科以外の活動だけの時数は示されていない"], "src": "学習指導要領一般編（試案）（抄）昭和26年（文部科学省）", "url": "https://www.mext.go.jp/b_menu/hakusho/html/others/detail/1318004.htm"}, {"year": "1958", "when": "昭和33年告示 → 1961年度から", "name": "特別教育活動／学校行事等", "parts": ["特別教育活動：児童会活動・学級会活動・クラブ活動", "学校行事等：儀式・学芸的行事・保健体育的行事・遠足・学校給食その他"], "points": ["初めて告示になり、教育課程の基準としての性格がはっきりした", "特別教育活動は子どもの自発的・自治的な活動が中心", "クラブ活動は主に中学年以上", "学級会活動に毎週一定の時間をあてるのが望ましい"], "src": "国立教育政策研究所「12 特別活動」（答申・学習指導要領の資料集）／学習指導要領 昭和33年 第3章（国立教育政策研究所データベース）／文部科学省「学習指導要領の変遷」", "url": "https://erid.nier.go.jp/files/COFS/s33e/chap3-2.htm"}, {"year": "1968", "when": "昭和43年告示 → 1971年度から", "name": "特別活動", "parts": ["児童活動：児童会活動・学級会活動・クラブ活動", "学校行事：儀式・学芸的行事・保健体育的行事・遠足的行事・安全指導的行事", "学級指導"], "points": ["特別教育活動と学校行事等をまとめ、「特別活動」ができた", "クラブ活動は主に4年生以上で組織し、学級会活動とクラブ活動に毎週1単位時間が望ましい"], "src": "国立教育政策研究所「12 特別活動」（答申・学習指導要領の資料集）／学習指導要領 昭和43年 第4章", "url": "https://erid.nier.go.jp/files/COFS/s43e/chap4.htm"}, {"year": "1977", "when": "昭和52年告示 → 1980年度から", "name": "特別活動", "parts": ["児童活動：学級会活動・児童会活動・クラブ活動", "学校行事：儀式的・学芸的・体育的・遠足旅行的・保健安全的・勤労生産的行事", "学級指導"], "points": ["基本の性格は前と同じ", "学校行事に「勤労・生産的行事」が入った", "時数は学校が実態に応じて決める"], "src": "国立教育政策研究所「12 特別活動」（答申・学習指導要領の資料集）／学習指導要領 昭和52年 第4章", "url": "https://erid.nier.go.jp/files/COFS/s52e/chap4.htm"}, {"year": "1989", "when": "平成元年告示 → 1992年度から", "name": "特別活動", "parts": ["学級活動", "児童会活動", "クラブ活動", "学校行事：儀式的・学芸的・健康安全体育的・遠足集団宿泊的・勤労生産奉仕的行事"], "points": ["学級会活動と学級指導を合わせて「学級活動」ができた", "今と同じ4つの内容の形になった", "学級活動とクラブ活動は年35週（1年は34週）以上にわたって計画"], "src": "国立教育政策研究所「12 特別活動」（答申・学習指導要領の資料集）／学習指導要領 平成元年 第1章・第4章", "url": "https://erid.nier.go.jp/files/COFS/h01e/chap4.htm"}, {"year": "1998", "when": "平成10年告示 → 2002年度から", "name": "特別活動", "parts": ["学級活動", "児童会活動", "クラブ活動", "学校行事"], "points": ["4つの構成はそのまま", "クラブ活動は児童会活動・学校行事と同じく「学校で適切な授業時数を充てる」扱いになった"], "src": "国立教育政策研究所「12 特別活動」（答申・学習指導要領の資料集）／学習指導要領 平成10年 第1章", "url": "https://erid.nier.go.jp/files/COFS/h10e/chap1.htm"}, {"year": "2008", "when": "平成20年告示 → 2011年度から", "name": "特別活動", "parts": ["学級活動：(1)学級や学校の生活づくり (2)日常の生活や学習への適応及び健康安全", "児童会活動", "クラブ活動", "学校行事（「学芸的行事」が「文化的行事」に）"], "points": ["目標に「人間関係」を加え、各活動・学校行事ごとの目標を新しく示した", "学級活動の内容を低・中・高学年ごとに示した", "児童会活動・クラブ活動の内容を具体的に示した"], "src": "小学校学習指導要領解説 特別活動編（平成20年8月）／文部科学省「学習指導要領の変遷」", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2009/06/16/1234931_014.pdf", "cmp": true}, {"year": "2017", "when": "平成29年告示 → 2020年度から", "name": "特別活動", "parts": ["学級活動：(1)生活づくりへの参画 (2)日常の生活や学習への適応と自己の成長及び健康安全 (3)一人一人のキャリア形成と自己実現", "児童会活動", "クラブ活動", "学校行事"], "points": ["目標を「人間関係形成・社会参画・自己実現」の三つの視点と資質・能力の三つの柱で整理した", "「望ましい集団活動を通して」を学習の過程として具体的に示した", "小学校の学級活動に(3)キャリア形成と自己実現を新設", "子どもが活動を記録し蓄積する教材等（キャリア・パスポート）を使う", "学級活動の内容は学年共通で示し、学年段階ごとの配慮事項を示した"], "src": "小学校学習指導要領（平成29年告示）解説 特別活動編", "url": "https://www.mext.go.jp/content/20221213-mxt_kyoiku02-100002607_014.pdf", "now": true}, {"year": "次", "when": "2030年度から（想定）", "next": true, "name": "次の学習指導要領（答申（案）令和8年12月7日）", "parts": ["学級活動：(1)学級や学校における生活の創造 (2)日常生活における自己の成長等 (3)将来に向けた自己の成長等（案）", "児童会活動", "クラブ活動", "学校行事（「文化的行事」を「文化・学習発表的行事」に（案））"], "points": ["特別活動を「確かな民主主義の担い手を育み、共生社会を実現する基盤」と位置づける", "特質を「包摂性」「創造性」「当事者性」の3つの側面で示す（三つの視点は「人間関係形成」「社会創造」「自己実現」）", "学級活動を「学級経営の要」と明確にする", "合意形成・意思決定のプロセスを示す", "キャリア・パスポートの国の例示資料を廃止する", "評価は「学びに向かう力」を個人内評価にする"], "src": "中教審 教育課程企画特別部会（第24回）資料1-1 答申（案）第1・2部 印刷ページ p.349〜366", "url": "https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/101/siryo/mext_00067.html"}], "fig": {"cols": ["1947", "1951", "1958", "1968", "1977", "1989", "1998", "2008", "2017", "次"], "lanes": [{"n": "名前", "seg": [["1947", "1947", "自由研究"], ["1951", "1951", "教科以外の活動"], ["1958", "1958", "特別教育活動"], ["1968", "1977", "特別活動（児童活動・学級指導・学校行事）"], ["1989", "2017", "特別活動（4つの内容）"], ["次", "次", "特別活動（案）"]]}, {"n": "学級", "seg": [["1947", "1947", "当番・学級委員の仕事"], ["1951", "1951", ""], ["1958", "1958", "学級会活動"], ["1968", "1977", "学級会活動＋学級指導"], ["1989", "1998", "学級活動 ができる"], ["2008", "2008", "(1)(2)と学年別の文"], ["2017", "2017", "(3)キャリア形成 ができる"], ["次", "次", "学級経営の要（案）"]]}, {"n": "児童会", "seg": [["1947", "1947", ""], ["1951", "1951", "児童の委員会・集会"], ["1958", "1998", "児童会活動"], ["2008", "2017", "児童会活動（内容(1)〜(3)）"], ["次", "次", "学校運営への意見表明（案）"]]}, {"n": "クラブ", "seg": [["1947", "1947", "クラブ組織の活動"], ["1951", "1951", "クラブ活動"], ["1958", "1958", "主に中学年以上"], ["1968", "1989", "主に4年生以上"], ["1998", "2017", "時数は学校で決める"], ["次", "次", "「好き」の追求（案）"]]}, {"n": "学校行事", "seg": [["1947", "1947", ""], ["1951", "1951", "遠足・学芸会など"], ["1958", "1958", "学校行事等（別の枠）"], ["1968", "1968", "特別活動に入る"], ["1977", "1977", "勤労・生産的行事 が入る"], ["1989", "1998", "5種類の行事"], ["2008", "2017", "学芸的→文化的行事"], ["次", "次", "文化・学習発表的行事（案）"]]}]}, "moto": "デジタル学習指導要領（特活）の「歩み」（2026-11-03 作成）から写し、「次」を答申（案）に合わせて直したもの"};
   var PDF = { g: 'https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_08.pdf',
               h: 'https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_03.pdf' };
   var byId = {}; K.forEach(function (w) { byId[w.id] = w; });
@@ -368,23 +445,33 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
   var $ = function (id) { return document.getElementById(id); };
 
   // ── タブ ──
+  var TABS = [].slice.call(document.querySelectorAll('.bk-tab'));
   function tab(n) {
-    [1, 2].forEach(function (i) {
-      $('bk-t' + i).setAttribute('aria-selected', i === n ? 'true' : 'false');
-      $('bk-v' + i).hidden = i !== n;
+    TABS.forEach(function (b) {
+      var on = b.id === 'bk-t' + n;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      $(b.getAttribute('aria-controls')).hidden = !on;
     });
-    if (n === 1) fit();
+    document.body.classList.toggle('bk-hiroi', String(n) === '4');
+    var pb = document.querySelector('.bk-pdf');
+    if (pb && pb.dataset.shosai) {
+      var s5 = String(n) === '5';
+      pb.href = s5 ? pb.dataset.shosai : pb.dataset.zukai;
+      pb.textContent = s5 ? 'PDFで保存（詳細版）' : 'PDFで保存（図解）';
+    }
+    window.scrollTo(0, 0);
+    fit();
   }
-  $('bk-t1').onclick = function () { tab(1); };
-  $('bk-t2').onclick = function () { tab(2); };
+  TABS.forEach(function (b) { b.onclick = function () { tab(b.id.slice(4)); }; });
 
   // ── 図解のページを左の幅に合わせる ──
   function fit() {
-    var box = $('bk-zukai'), pg = box.querySelector('.tk-page');
-    if (!pg) return;
-    box.style.zoom = 1;
-    var z = Math.min(1, (box.clientWidth - 4) / pg.offsetWidth);
-    box.style.zoom = z;
+    document.querySelectorAll('.bk-zukai').forEach(function (box) {
+      var pg = box.querySelector('.tk-page');
+      if (!pg || !box.offsetParent) return;
+      box.style.zoom = 1;
+      box.style.zoom = Math.min(1, (box.clientWidth - 4) / pg.offsetWidth);
+    });
   }
   window.addEventListener('resize', fit);
 
@@ -395,7 +482,7 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   var RE = pats.length ? new RegExp(pats.map(function (p) { return esc(p[0]); }).join('|'), 'g') : null;
   var pid = {}; pats.forEach(function (p) { pid[p[0]] = p[1]; });
-  if (RE) document.querySelectorAll('#bk-zukai .tk-page').forEach(function (page) {
+  if (RE) document.querySelectorAll('.bk-zukai .tk-page').forEach(function (page) {
     var done = {};
     var tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, null), nodes = [], n;
     while ((n = tw.nextNode())) {
@@ -501,13 +588,18 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
   $('bk-close').onclick = function () { $('bk-panel').classList.remove('bk-open'); };
 
   // ── キーワード集 ──
+  var MEM = 'tkhb-toshin-an-';
+  function yomu(k, d) { try { var v = localStorage.getItem(MEM + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function kaku(k, v) { try { localStorage.setItem(MEM + k, JSON.stringify(v)); } catch (e) {} }
+  var oboe = yomu('oboe', {}), memo = yomu('memo', {});
   var bus = [];
   K.forEach(function (w) { if (bus.indexOf(w.bu) < 0) bus.push(w.bu); });
   function list() {
     var q = $('bk-q').value.trim(), L = $('bk-list'); L.innerHTML = ''; var hit = 0;
     bus.forEach(function (bu) {
       var ws = K.filter(function (w) {
-        return w.bu === bu && (!q || (w.go + w.yomi + w.setsu + w.bu).indexOf(q) >= 0);
+        return w.bu === bu && (!q || (w.go + w.yomi + w.setsu + w.bu + (memo[w.id] || '')).indexOf(q) >= 0)
+          && !(madaDake && oboe[w.id]);
       });
       if (!ws.length) return;
       hit += ws.length;
@@ -529,13 +621,40 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
           b.onclick = function () { open(w.id, j); };
           sb.appendChild(b);
         });
-        c.appendChild(sb); g.appendChild(c);
+        c.appendChild(sb);
+        if (oboe[w.id]) c.classList.add('bk-oboeta');
+        var ct = document.createElement('div'); ct.className = 'bk-card-tools';
+        var ob = document.createElement('button'); ob.className = 'bk-btn bk-oboe';
+        ob.textContent = '覚えた'; ob.setAttribute('aria-pressed', oboe[w.id] ? 'true' : 'false');
+        ob.onclick = function () {
+          oboe[w.id] = !oboe[w.id]; if (!oboe[w.id]) delete oboe[w.id]; kaku('oboe', oboe);
+          ob.setAttribute('aria-pressed', oboe[w.id] ? 'true' : 'false');
+          c.classList.toggle('bk-oboeta', !!oboe[w.id]);
+        };
+        var mb = document.createElement('button'); mb.className = 'bk-btn';
+        mb.textContent = memo[w.id] ? 'メモを見る' : 'メモを書く';
+        ct.appendChild(ob); ct.appendChild(mb); c.appendChild(ct);
+        var mwrap = document.createElement('div'); mwrap.hidden = !memo[w.id];
+        var lb = document.createElement('label'); lb.className = 'bk-memo-lb';
+        lb.textContent = '自分のメモ（だから学級では？）';
+        var ta = document.createElement('textarea'); ta.className = 'bk-memo';
+        ta.value = memo[w.id] || ''; lb.appendChild(ta); mwrap.appendChild(lb); c.appendChild(mwrap);
+        ta.oninput = function () {
+          if (ta.value.trim()) memo[w.id] = ta.value; else delete memo[w.id];
+          kaku('memo', memo);
+        };
+        mb.onclick = function () { mwrap.hidden = !mwrap.hidden; if (!mwrap.hidden) ta.focus(); };
+        g.appendChild(c);
       });
       L.appendChild(g);
     });
     if (!hit) L.innerHTML = '<p class="bk-none">その言葉は見つかりませんでした。</p>';
   }
+  var madaDake = false;
   $('bk-q').oninput = list;
+  $('bk-mada').onclick = function () {
+    madaDake = !madaDake; this.setAttribute('aria-pressed', madaDake ? 'true' : 'false'); list();
+  };
   $('bk-kakusu').onclick = function () {
     var on = this.getAttribute('aria-pressed') !== 'true';
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -543,6 +662,149 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
     document.querySelectorAll('.bk-card.bk-mieru').forEach(function (c) { c.classList.remove('bk-mieru'); });
   };
   list();
+
+  // ── たしかめ（クイズ） ──
+  function mazeru(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function names(w) { return (w.kakeru || []).concat([w.go]); }
+  function mondai(w) {
+    // 原文の一文の中に、この言葉が出ていれば「穴うめ」。なければ「説明から選ぶ」
+    var cand = [];
+    w.src.forEach(function (s, i) {
+      names(w).forEach(function (a) { if (a.length >= 2 && s.find.indexOf(a) >= 0) cand.push({ s: s, i: i, a: a }); });
+    });
+    var hoka = mazeru(K.filter(function (x) { return x.id !== w.id; }));
+    hoka.sort(function (x, y) { return (y.bu === w.bu) - (x.bu === w.bu); });
+    if (cand.length) {
+      cand.sort(function (x, y) { return y.a.length - x.a.length; });
+      var c = cand[0];
+      var opts = [c.a];
+      hoka.forEach(function (x) { var n = (x.kakeru && x.kakeru[0]) || x.go; if (opts.length < 4 && opts.indexOf(n) < 0) opts.push(n); });
+      return { w: w, kind: 'ana', text: c.s.find.split(c.a).join('\u0000'), si: c.i, src: c.s, ans: c.a, opts: mazeru(opts) };
+    }
+    var setsu = w.setsu;
+    names(w).forEach(function (a) { if (a.length >= 2) setsu = setsu.split(a).join('\u0000'); });
+    var o2 = [w.go];
+    hoka.forEach(function (x) { if (o2.length < 4) o2.push(x.go); });
+    return { w: w, kind: 'setsu', text: setsu, si: 0, src: w.src[0], ans: w.go, opts: mazeru(o2) };
+  }
+  var Q = null;
+  function qStart(madaDakeQ) {
+    var pool = K.filter(function (w) { return !(madaDakeQ && oboe[w.id]); });
+    if (!pool.length) { $('bk-quiz').innerHTML = '<p class="bk-none">まだ覚えていない言葉がありません。「10問はじめる」で全部から出します。</p>'; return; }
+    Q = { list: mazeru(pool).slice(0, 10).map(mondai), n: 0, machi: [] };
+    qShow();
+  }
+  function qStartList(ws) { Q = { list: mazeru(ws).map(mondai), n: 0, machi: [] }; qShow(); }
+  function qShow() {
+    var box = $('bk-quiz'); box.innerHTML = '';
+    if (Q.n >= Q.list.length) {
+      var end = document.createElement('div'); end.className = 'bk-qbox';
+      var p = document.createElement('p'); p.className = 'bk-qtext';
+      p.textContent = Q.machi.length ? 'おわりました。もう一度たしかめたい言葉：' + Q.machi.map(function (w) { return w.go; }).join('、') : 'おわりました。全部の言葉を選べました。';
+      end.appendChild(p);
+      if (Q.machi.length) {
+        var again = document.createElement('button'); again.className = 'bk-btn'; again.textContent = 'この言葉だけ、もう一度';
+        var ms = Q.machi.slice(); again.onclick = function () { qStartList(ms); };
+        end.appendChild(again);
+      }
+      box.appendChild(end); return;
+    }
+    var q = Q.list[Q.n];
+    var d = document.createElement('div'); d.className = 'bk-qbox';
+    var no = document.createElement('div'); no.className = 'bk-qno';
+    no.textContent = (Q.n + 1) + '問目（' + Q.list.length + '問中）　' + (q.kind === 'ana' ? '原文の＿＿に入る言葉は？' : 'この説明に合う言葉は？');
+    d.appendChild(no);
+    var tx = document.createElement('p'); tx.className = 'bk-qtext';
+    q.text.split('\u0000').forEach(function (part, i) {
+      if (i) { var a = document.createElement('span'); a.className = 'bk-ana'; a.textContent = '？'; tx.appendChild(a); }
+      tx.appendChild(document.createTextNode(part));
+    });
+    if (q.kind === 'ana') { tx.insertBefore(document.createTextNode('「'), tx.firstChild); tx.appendChild(document.createTextNode('」')); }
+    d.appendChild(tx);
+    if (q.kind === 'ana') { var sr = document.createElement('div'); sr.className = 'bk-qsrc'; sr.textContent = '答申（案）' + srcName(q.src); d.appendChild(sr); }
+    var ch = document.createElement('div'); ch.className = 'bk-choices'; ch.style.marginTop = '10px';
+    var done = false;
+    q.opts.forEach(function (o) {
+      var b = document.createElement('button'); b.className = 'bk-choice'; b.textContent = o;
+      b.onclick = function () {
+        if (done) return; done = true;
+        var ok = o === q.ans;
+        if (!ok) { b.classList.add('bk-ng'); Q.machi.push(q.w); }
+        [].forEach.call(ch.children, function (x) { if (x.textContent === q.ans) x.classList.add('bk-ok'); });
+        d.querySelectorAll('.bk-ana').forEach(function (a) { a.textContent = q.ans; });
+        var af = document.createElement('div'); af.className = 'bk-qafter';
+        var ex = document.createElement('p'); ex.textContent = q.w.go + '：' + q.w.setsu; af.appendChild(ex);
+        var gb = document.createElement('button'); gb.className = 'bk-btn'; gb.textContent = '原文で見る';
+        gb.onclick = function () { open(q.w.id, q.si); }; af.appendChild(gb);
+        var nx = document.createElement('button'); nx.className = 'bk-btn'; nx.setAttribute('aria-pressed', 'true');
+        nx.textContent = Q.n + 1 < Q.list.length ? '次の問題へ' : 'おわる';
+        nx.onclick = function () { Q.n++; qShow(); }; af.appendChild(nx);
+        d.appendChild(af); nx.focus();
+      };
+      ch.appendChild(b);
+    });
+    d.appendChild(ch); box.appendChild(d);
+  }
+  $('bk-q-start').onclick = function () { qStart(false); };
+  $('bk-q-mada').onclick = function () { qStart(true); };
+
+  // ── 特活の歩み ──
+  (function () {
+    if (!AY.hist) return;
+    var cols = AY.fig.cols, H = AY.hist;
+    function eraId(y) { return 'bk-era-' + y; }
+    function goEra(y) { var e = $(eraId(y)); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    var tb = document.createElement('table');
+    var th = document.createElement('thead'), tr = document.createElement('tr');
+    var c0 = document.createElement('th'); c0.textContent = ''; tr.appendChild(c0);
+    cols.forEach(function (y) {
+      var c = document.createElement('th'), b = document.createElement('button');
+      b.textContent = y === '次' ? '次（案）' : y; b.onclick = function () { goEra(y); };
+      c.appendChild(b); tr.appendChild(c);
+    });
+    th.appendChild(tr); tb.appendChild(th);
+    var bd = document.createElement('tbody');
+    AY.fig.lanes.forEach(function (ln) {
+      var r = document.createElement('tr'), h = document.createElement('th'); h.textContent = ln.n; r.appendChild(h);
+      ln.seg.forEach(function (sg) {
+        var a = cols.indexOf(sg[0]), b = cols.indexOf(sg[1]);
+        var td = document.createElement('td'); td.colSpan = b - a + 1; td.textContent = sg[2] || '';
+        if (sg[2]) { td.className = sg[0] === '次' ? 'bk-tsugi' : 'bk-on'; td.style.cursor = 'pointer'; td.onclick = function () { goEra(sg[0]); }; }
+        r.appendChild(td);
+      });
+      bd.appendChild(r);
+    });
+    tb.appendChild(bd);
+    var fg = $('bk-ayumi-fig'); fg.className = 'bk-fig'; fg.appendChild(tb);
+    var L = $('bk-ayumi');
+    H.forEach(function (y) {
+      var a = document.createElement('article');
+      a.className = 'bk-era' + (y.now ? ' bk-ima' : '') + (y.next ? ' bk-tsugi' : '');
+      a.id = eraId(y.year);
+      var h3 = document.createElement('h3'); h3.textContent = y.year === '次' ? '次の改訂' : y.year + '年';
+      var sm = document.createElement('small'); sm.textContent = y.when; h3.appendChild(sm);
+      if (y.now) { var ti = document.createElement('span'); ti.className = 'bk-tag-ima'; ti.textContent = 'いま'; h3.appendChild(ti); }
+      if (y.next) { var tn = document.createElement('span'); tn.className = 'bk-tag-ima'; tn.textContent = '案'; h3.appendChild(tn); }
+      a.appendChild(h3);
+      var nm = document.createElement('div'); nm.className = 'bk-name'; nm.textContent = y.name; a.appendChild(nm);
+      function ul(lb, xs) {
+        if (!xs || !xs.length) return;
+        var l = document.createElement('div'); l.className = 'bk-lb'; l.textContent = lb; a.appendChild(l);
+        var u = document.createElement('ul');
+        xs.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; u.appendChild(li); });
+        a.appendChild(u);
+      }
+      ul('中身', y.parts); ul('ここが変わった', y.points);
+      var s = document.createElement('div'); s.className = 'bk-src';
+      s.appendChild(document.createTextNode('出典：' + y.src + '　'));
+      if (y.url) { var ln = document.createElement('a'); ln.href = y.url; ln.target = '_blank'; ln.rel = 'noopener'; ln.textContent = '元の資料を開く'; s.appendChild(ln); }
+      a.appendChild(s);
+      L.appendChild(a);
+    });
+    $('bk-ayumi-moto').textContent = '「特活の歩み」は、文部科学省・国立教育政策研究所の資料（学習指導要領の各版・「学習指導要領の変遷」など）をもとに、こちらでまとめたものです。くわしくは各時代の出典を見てください。';
+  })();
+  function hd() { document.documentElement.style.setProperty('--bk-hd', document.querySelector('.bk-head').offsetHeight + 'px'); }
+  window.addEventListener('resize', hd); hd();
   window.addEventListener('load', fit); fit();
 })();
 </script>
