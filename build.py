@@ -5868,6 +5868,13 @@ def news_shiryo(a):
         f = a.get('shiryo%d' % i)
         if not f:
             continue
+        if f.endswith('.html'):
+            # 読みもののページ（src/yomu/）。2026-12-07 足した
+            if not os.path.exists(os.path.join(YOMU, f)):
+                raise Tomeru('%s：shiryo%d の指す src/yomu/%s がありません'
+                             '（押しても404になります）' % (a['_file'], i, f))
+            out.append((a.get('shiryo%d_na' % i) or f, f))
+            continue
         if not os.path.exists(os.path.join(GOODS_OKI, f)):
             raise Tomeru('%s：shiryo%d の指す src/downloads/%s がありません'
                          '（押しても404になります）' % (a['_file'], i, f))
@@ -5937,8 +5944,9 @@ def build_hyo_news(kiji):
                    % ''.join(annai_html(n, m) for n, m in an))
         if sh:
             dl += ('<span class="sh-dl"><span class="sh-lb">こちらでまとめた資料</span>%s</span>'
-                   % ''.join('<a class="btn gt-b" href="%s" download>%s</a>'
-                             % (esc_html(u), esc_html(n)) for n, u in sh))
+                   % ''.join('<a class="btn gt-b" href="%s"%s>%s</a>'
+                             % (esc_html(u), '' if u.endswith('.html') else ' download',
+                                esc_html(n)) for n, u in sh))
         return ('      <div class="gyo gyo--sh">'
                 '<span class="t">'
                 '<a class="sh-na" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
@@ -8815,6 +8823,7 @@ def main_shin(check_only):
     kanri_kaku(pages[KANRI_F])
     sitemap_kaku(dict((f, h) for f, h in pages.items() if f != KANRI_F))
     pdfjs_utsusu()
+    yomu_utsusu()
     ogp_utsusu()
     icon_utsusu()
     print('')
@@ -8985,6 +8994,31 @@ def icon_utsusu():
 
 
 PDFJS = os.path.join(SRC, 'pdfjs')   # PDFを、送る人のブラウザの中で絵にする道具
+
+
+# ══ 読みもののページ（2026-12-07 依頼）═════════════════════════════
+#   「答申（案）を原文で読む」のように、別の道具で組み立て終わったページを
+#   src/yomu/*.html に置くと、そのまま 公開用/ に写します（ここでは中を変えません）。
+#   ページが読む絵は src/downloads/ に平らに置きます（ワークフローがそこを写すため）。
+#   ★作り方：中教審20261207_答申案/benkyo/kumitate.py --site
+YOMU = os.path.join(SRC, 'yomu')
+
+
+def yomu_utsusu():
+    import shutil
+    if not os.path.isdir(YOMU):
+        return
+    n = 0
+    for f in sorted(glob.glob(os.path.join(YOMU, '*.html'))):
+        s = io.open(f, encoding='utf-8').read()
+        # 読む絵が downloads/ にそろっているか（押して404の絵を出さない）
+        for g in set(re.findall(r'downloads/([A-Za-z0-9._-]+)', s)):
+            if not os.path.exists(os.path.join(GOODS_OKI, g)):
+                raise Tomeru('src/yomu/%s が読む src/downloads/%s がありません'
+                             % (os.path.basename(f), g))
+        shutil.copyfile(f, os.path.join(ROOT, '公開用', os.path.basename(f)))
+        n += 1
+    print('  読みもの　… %d枚を 公開用/ に写しました' % n)
 
 
 def pdfjs_utsusu():
