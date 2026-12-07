@@ -704,6 +704,12 @@ body { font-family: var(--f-hon); color: var(--ink); }
 .bk-tab[aria-selected="true"]:hover, .bk-btn[aria-pressed="true"]:hover { background: var(--ink); }
 .bk-pdf { font-family: var(--f-maru); font-weight: 700; background: var(--shu); color: var(--bg); border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); padding: 0 18px; }
 .bk-pdf:hover { background: var(--shu); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+/* 原文（文部科学省のPDF）へのボタン（2026-12-08） */
+.bk-genbun { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 0; }
+.bk-genbun-mi { font-family: var(--f-hon); font-size: 14px; color: var(--mute); }
+.bk-genbun-a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; font-family: var(--f-maru); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; }
+@media print { .bk-genbun { display: none; } }
+.bk-genbun-a:hover { background: var(--men-ki); }
 .bk-hint { font-family: var(--f-te); font-size: 15px; color: var(--ink); }
 .bk-hint b { background: var(--men-ki); border-bottom: 2px dotted var(--ink); }
 .bk-kw { background: var(--men-ki); border-bottom-color: var(--ink); }
@@ -821,7 +827,8 @@ body { font-family: var(--f-hon); color: var(--ink); }
     </ul>
   </div>
 </nav>
-<div class="bk-midashi"><a class="bk-back" href="news.html">← ニュースへ</a><h1 class="bk-title">答申（案）を原文で読む<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></h1></div>
+<div class="bk-midashi"><a class="bk-back" href="news.html">← ニュースへ</a><h1 class="bk-title">答申（案）を原文で読む<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></h1>
+  <p class="bk-genbun"><span class="bk-genbun-mi">原文（文部科学省のPDF）</span><a class="bk-genbun-a" href="https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_03.pdf#page=349" target="_blank" rel="noopener">本文・特別活動の章（p.348〜）</a><a class="bk-genbun-a" href="https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_08.pdf" target="_blank" rel="noopener">概要</a></p></div>
 <header class="bk-head">
   <div class="bk-tabs" role="tablist">
     <button class="bk-tab" role="tab" id="bk-t1" aria-selected="true" aria-controls="bk-v1">図解で読む</button>
