@@ -5,7 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="中教審の答申（案）（令和8年12月7日）を、図解と原文で読むページ。図解の言葉を押すと、原文のその場所に印が付きます。新しい学習指導要領のキーワード35語つき。">
 <title>答申（案）を原文で読む｜図解とキーワード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@400;600&family=Jost:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* ── HPの帯（公開用/news.html から写したもの。hp_buhin/obi.css） ── */
+:root{
+  
+  --bg:#FCFBF7;
+  --ink:#1C1C1A;
+  --mute:#63625C;
+  --rule:#E3E2DC;
+  --accent:#1F5C3F;
+  --sora:#A9E1F5;
+  --midori:#2FBA68;
+  --shu:#D2552A;
+  --ki:#E8C547;
+  --kon:#3A6EA5;
+  --hada:#F6D8B8;
+
+  
+  --men-ki:#FBF2D8;
+  --men-sora:#EAF5FA;
+  --men-midori:#EDF5EC;
+  --men-hada:#F7E3D9;      
+
+  
+  --line-midori:#06C755;
+  --men-fuji:#EFEAF7;      
+
+  
+  
+  --f-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
+  --f-te:"Klee One","BIZ UDPMincho","Hiragino Mincho ProN",serif;
+  --f-en:"Jost","BIZ UDPGothic",sans-serif;
+  --f-hon:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+
+  --uchi:960px;                     
+
+  
+  --moji:1;
+  --pad:clamp(14px,3.2vw,32px);
+  --aki:clamp(40px,5.4vw,84px);
+}
+.obi{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);border-bottom:2.5px solid var(--ink);
+}
+.obi-uchi{
+  
+  max-width:1160px;margin:0 auto;padding-inline:var(--pad);
+  display:flex;align-items:center;gap:16px;min-height:58px;
+}
+.obi-na{
+  flex:none;font-family:var(--f-maru);font-weight:900;font-size:15px;
+  letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.obi-l{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  
+  min-width:0;
+}
+.obi-l::-webkit-scrollbar{display:none}
+.obi-l li{margin:0;flex:none}
+.obi-l a{
+  
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;
+  
+  font-family:var(--f-maru);font-weight:700;font-size:14.5px;letter-spacing:.04em;
+  color:var(--ink);text-decoration:none;
+  border:2.5px solid transparent;border-radius:999px;
+  white-space:nowrap;transition:background .14s ease,border-color .14s ease;
+}
+.obi-l a:hover{background:var(--men-ki);border-color:var(--ink)}
+.obi-l a:focus-visible{background:var(--men-ki)}
+@media (max-width:1023px){.obi-na{display:none}.obi-uchi{gap:0}.obi-l a{padding:6px 11px;font-size:13px}}
+@media (max-width:719px){.obi-uchi{padding-inline:12px;min-height:54px}}
+@media (prefers-reduced-motion:reduce){.obi-l a{transition:none}}
+.obi-l li + li{position:relative;padding-inline-start:10px;margin-inline-start:5px}
+.obi-l li + li::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;
+  transform:translateY(-50%);
+  width:2px;height:20px;background:#C4C2B9;
+}
+.obi-na{
+  padding-inline-end:16px;margin-inline-end:0;
+  border-inline-end:2.5px solid var(--ink);
+}
+.mz-obi{
+  margin:0;padding:14px 16px 16px;
+  background:var(--men-sora);border:2px dashed var(--ink);border-radius:16px;
+}
+.mz-obi-h{
+  margin:0 0 11px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:13.5px;line-height:1.8;color:var(--mute);
+}
+.mz-obi-h strong{color:var(--ink);font-family:var(--f-maru)}
+.obi-l a.obi-ima{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
+}
+.obi-l a.obi-ima:hover,.obi-l a.obi-ima:focus-visible{background:var(--ink)}
+.obi-s{position:relative}
+@media (min-width:720px){.obi-l a.obi-s::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+    border-radius:2px;background:#C4C2B9;
+  }.obi-l a.obi-ima::after{background:var(--bg);opacity:.5}}
+@media (max-width:719px){.obi-uchi{
+    display:block;padding-block:6px 7px;min-height:0;
+  }.obi-na{display:none}.obi-l{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    overflow:visible;
+  }.obi-l .o--manabu{grid-column:span 2}.obi-l li{min-width:0}.obi-l li + li{padding-inline-start:0;margin-inline-start:0}.obi-l li + li::before{display:none}.obi-l a{
+    width:100%;min-height:40px;padding:6px 3px;justify-content:center;
+    text-align:center;font-size:12.5px;letter-spacing:0;line-height:1.35;
+    border-width:2px;background:var(--bg);border-color:#C4C2B9;
+  }.obi-l a.obi-ima{background:var(--ink);border-color:var(--ink);color:var(--bg)}.obi-l a:hover,.obi-l a:focus-visible{border-color:var(--ink)}}
+.okuru-nobiru{
+  min-height:0;resize:none;overflow:hidden;
+  line-height:1.6;
+}
+.tobira-h,.tobira-m{
+  transform-box:fill-box;
+  animation:ug-tobira 60s linear 1 forwards;
+}
+.tobira-h{transform-origin:0% 50%}
+.tobira-m{transform-origin:100% 50%}
+@media (prefers-reduced-motion:reduce){.ug,.ukumo,.tobira-h,.tobira-m{animation:none}}
+.naoshi-obi{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:0 0 clamp(14px,2vw,20px);padding:12px 14px;
+  background:var(--men-midori);border:2.5px solid var(--accent);border-radius:14px;
+  font-size:13.5px;line-height:1.7;
+}
+.naoshi-obi b{font-family:var(--f-maru);color:var(--accent)}
+.naoshi-obi span{flex:1 1 160px;min-width:0;font-weight:700}
+.naoshi-obi .bansho-b{font-size:12.5px;padding:7px 14px;min-height:40px}
+:root[data-kotoba="en"] .obi-l a,
+:root[data-kotoba="ar"] .obi-l a{font-size:12.5px;padding-inline:11px;letter-spacing:0}
+:root[data-kotoba="en"] .obi-l li + li,
+:root[data-kotoba="ar"] .obi-l li + li{padding-inline-start:8px;margin-inline-start:3px}
+.obi-l a{gap:6px;padding-inline:10px}
+.obi-e{width:20px;height:20px;flex:none;line-height:0}
+.obi-e svg{display:block;width:100%;height:100%}
+@media (max-width:1099px){.obi-l a{gap:5px;padding-inline:9px}.obi-e{width:18px;height:18px}}
+@media (max-width:719px){.obi-l .o--manabu{grid-column:auto}}
+@media (max-width:719px){.obi-l .o--monka a{gap:2px;padding-inline:1px;font-size:11.5px}.obi-l .o--monka .obi-e{width:15px;height:15px}}
 /* ── 図解（zukai の CSS をそのまま） ── */
 .bk-zukai{--navy:#1d3a6b;--green:#1f6b45;--brown:#7a4a0e;--beige:#faf0e1;--blue:#edf2f9;--ink:#20252e;--sub:#4d5667;--line:#a6afbd}
 .bk-zukai *{box-sizing:border-box}
@@ -405,8 +551,6 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 .bk-title small { display: block; font-size: 12px; font-weight: 400; color: #5a6575; }
 .bk-tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; }
 .bk-tab { white-space: nowrap; padding: 0 10px; flex: none; }
-@media (max-width: 1250px) { .bk-title small { display: none; } .bk-head { gap: 8px; } }
-@media (min-width: 861px) and (max-width: 1150px) { .bk-title { display: none; } .bk-tabs { margin-left: auto; } }
 .bk-back { white-space: nowrap; }
 @media (min-width: 861px) { .bk-head { flex-wrap: nowrap; } .bk-title { min-width: 0; } }
 .bk-pdf { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 1.5px solid #1f6b45; color: #1f6b45; border-radius: 10px; font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -535,11 +679,143 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
   .bk-title small { display: none; }
 }
 @media print { .bk-head, .bk-right { display: none !important; } .bk-kw { background: none; border: 0; } }
+/* ══ HPに合わせる（2026-12-07 見本） ══ */
+html, body { background: var(--bg) !important; }
+.obi { position: static; }  /* このページでは、タブの帯だけを上に残す */
+.obi, .obi *, .bk-midashi, .bk-head, .bk-head * { box-sizing: border-box; }
+body { font-family: var(--f-hon); color: var(--ink); }
+.bk-zukai, .bk-shosai { background: transparent !important; }
+.bk-midashi { max-width: 1160px; margin: 0 auto; padding: 14px var(--pad) 6px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bk-midashi .bk-back { font-family: var(--f-maru); font-weight: 700; color: var(--ink); }
+.bk-midashi .bk-title { font-family: var(--f-maru); font-weight: 900; font-size: 24px; color: var(--ink); letter-spacing: .04em; margin: 0; }
+.bk-midashi .bk-title small { display: block; font-family: var(--f-hon); font-weight: 400; font-size: 13px; color: var(--mute); letter-spacing: 0; }
+.bk-head { background: var(--bg); border-bottom: 2.5px solid var(--ink); padding: 8px var(--pad); justify-content: flex-end; }
+.bk-head .bk-tabs { margin-right: auto; }
+.bk-tab, .bk-btn { font-family: var(--f-maru); font-weight: 700; border: 2px solid var(--ink); color: var(--ink); background: var(--bg); border-radius: 999px; }
+.bk-tab[aria-selected="true"], .bk-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); text-decoration: none; }
+.bk-tab:hover, .bk-btn:hover { background: var(--men-ki); }
+.bk-tab[aria-selected="true"]:hover, .bk-btn[aria-pressed="true"]:hover { background: var(--ink); }
+.bk-pdf { font-family: var(--f-maru); font-weight: 700; background: var(--shu); color: var(--bg); border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); padding: 0 18px; }
+.bk-pdf:hover { background: var(--shu); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.bk-hint { font-family: var(--f-te); font-size: 15px; color: var(--ink); }
+.bk-hint b { background: var(--men-ki); border-bottom: 2px dotted var(--ink); }
+.bk-kw { background: var(--men-ki); border-bottom-color: var(--ink); }
+.bk-kw:hover, .bk-kw:focus-visible { background: var(--ki); outline-color: var(--ink); }
+.bk-kw.bk-now { background: var(--ink); color: var(--bg); }
+.bk-zukai .tk-page { box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 var(--rule) !important; border-radius: 4px; }
+.bk-right { border-left: 2.5px solid var(--ink); background: var(--bg); }
+.bk-p-head { border-bottom: 2px solid var(--ink); }
+.bk-p-go, .bk-card h3, .bk-era h3, .bk-bu { font-family: var(--f-maru); font-weight: 900; color: var(--ink); }
+.bk-bu { color: var(--accent); }
+.bk-p-view { background: var(--men-sora); }
+.bk-p-img { box-shadow: 0 0 0 2px var(--ink); }
+.bk-mark { background: rgba(232, 197, 71, .45); outline-color: var(--ink); }
+.bk-mark-tag { background: var(--shu); color: #fff; font-family: var(--f-maru); }
+.bk-p-quote { background: var(--men-ki); border: 1.5px solid var(--ink); }
+.bk-p-quote::before { color: var(--ink); }
+.bk-p-foot { border-top: 2px solid var(--ink); }
+.bk-p-foot a { color: var(--ink); font-family: var(--f-maru); font-weight: 700; }
+.bk-card, .bk-qbox, .bk-era { background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--rule); }
+.bk-card.bk-oboeta { background: var(--men-midori); border-color: var(--ink); }
+.bk-card.bk-oboeta h3::after { color: var(--accent); border-color: var(--accent); }
+.bk-oboe[aria-pressed="true"] { background: var(--accent); border-color: var(--ink); color: #fff; }
+.bk-era.bk-ima { box-shadow: 4px 4px 0 var(--kon); }
+.bk-era.bk-tsugi { background: var(--men-midori); border-style: dashed; }
+.bk-tools input, .bk-memo { border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--f-hon); }
+.bk-choice { border: 2px solid var(--ink); border-radius: 14px; font-family: var(--f-hon); }
+.bk-choice:hover { background: var(--men-ki); }
+.bk-fig { border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+.bk-fig thead th, .bk-fig tbody th { background: var(--men-ki); color: var(--ink); font-family: var(--f-maru); }
+.bk-fig thead th button { color: var(--ink); font-family: var(--f-maru); }
+.bk-fig td.bk-on { background: var(--men-sora); color: var(--ink); }
+.bk-fig td.bk-tsugi { background: var(--men-midori); color: var(--accent); border-color: var(--accent); }
+.bk-shutten, .bk-shutten a { color: var(--mute); }
+.bk-p-empty b { font-family: var(--f-maru); }
+@media (max-width: 860px) {
+  .bk-midashi .bk-title { font-size: 19px; }
+  .bk-right { border-left: 0; }
+  .bk-head .bk-pdf { padding: 0 12px; }
+  .bk-head { position: static; }
+  .bk-head .bk-tabs { flex-wrap: wrap; overflow: visible; }
+  .bk-tab { font-size: 14px; }
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ill-m-okuru" data-vb="0 0 96 96"><title>封筒と、上を向いた矢印</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="44" width="72" height="40" rx="5" fill="#FCFBF7"/>
+<path d="M12 49 48 72 84 49" fill="#3A6EA5"/>
+<path d="M12 82 38 62M84 82 58 62" fill="none" stroke-width="2.2"/>
+<path d="M42 40V22H32L48 6l16 16H54v18z" fill="#D2552A"/>
+</g></g><g id="ill-m-bansho" data-vb="0 0 96 96"><title>重なった実践の写真</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 48 50)"><rect x="18" y="22" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<g transform="rotate(7 48 50)"><rect x="20" y="20" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<rect x="20" y="28" width="56" height="48" rx="4" fill="#FCFBF7"/>
+<rect x="26" y="34" width="44" height="26" rx="2" fill="#A9E1F5"/>
+<path d="M26 60 40 44l10 10 10-12 10 18z" fill="#1F5C3F" stroke-width="2.2"/>
+<circle cx="62" cy="39" r="4" fill="#E8C547" stroke-width="2.2"/>
+<path d="M28 67h30M28 72h20" fill="none" stroke-width="2.6"/>
+</g></g><g id="ill-m-nittei" data-vb="0 0 96 96"><title>日づけに印のついたカレンダー</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 10v14M68 10v14" fill="none" stroke-width="5"/>
+<rect x="12" y="20" width="72" height="66" rx="5" fill="#FCFBF7"/>
+<path d="M17 20h62a5 5 0 0 1 5 5v13H12V25a5 5 0 0 1 5-5z" fill="#D2552A"/>
+<rect x="21" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="61" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="21" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="64" width="14" height="10" rx="2" fill="#E8C547" stroke-width="2.2"/>
+<rect x="61" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<circle cx="48" cy="69" r="11" fill="none" stroke="#D2552A" stroke-width="3.4"/>
+</g></g><g id="ill-m-komari" data-vb="0 0 96 96"><title>はてなの入った、ふきだし</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14h56a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H52L30 88l5-22H20a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#FCFBF7"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke-width="10"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke="#D2552A" stroke-width="5.6"/>
+<circle cx="48" cy="57" r="4.6" fill="#1C1C1A" stroke="none"/>
+<circle cx="48" cy="57" r="2.4" fill="#D2552A" stroke="none"/>
+</g></g><g id="ill-m-hajime" data-vb="0 0 96 96"><title>5段の階段と、いちばん上の旗</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M77 24V8" fill="none" stroke-width="4"/>
+<path d="M77 6 92 12 77 18z" fill="#E8C547"/>
+<rect x="8" y="74" width="16" height="10" rx="2" fill="#A9E1F5"/>
+<rect x="23" y="61" width="16" height="23" rx="2" fill="#E8C547"/>
+<rect x="38" y="48" width="16" height="36" rx="2" fill="#2FBA68"/>
+<rect x="53" y="35" width="16" height="49" rx="2" fill="#3A6EA5"/>
+<rect x="68" y="22" width="16" height="62" rx="2" fill="#D2552A"/>
+<path d="M6 86h84" fill="none" stroke-width="3"/>
+</g></g><g id="ill-m-about" data-vb="0 0 96 96"><title>黒板</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 66 18 86M70 66l8 20" fill="none" stroke-width="4"/>
+<rect x="10" y="14" width="76" height="52" rx="3" fill="#1F5C3F"/>
+<path d="M20 30h34M20 40h44M20 50h26" fill="none" stroke="#FCFBF7" stroke-width="3.4"/>
+<path d="M58 46l7 8 13-18" fill="none" stroke="#E8C547" stroke-width="5"/>
+<rect x="8" y="64" width="80" height="8" rx="3" fill="#E8C547"/>
+</g></g><g id="ill-m-news" data-vb="0 0 96 96"><title>新聞</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(5 48 50)"><rect x="22" y="16" width="58" height="60" rx="3" fill="#FCFBF7"/></g>
+<rect x="12" y="24" width="62" height="58" rx="3" fill="#FCFBF7"/>
+<rect x="18" y="30" width="50" height="12" rx="2" fill="#D2552A"/>
+<rect x="18" y="48" width="22" height="18" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<path d="M46 51h22M46 57h22M46 63h16M18 72h50M18 77h32" fill="none" stroke-width="2.4"/>
+</g></g><g id="ill-m-monka" data-vb="0 0 96 96"><title>表紙に「文」の字がある緑の冊子</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(8 52 50)"><rect x="30" y="14" width="50" height="66" rx="3" fill="#A9E1F5"/></g>
+<rect x="18" y="14" width="54" height="70" rx="3" fill="#2FBA68"/>
+<path d="M26 14v70" fill="none" stroke-width="2.4"/>
+<rect x="33" y="26" width="32" height="34" rx="3" fill="#FCFBF7"/>
+<path d="M49 30v4M38 36h22M42 38c3 9 8 15 16 18M56 38c-3 9-8 15-16 18" fill="none" stroke-width="3"/>
+<path d="M34 70h30M34 76h18" fill="none" stroke="#FCFBF7" stroke-width="3"/>
+</g></g></defs></svg><nav class="obi" aria-label="みんなの特活ひろば（仮）の中の、8 の行き先">
+  <div class="obi-uchi">
+    <ul class="obi-l">
+      <li class="o--okuru"><a class="obi-s p--okuru s--okuru" href="okuru.html#okuru"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-okuru"/></svg></span><span class="obi-ji" data-en="Send" data-ar="أرسل">送る</span></a></li>
+      <li class="o--bansho"><a class="obi-s p--bansho s--bansho" href="bansho.html#bansho"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-bansho"/></svg></span><span class="obi-ji" data-en="Practices" data-ar="الممارسات">実践集</span></a></li>
+      <li class="o--ima"><a class="obi-s p--atsumaru s--ima" href="atsumaru.html#ima"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-nittei"/></svg></span><span class="obi-ji" data-en="Societies" data-ar="الجمعيات">研究会</span></a></li>
+      <li class="o--komari"><a class="obi-s p--komari s--komari" href="komari.html#komari"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-komari"/></svg></span><span class="obi-ji" data-en="Questions" data-ar="الأسئلة">お悩み</span></a></li>
+      <li class="o--manabu"><a class="obi-s p--manabu s--manabu" href="manabu.html#manabu"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-hajime"/></svg></span><span class="obi-ji" data-en="Tools" data-ar="أدوات">グッズ</span></a></li>
+      <li class="o--about"><a class="obi-s p--shiru s--about" href="shiru.html#about"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-about"/></svg></span><span class="obi-ji" data-en="About Tokkatsu" data-ar="عن توكاتسو">特活とは</span></a></li>
+      <li class="o--news"><a class="obi-s p--news s--news obi-ima" href="news.html" aria-current="page"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-news"/></svg></span><span class="obi-ji" data-en="News" data-ar="الأخبار">ニュース</span></a></li>
+      <li class="o--monka"><a class="obi-s p--shiru s--monka" href="shiru.html#monka"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-monka"/></svg></span><span class="obi-ji" data-en="MEXT documents" data-ar="وثائق وزارة التعليم">文科省資料</span></a></li>
+    </ul>
+  </div>
+</nav>
+<div class="bk-midashi"><a class="bk-back" href="news.html">← ニュースへ</a><h1 class="bk-title">答申（案）を原文で読む<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></h1></div>
 <header class="bk-head">
-  <a class="bk-back" href="news.html">← ニュースへ</a><div class="bk-title">答申（案）を原文で読む<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></div>
   <div class="bk-tabs" role="tablist">
     <button class="bk-tab" role="tab" id="bk-t1" aria-selected="true" aria-controls="bk-v1">図解で読む</button>
     <button class="bk-tab" role="tab" id="bk-t5" aria-selected="false" aria-controls="bk-v5">くわしく読む</button>
@@ -552,7 +828,7 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 <div class="bk-wrap">
   <main class="bk-left">
     <section id="bk-v1" role="tabpanel" aria-labelledby="bk-t1">
-      <p class="bk-hint"><b>このような言葉</b>を押すと、右に答申（案）の原文が出て、その場所に印が付きます。</p>
+      <p class="bk-hint"><b>このような言葉</b>を押すと、右（スマホでは全面）に答申（案）の原文が出て、その場所に印が付きます。</p>
       <div class="bk-zukai" id="bk-zukai">
 <section class="tk-page cover">
 <header><span><b>校内向け資料</b>｜特別活動（特活）</span><span>1 / 5</span></header>
