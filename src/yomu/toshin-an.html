@@ -681,6 +681,10 @@ body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; c
 @media print { .bk-head, .bk-right { display: none !important; } .bk-kw { background: none; border: 0; } }
 /* ══ HPに合わせる（2026-12-07 見本） ══ */
 html, body { background: var(--bg) !important; }
+/* iPhone の Safari が字を自動で大きくしないように（縮めて見せる図解からあふれるため。2026-12-07 iPhone で重なり） */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 画面で読むときは、ページの高さを中身に合わせてのばす（万一あふれても、下の出典に重ならない）。印刷・PDFは A4 のまま */
+@media screen { .bk-zukai .tk-page { height: auto !important; min-height: 297mm; } }
 .obi { position: static; }  /* このページでは、タブの帯だけを上に残す */
 .obi, .obi *, .bk-midashi, .bk-head, .bk-head * { box-sizing: border-box; }
 body { font-family: var(--f-hon); color: var(--ink); }
