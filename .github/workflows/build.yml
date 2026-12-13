@@ -20,6 +20,9 @@ on:
     branches: [main]
     paths: ['src/**', 'build.py', 'sumaho_haba.py', '.github/workflows/build.yml']
   workflow_dispatch: {}
+  # みんなの特活しらべ：毎朝6時（日本）に答えを読み直す。しらべを公開するときに # を外す
+  # schedule:
+  #   - cron: '0 21 * * *'
 
 permissions:
   contents: write      # 送られたPDFを画像に変えて、その結果を書き戻すため
@@ -174,6 +177,33 @@ jobs:
             echo "kaeta=no" >> "$GITHUB_OUTPUT"
           fi
 
+      # ══ みんなの特活しらべ（2026-12-13）════════════════════
+      #   グループのアンケートの答えを読み、**数のまとめだけ**を
+      #   src/shirabe/*.json に書いて、ページ（src/yomu/shirabe.html）と
+      #   LINE の絵（src/ogp/ogp-shirabe-MMDD.png）を作ります。
+      #   ★"kokai": true のしらべが無いときは、何もしません。
+      #   ★答えの表の場所は Secret「SHIRABE_CSV_<ID>」。無ければ前のまとめのまま。
+      #   ★絵の字のために Noto を入れます（入れないと字が豆腐になる）。
+      - name: みんなの特活しらべを集める
+        id: shirabe
+        env:
+          SHIRABE_CSV_CLUB_KAISU: ${{ secrets.SHIRABE_CSV_CLUB_KAISU }}
+        run: |
+          set -e
+          if ! grep -lq '"kokai": true' src/shirabe/*.json 2>/dev/null; then
+            echo "公開するしらべはありません"
+            echo "kaeta=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || echo '⚠ 日本語の字体を入れられませんでした'
+          python3 shirabe.py
+          if [ -n "$(git status --porcelain src/shirabe src/yomu src/ogp)" ]; then
+            echo "kaeta=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "kaeta=no" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 組み立てる（検問に引っかかったら、ここで止まる）
         run: python3 build.py
 
@@ -181,13 +211,13 @@ jobs:
       #   ★1回の push にまとめます。2回に分けると、2つめが弾かれます
       #     （1つめで main が進むので、こちらの HEAD が古くなります）。
       - name: 画像にしたぶんを書き戻す
-        if: steps.pdf.outputs.kaeta == 'yes' || steps.webp.outputs.kaeta == 'yes' || steps.goods.outputs.kaeta == 'yes'
+        if: steps.pdf.outputs.kaeta == 'yes' || steps.webp.outputs.kaeta == 'yes' || steps.goods.outputs.kaeta == 'yes' || steps.shirabe.outputs.kaeta == 'yes'
         run: |
           git config user.name  'tokkatsu-bot'
           git config user.email 'bot@users.noreply.github.com'
           # グッズのぶん（作成者を消したファイル・見本・mihon: を足した .md）も
           #   いっしょに1回で押します。分けると、2つめが弾かれます。
-          git add -A src/shiryo src/bansho src/downloads src/goods
+          git add -A src/shiryo src/bansho src/downloads src/goods src/shirabe src/yomu src/ogp
           git commit -m '送られたPDFと写真を軽くし、グッズの作成者を消して見本を作る' || exit 0
           git push origin HEAD:main
 
