@@ -20,9 +20,9 @@ on:
     branches: [main]
     paths: ['src/**', 'build.py', 'sumaho_haba.py', '.github/workflows/build.yml']
   workflow_dispatch: {}
-  # みんなの特活しらべ：毎朝6時（日本）に答えを読み直す。しらべを公開するときに # を外す
-  # schedule:
-  #   - cron: '0 21 * * *'
+  # みんなの特活しらべ：毎朝6時（日本）に答えを読み直す（2026-12-13 公開）
+  schedule:
+    - cron: '0 21 * * *'
 
 permissions:
   contents: write      # 送られたPDFを画像に変えて、その結果を書き戻すため

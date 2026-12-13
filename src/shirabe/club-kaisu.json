@@ -1,6 +1,6 @@
 {
   "id": "club-kaisu",
-  "kokai": false,
+  "kokai": true,
   "dai": "クラブ活動の実質的な活動回数",
   "mijika": "クラブ活動の回数",
   "toi": "今年度の実質的な活動回数は、何回設定されていますか。",
