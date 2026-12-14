@@ -222,7 +222,7 @@
 .bk-zukai .sk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
 .bk-zukai .sk-step{position:relative;border:1px solid var(--line);border-radius:2mm;padding:2mm;background:var(--blue);font-size:10.5pt;line-height:1.55;text-align:center}
 .bk-zukai .sk-step b{display:block;color:var(--navy);font-size:11pt}
-.bk-zukai .sk-step:not(:last-child):after{content:"";position:absolute;width:2.2mm;height:2.2mm;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg);right:-3.7mm;top:50%}
+.bk-zukai .sk-step:not(:first-child):before{content:"";position:absolute;width:2.2mm;height:2.2mm;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg);left:-3.5mm;top:50%}
 .bk-zukai .sk-step.goal{background:var(--lgreen);border-color:var(--green)}
 .bk-zukai .sk-step.goal b{color:var(--green)}
 .bk-zukai .sk-mk{display:grid;grid-template-columns:36mm 1fr;border-top:1px solid var(--line)}
@@ -249,7 +249,7 @@
 .bk-zukai .sk-tl .col b{display:block;color:var(--navy);font-size:11.5pt}
 .bk-zukai .sk-tl .col.mid{background:var(--lgreen);border-color:var(--green)}
 .bk-zukai .sk-tl .col.mid b{color:var(--green)}
-.bk-zukai .sk-tl .col:not(:last-child):after{content:"";position:absolute;width:2.2mm;height:2.2mm;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg);right:-4.2mm;top:50%}
+.bk-zukai .sk-tl .col:not(:first-child):before{content:"";position:absolute;width:2.2mm;height:2.2mm;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg);left:-3mm;top:50%}
 .bk-zukai .sk-brace{display:grid;grid-template-columns:1fr 1fr 1.25fr 1.3fr;margin-bottom:1mm}
 .bk-zukai .sk-brace>div{grid-column:1/3;margin:0 2.5mm;border:1.5px solid var(--navy);border-bottom:0;border-radius:2mm 2mm 0 0;height:3mm}
 .bk-zukai .sk-brace-l{font-size:11pt;font-weight:700;color:var(--navy);margin:0 2.5mm 1mm}
