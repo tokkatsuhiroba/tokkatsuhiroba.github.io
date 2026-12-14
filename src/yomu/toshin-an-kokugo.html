@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中教審の答申（案）（令和8年12月7日）の国語の章を、図解と原文で読むページ。図解の言葉を押すと、原文のその場所に印が付きます。キーワード30語つき。">
+<title>答申（案）を原文で読む｜国語</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@400;600&family=Jost:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ── HPの帯（公開用/news.html から写したもの。hp_buhin/obi.css） ── */
+:root{
+  
+  --bg:#FCFBF7;
+  --ink:#1C1C1A;
+  --mute:#63625C;
+  --rule:#E3E2DC;
+  --accent:#1F5C3F;
+  --sora:#A9E1F5;
+  --midori:#2FBA68;
+  --shu:#D2552A;
+  --ki:#E8C547;
+  --kon:#3A6EA5;
+  --hada:#F6D8B8;
+
+  
+  --men-ki:#FBF2D8;
+  --men-sora:#EAF5FA;
+  --men-midori:#EDF5EC;
+  --men-hada:#F7E3D9;      
+
+  
+  --line-midori:#06C755;
+  --men-fuji:#EFEAF7;      
+
+  
+  
+  --f-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
+  --f-te:"Klee One","BIZ UDPMincho","Hiragino Mincho ProN",serif;
+  --f-en:"Jost","BIZ UDPGothic",sans-serif;
+  --f-hon:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+
+  --uchi:960px;                     
+
+  
+  --moji:1;
+  --pad:clamp(14px,3.2vw,32px);
+  --aki:clamp(40px,5.4vw,84px);
+}
+.obi{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);border-bottom:2.5px solid var(--ink);
+}
+.obi-uchi{
+  
+  max-width:1160px;margin:0 auto;padding-inline:var(--pad);
+  display:flex;align-items:center;gap:16px;min-height:58px;
+}
+.obi-na{
+  flex:none;font-family:var(--f-maru);font-weight:900;font-size:15px;
+  letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.obi-l{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  
+  min-width:0;
+}
+.obi-l::-webkit-scrollbar{display:none}
+.obi-l li{margin:0;flex:none}
+.obi-l a{
+  
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;
+  
+  font-family:var(--f-maru);font-weight:700;font-size:14.5px;letter-spacing:.04em;
+  color:var(--ink);text-decoration:none;
+  border:2.5px solid transparent;border-radius:999px;
+  white-space:nowrap;transition:background .14s ease,border-color .14s ease;
+}
+.obi-l a:hover{background:var(--men-ki);border-color:var(--ink)}
+.obi-l a:focus-visible{background:var(--men-ki)}
+@media (max-width:1023px){.obi-na{display:none}.obi-uchi{gap:0}.obi-l a{padding:6px 11px;font-size:13px}}
+@media (max-width:719px){.obi-uchi{padding-inline:12px;min-height:54px}}
+@media (prefers-reduced-motion:reduce){.obi-l a{transition:none}}
+.obi-l li + li{position:relative;padding-inline-start:10px;margin-inline-start:5px}
+.obi-l li + li::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;
+  transform:translateY(-50%);
+  width:2px;height:20px;background:#C4C2B9;
+}
+.obi-na{
+  padding-inline-end:16px;margin-inline-end:0;
+  border-inline-end:2.5px solid var(--ink);
+}
+.mz-obi{
+  margin:0;padding:14px 16px 16px;
+  background:var(--men-sora);border:2px dashed var(--ink);border-radius:16px;
+}
+.mz-obi-h{
+  margin:0 0 11px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:13.5px;line-height:1.8;color:var(--mute);
+}
+.mz-obi-h strong{color:var(--ink);font-family:var(--f-maru)}
+.obi-l a.obi-ima{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
+}
+.obi-l a.obi-ima:hover,.obi-l a.obi-ima:focus-visible{background:var(--ink)}
+.obi-s{position:relative}
+@media (min-width:720px){.obi-l a.obi-s::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+    border-radius:2px;background:#C4C2B9;
+  }.obi-l a.obi-ima::after{background:var(--bg);opacity:.5}}
+@media (max-width:719px){.obi-uchi{
+    display:block;padding-block:6px 7px;min-height:0;
+  }.obi-na{display:none}.obi-l{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    overflow:visible;
+  }.obi-l .o--manabu{grid-column:span 2}.obi-l li{min-width:0}.obi-l li + li{padding-inline-start:0;margin-inline-start:0}.obi-l li + li::before{display:none}.obi-l a{
+    width:100%;min-height:40px;padding:6px 3px;justify-content:center;
+    text-align:center;font-size:12.5px;letter-spacing:0;line-height:1.35;
+    border-width:2px;background:var(--bg);border-color:#C4C2B9;
+  }.obi-l a.obi-ima{background:var(--ink);border-color:var(--ink);color:var(--bg)}.obi-l a:hover,.obi-l a:focus-visible{border-color:var(--ink)}}
+.okuru-nobiru{
+  min-height:0;resize:none;overflow:hidden;
+  line-height:1.6;
+}
+.tobira-h,.tobira-m{
+  transform-box:fill-box;
+  animation:ug-tobira 60s linear 1 forwards;
+}
+.tobira-h{transform-origin:0% 50%}
+.tobira-m{transform-origin:100% 50%}
+@media (prefers-reduced-motion:reduce){.ug,.ukumo,.tobira-h,.tobira-m{animation:none}}
+.naoshi-obi{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:0 0 clamp(14px,2vw,20px);padding:12px 14px;
+  background:var(--men-midori);border:2.5px solid var(--accent);border-radius:14px;
+  font-size:13.5px;line-height:1.7;
+}
+.naoshi-obi b{font-family:var(--f-maru);color:var(--accent)}
+.naoshi-obi span{flex:1 1 160px;min-width:0;font-weight:700}
+.naoshi-obi .bansho-b{font-size:12.5px;padding:7px 14px;min-height:40px}
+:root[data-kotoba="en"] .obi-l a,
+:root[data-kotoba="ar"] .obi-l a{font-size:12.5px;padding-inline:11px;letter-spacing:0}
+:root[data-kotoba="en"] .obi-l li + li,
+:root[data-kotoba="ar"] .obi-l li + li{padding-inline-start:8px;margin-inline-start:3px}
+.obi-l a{gap:6px;padding-inline:10px}
+.obi-e{width:20px;height:20px;flex:none;line-height:0}
+.obi-e svg{display:block;width:100%;height:100%}
+@media (max-width:1099px){.obi-l a{gap:5px;padding-inline:9px}.obi-e{width:18px;height:18px}}
+@media (max-width:719px){.obi-l .o--manabu{grid-column:auto}}
+@media (max-width:719px){.obi-l .o--monka a{gap:2px;padding-inline:1px;font-size:11.5px}.obi-l .o--monka .obi-e{width:15px;height:15px}}
+/* ── 図解（zukai の CSS をそのまま） ── */
+.bk-zukai{--navy:#1d3a6b;--green:#1f6b45;--brown:#7a4a0e;--beige:#faf0e1;--blue:#edf2f9;--ink:#20252e;--sub:#4d5667;--line:#a6afbd}
+.bk-zukai *{box-sizing:border-box}
+.bk-zukai{margin:0;background:#e9ecef;color:var(--ink);font-family:"Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif;font-size:11.5pt;line-height:1.7}
+.bk-zukai p,.bk-zukai h1,.bk-zukai h2,.bk-zukai h3,.bk-zukai h4,.bk-zukai figure{margin:0}
+.bk-zukai strong{font-weight:700}
+.bk-zukai .tk-page{width:210mm;height:297mm;padding:12mm 14mm 10mm;background:#fff;margin:8mm auto;display:flex;flex-direction:column;break-after:page;position:relative}
+.bk-zukai .tk-page:last-child{break-after:auto}
+.bk-zukai header{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--navy);padding-bottom:3mm;font-size:10pt;color:var(--sub);margin-bottom:6mm;flex:none}
+.bk-zukai header b{color:var(--navy)}
+.bk-zukai main{flex:1;min-height:0}
+.bk-zukai footer{margin-top:4mm;padding-top:2mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:4mm;color:var(--sub);font-size:9pt;line-height:1.6;flex:none}
+.bk-zukai footer span:last-child{white-space:nowrap}
+.bk-zukai h1{font-size:26pt;line-height:1.4;letter-spacing:.015em;color:var(--navy);margin:1.5mm 0 3mm}
+.bk-zukai h2{font-size:21pt;line-height:1.45;color:var(--navy);margin-bottom:3mm}
+.bk-zukai h3{font-size:14pt;line-height:1.5;color:var(--navy);margin:4mm 0 2.5mm}
+.bk-zukai h4{font-size:13pt;line-height:1.55;color:var(--navy);margin-bottom:2mm}
+.bk-zukai .eyebrow{color:var(--green);font-size:11pt;font-weight:700;letter-spacing:.05em}
+.bk-zukai .tag,.bk-zukai .num{border:1.5px solid var(--navy);color:var(--navy);border-radius:5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.bk-zukai .tag{font-size:13pt;padding:.2mm 2mm;vertical-align:2px;margin-right:2mm}
+.bk-zukai .num{font-size:11.5pt;width:6.5mm;height:6.5mm;flex:none;background:#fff;margin-right:2mm}
+.bk-zukai .lede{margin-bottom:5mm}
+.bk-zukai .note{font-size:9.5pt;color:var(--sub);line-height:1.7}
+.bk-zukai .box{border:1.5px solid var(--navy);border-radius:3mm;padding:4mm}
+.bk-zukai .card{border:1.5px solid var(--navy);border-radius:3mm;padding:4mm}
+.bk-zukai .cap{font-size:10pt;color:var(--sub);margin-top:2mm;line-height:1.7}
+.bk-zukai .warning{border:1.5px solid var(--brown);background:var(--beige);border-radius:2.5mm;padding:3mm 4mm;font-size:10pt;line-height:1.7}
+.bk-zukai .warning b{color:var(--brown);margin-right:2mm}
+.bk-zukai .cover .lede{font-size:11.5pt;line-height:1.7;margin-bottom:1mm}
+.bk-zukai .hero{display:block;width:148mm;height:55mm;object-fit:contain;margin:0 auto 1mm}
+.bk-zukai .cover h3{margin:1mm 0 1mm;font-size:12.5pt}
+.bk-zukai .venn{height:44mm;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;padding:0 2mm}
+.bk-zukai .ring{position:absolute;top:1mm;height:41mm;width:104mm;border:1.5px solid var(--navy);border-radius:50%;background:rgba(237,242,249,.55);left:0}
+.bk-zukai .ring.right{left:auto;right:0;border-color:var(--green);border-style:dashed;background:rgba(235,245,239,.45)}
+.bk-zukai .venn-copy{z-index:1;position:relative;width:66mm;justify-self:start;padding-left:3mm}
+.bk-zukai .venn-copy.right{justify-self:end;padding-left:0;padding-right:3mm}
+.bk-zukai .venn-copy b{font-size:13pt;line-height:1.6;display:block;color:var(--navy)}
+.bk-zukai .venn-copy.right b{color:var(--green)}
+.bk-zukai .venn-copy small{font-size:9.5pt;display:block;line-height:1.6;margin-top:1mm}
+.bk-zukai .overlap{position:absolute;left:50%;top:15mm;transform:translateX(-50%);font-size:10pt;font-weight:700;line-height:1.5;z-index:2;width:39mm;background:#fff;padding:1mm;border-radius:2mm}
+.bk-zukai .directions{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0 3mm}
+.bk-zukai .directions .card{padding:2.5mm 3mm;background:var(--blue)}
+.bk-zukai .directions h4{font-size:11.5pt;line-height:1.55;margin:0 0 1.5mm}
+.bk-zukai .directions p{font-size:11.5pt;line-height:1.7}
+.bk-zukai .directions .num{width:5mm;height:5mm;font-size:10pt;margin-right:1mm}
+.bk-zukai .grid4{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.bk-zukai .grid4 .card{padding:4mm;min-height:91mm}
+.bk-zukai .grid4 h4{margin-bottom:3mm}
+.bk-zukai .grid4 h4 small{display:block;font-size:10pt;font-weight:500;color:var(--sub);margin-left:8.5mm}
+.bk-zukai .grid4 p+p{margin-top:3mm}
+.bk-zukai .grid4 .card:nth-child(2),.bk-zukai .grid4 .card:nth-child(3){background:var(--blue)}
+.bk-zukai .grid4 .detail{font-size:11.5pt}
+.bk-zukai .extra{margin-top:5mm;border-top:1px solid var(--line);padding-top:3mm;font-size:10pt;line-height:1.7}
+.bk-zukai .verdict{padding:4mm 6mm;text-align:center;margin-bottom:4mm}
+.bk-zukai .verdict .big{font-size:17pt;line-height:1.65;color:var(--navy);font-weight:700}
+.bk-zukai .verdict .note{margin-top:2mm}
+.bk-zukai .cycle{position:relative;padding:0 0 7mm}
+.bk-zukai .cycle-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.bk-zukai .cycle .card{padding:3mm;background:var(--blue);position:relative}
+.bk-zukai .cycle h4{font-size:13pt}
+.bk-zukai .cycle h4 small{display:block;font-size:10pt;color:var(--sub);font-weight:500}
+.bk-zukai .cycle p{font-size:11.5pt}
+.bk-zukai .cycle .card:not(:last-child):after,.bk-zukai .stage:not(:last-child):after{content:"";position:absolute;width:2.5mm;height:2.5mm;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg);right:-4.5mm;top:50%}
+.bk-zukai .return-line{position:absolute;bottom:1mm;left:16%;right:16%;height:5mm;border:1.5px solid var(--navy);border-top:0;border-radius:0 0 3mm 3mm}
+.bk-zukai .return-line:before{content:"";position:absolute;left:-1.5mm;top:0;width:2.5mm;height:2.5mm;border-top:1.5px solid var(--navy);border-left:1.5px solid var(--navy);transform:rotate(45deg)}
+.bk-zukai .principles{list-style:none;margin:0;padding:0}
+.bk-zukai .principles li{display:flex;align-items:flex-start;margin-bottom:2mm}
+.bk-zukai .principles .num{height:5.5mm;width:5.5mm;font-size:10pt;margin-top:.8mm}
+.bk-zukai .principles p{flex:1}
+.bk-zukai table{border-collapse:collapse;width:100%;font-size:11.5pt;line-height:1.7}
+.bk-zukai td,.bk-zukai th{border:1px solid var(--line);padding:2.5mm 3mm;text-align:left;vertical-align:top}
+.bk-zukai th{font-weight:700;background:var(--blue);width:31mm;color:var(--navy)}
+.bk-zukai .flow-title{font-size:13pt;color:var(--navy);font-weight:700;margin-bottom:3mm}
+.bk-zukai .flow-row{padding:3mm;border:1.5px solid var(--navy);border-radius:3mm;margin-bottom:3mm}
+.bk-zukai .flow-row.second{border-style:dashed;background:#f3f8f4;border-color:var(--green)}
+.bk-zukai .flow-label{font-size:12pt;color:var(--navy);font-weight:700;margin-bottom:2mm}
+.bk-zukai .flow-row.second .flow-label{color:var(--green)}
+.bk-zukai .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.bk-zukai .stage{position:relative;background:var(--blue);border:1px solid var(--line);border-radius:2mm;padding:2mm 1.5mm;text-align:center;min-height:22mm;font-size:10pt;line-height:1.6}
+.bk-zukai .stage b{display:block;font-size:11.5pt}
+.bk-zukai .stage small{font-size:9pt;display:block}
+.bk-zukai .stage:not(:last-child):after{right:-3.5mm;width:2mm;height:2mm}
+.bk-zukai .topics{display:grid;gap:3mm;margin-top:5mm}
+.bk-zukai .topic{border:1.5px solid var(--navy);border-radius:2.5mm;padding:3mm 4mm;display:flex;align-items:flex-start;gap:1mm}
+.bk-zukai .topic:nth-child(even){background:var(--blue)}
+.bk-zukai .topic .num{margin-top:.8mm}
+.bk-zukai .topic p{flex:1;font-size:11.5pt;line-height:1.7}
+.bk-zukai .topic b{color:var(--navy)}
+.bk-zukai .school .grid4{gap:4mm}
+.bk-zukai .school .grid4 .card{padding:3mm}
+.bk-zukai .school .grid4 p+p{margin-top:2.5mm}
+.bk-zukai .school .extra{margin-top:4mm}
+.bk-zukai .tokatsu .verdict{padding:3mm 4mm;margin-bottom:3mm}
+.bk-zukai .tokatsu .verdict .big{font-size:15pt;line-height:1.55}
+.bk-zukai .tokatsu h3{font-size:13pt;margin:3mm 0 2mm}
+.bk-zukai .tokatsu .cycle .card{padding:2.5mm}
+.bk-zukai .tokatsu .cycle h4{font-size:12pt}
+.bk-zukai .tokatsu .cycle h4 small{display:inline;font-size:9pt}
+.bk-zukai .tokatsu .principles li{margin-bottom:1mm}
+.bk-zukai .tokatsu td,.bk-zukai .tokatsu th{padding:2mm 3mm}
+.bk-zukai .classroom .stage{min-height:18mm}
+.bk-zukai .classroom .topics{margin-top:4mm;gap:2.5mm}
+@media print{.bk-zukai,.bk-zukai{background:#fff;margin:0;padding:0}
+.bk-zukai .tk-page{margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen{.bk-zukai .tk-page{box-shadow:0 1px 7px #00000013}}
+.bk-zukai .diagram{width:100%;display:block;overflow:visible}
+.bk-zukai .diagram text{font-family:"Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif;fill:var(--ink);font-size:14px}
+.bk-zukai .diagram .small{font-size:12px}
+.bk-zukai .diagram .bold{font-weight:700;fill:var(--navy)}
+.bk-zukai .diagram .green{fill:var(--green)}
+.bk-zukai .diagram .big{font-size:22px;font-weight:700;fill:var(--navy)}
+.bk-zukai .figure-title{font-size:13pt;line-height:1.4;color:var(--navy);margin:0 0 2mm;display:flex;align-items:center;gap:2mm}
+.bk-zukai .fig-letter{font-size:10pt;border:1.5px solid var(--navy);border-radius:4px;width:5.5mm;height:5.5mm;display:inline-flex;align-items:center;justify-content:center}
+.bk-zukai .fig-block{margin-bottom:5mm}
+.bk-zukai .fig-note{font-size:11pt;line-height:1.7;margin-top:2mm}
+.bk-zukai .time .fig-block{margin-bottom:6mm}
+.bk-zukai .icon{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+.bk-zukai .directions h4{display:flex;gap:2mm;align-items:flex-start}
+.bk-zukai .directions p{font-size:11pt}
+.bk-zukai .directions .card{padding:2.5mm}
+.bk-zukai .cover .hero{height:55mm}
+.bk-zukai .cover .directions{margin-bottom:3mm}
+.bk-zukai .info .extra{font-size:10pt;margin-top:4mm}
+.bk-zukai .eval-head{display:grid;grid-template-columns:27% 27% 46%;font-size:12pt;font-weight:700;color:var(--navy);margin-top:1mm;margin-bottom:1mm}
+.bk-zukai .eval-head span{padding:1mm 2mm}
+.bk-zukai .eval-head span:last-child{color:var(--green)}
+.bk-zukai .eval-row{display:grid;grid-template-columns:27% 27% 46%;border-top:1px solid var(--line);min-height:15mm;align-items:center;font-size:11pt;line-height:1.6}
+.bk-zukai .eval-row>div{padding:2mm}
+.bk-zukai .eval-row>div:last-child{background:#f3f8f4}
+.bk-zukai .eval-row .abc{font-size:11pt;white-space:nowrap}
+.bk-zukai .eval-row.last{align-items:stretch}
+.bk-zukai .eval-row.last>div{display:flex;align-items:center;flex-wrap:wrap;gap:1mm}
+.bk-zukai .cancel{position:relative;display:inline-block}
+.bk-zukai .cancel svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--brown);stroke-width:2}
+.bk-zukai .eval-detail{font-size:11pt;line-height:1.7}
+.bk-zukai .eval-detail p+p{margin-top:2mm}
+.bk-zukai .eval-detail .route{border:1px solid var(--green);border-radius:2mm;padding:2mm;margin-top:2mm;width:100%}
+.bk-zukai .tokatsu .verdict{margin-bottom:3mm}
+.bk-zukai .tokatsu .figure-title{margin-top:0}
+.bk-zukai .tokatsu .fig-block{margin-bottom:2mm}
+.bk-zukai .tokatsu .verdict .big{font-size:15pt;line-height:1.5}
+.bk-zukai .tokatsu .verdict .note{margin-top:1mm}
+.bk-zukai .tokatsu .principle{padding:1.5mm}
+.bk-zukai .tokatsu .principle .num{margin-bottom:0}
+.bk-zukai .tokatsu .short-tags p{line-height:1.6}
+.bk-zukai .tokatsu .figure-title{font-size:12pt;margin-bottom:1.5mm}
+.bk-zukai .tokatsu .principle .balance{height:15mm}
+.bk-zukai .tokatsu .short-tags{gap:2mm}
+.bk-zukai .tokatsu .verdict{padding:2.5mm 3mm}
+.bk-zukai .principle-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-bottom:3mm}
+.bk-zukai .principle{border:1.5px solid var(--navy);border-radius:2mm;padding:2mm;font-size:11pt;line-height:1.6}
+.bk-zukai .principle .num{height:5mm;width:5mm;font-size:10pt;margin-bottom:1.5mm}
+.bk-zukai .principle:nth-child(2){background:var(--blue)}
+.bk-zukai .principle p{font-size:11pt;line-height:1.55}
+.bk-zukai .principle .balance{width:100%;height:17mm}
+.bk-zukai .principle .balance text{font-size:14px}
+.bk-zukai .short-tags{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:2mm}
+.bk-zukai .short-tags p{border:1px solid var(--line);border-radius:2mm;padding:2mm 2.5mm;font-size:11pt;line-height:1.65}
+.bk-zukai .short-tags p:first-child{background:var(--beige);border-color:var(--brown)}
+.bk-zukai .classroom .topics{grid-template-columns:1fr 1fr;gap:3mm;margin-top:3mm}
+.bk-zukai .classroom .topic{display:block;padding:3mm}
+.bk-zukai .topic h4{font-size:12pt;display:flex;gap:2mm;align-items:center;margin-bottom:2mm;line-height:1.5}
+.bk-zukai .topic p{font-size:11pt;line-height:1.7}
+.bk-zukai .classroom .topic:last-child{grid-column:1/-1}
+.bk-zukai .classroom .flow-row{margin-bottom:0}
+.bk-zukai .between{height:10mm;display:flex;align-items:center;justify-content:center;gap:3mm;font-size:10pt;color:var(--green)}
+.bk-zukai .between svg{height:8mm;width:6mm}
+.bk-zukai .classroom h2{margin-bottom:3mm}
+.bk-zukai .classroom h3{margin:2mm 0}
+.bk-zukai .classroom .topics .num{width:5mm;height:5mm;font-size:10pt}
+.bk-zukai .classroom .note{margin-top:2mm}
+.bk-zukai .kk13{font-size:13px}
+.bk-zukai .diagram .kk13{font-size:13px}
+.bk-zukai .kk-cmp-head,.bk-zukai .kk-cmp-row{display:grid;grid-template-columns:1fr 10mm 1fr}
+.bk-zukai .kk-cmp-head{font-size:12pt;font-weight:700;color:var(--navy);margin-bottom:1mm}
+.bk-zukai .kk-cmp-head span:last-child{color:var(--green)}
+.bk-zukai .kk-cmp-row{margin-bottom:2.5mm}
+.bk-zukai .kk-cmp-row>div{border-radius:2.5mm;padding:2mm 3mm;font-size:11pt;line-height:1.6}
+.bk-zukai .kk-cmp-row .kk-now{border:1.5px dashed var(--navy);display:flex;gap:2mm;align-items:flex-start}
+.bk-zukai .kk-cmp-row .kk-now .num{width:5.5mm;height:5.5mm;font-size:10pt;margin:.6mm 0 0}
+.bk-zukai .kk-cmp-row .kk-next{border:1.5px solid var(--green);background:#f3f8f4}
+.bk-zukai .kk-cmp-row .kk-arr{display:flex;align-items:center;justify-content:center;padding:0}
+.bk-zukai .kk-arr svg{width:7mm;height:5mm}
+.bk-zukai .kk-pillars{display:grid;grid-template-columns:1fr 1.2fr 1.1fr;gap:3mm}
+.bk-zukai .kk-pillars .card{padding:3mm}
+.bk-zukai .kk-pillars .card:nth-child(2){background:var(--blue)}
+.bk-zukai .kk-pillars h4{font-size:12pt;margin-bottom:1.5mm}
+.bk-zukai .kk-pillars p,.bk-zukai .kk-pillars li{font-size:11pt;line-height:1.6}
+.bk-zukai .kk-pillars p+p{margin-top:1.5mm}
+.bk-zukai .kk-pillars ol{margin:1mm 0 0;padding-left:5mm}
+.bk-zukai .kk-pillars li+li{margin-top:1mm}
+.bk-zukai .kk-two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.bk-zukai .kk-two .card{padding:3mm}
+.bk-zukai .kk-two .card:nth-child(2){border-style:dashed;border-color:var(--green)}
+.bk-zukai .kk-two h4{font-size:12.5pt;display:flex;align-items:center;margin-bottom:1.5mm}
+.bk-zukai .kk-two .card:nth-child(2) h4{color:var(--green)}
+.bk-zukai .kk-two p{font-size:11pt;line-height:1.65}
+.bk-zukai .kk-ev-head,.bk-zukai .kk-ev-row{display:grid;grid-template-columns:30% 1fr 1fr}
+.bk-zukai .kk-ev-head{font-size:11.5pt;font-weight:700;color:var(--navy);align-items:center}
+.bk-zukai .kk-ev-head span{padding:1mm 2mm}
+.bk-zukai .kk-ev-head span:last-child{color:var(--green)}
+.bk-zukai .kk-ev-head .kk-go{display:flex;align-items:center;gap:2mm}
+.bk-zukai .kk-ev-head .kk-go svg{width:7mm;height:4mm;flex:none}
+.bk-zukai .kk-ev-row{border-top:1px solid var(--line);font-size:11pt;line-height:1.6}
+.bk-zukai .kk-ev-row:last-child{border-bottom:1px solid var(--line)}
+.bk-zukai .kk-ev-row>div{padding:2mm}
+.bk-zukai .kk-ev-row>div:first-child{font-weight:700;color:var(--navy)}
+.bk-zukai .kk-ev-row>div:last-child{background:#f3f8f4}
+.bk-zukai .kk-ev-row small{display:block;font-size:10pt;font-weight:500;color:var(--sub)}
+.bk-zukai .kk-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.bk-zukai .kk-topics .topic{display:block;padding:2.5mm 3mm}
+.bk-zukai .kk-topics .topic:nth-child(even){background:#fff}
+.bk-zukai .kk-topics .topic:nth-child(2),.bk-zukai .kk-topics .topic:nth-child(4),.bk-zukai .kk-topics .topic:nth-child(6){background:var(--blue)}
+.bk-zukai .kk-topics h4{font-size:12pt;display:flex;gap:2mm;align-items:center;margin-bottom:1mm;line-height:1.4}
+.bk-zukai .kk-topics p{font-size:11pt;line-height:1.6}
+.bk-zukai .kk-hs{margin-top:3mm;border-top:1px solid var(--line);padding-top:2mm;font-size:10pt;line-height:1.7}
+.bk-zukai .kk-cover .directions{margin-top:2mm}
+.bk-zukai .kk-cover .lede{margin-bottom:3mm}
+
+/* ── 勉強ページ（bk-） ── */
+html, body { margin: 0; padding: 0; background: #fff !important; }
+.bk-zukai { background: #fff !important; font-size: 11.5pt; }
+body { font-family: "Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif; color: #1f2733; }
+.bk-head { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid #c9d2df;
+  display: flex; align-items: center; gap: 12px; padding: 6px 14px; flex-wrap: wrap; }
+.bk-back { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: #1d3a6b; text-decoration: underline; text-underline-offset: 3px; }
+.bk-dl { font-size: 14px; color: #1d3a6b; }
+.bk-shutten { font-size: 13px; color: #5a6575; line-height: 1.7; margin: 8px 0 0; }
+.bk-title { font-size: 16px; font-weight: 700; color: #1d3a6b; margin-right: auto; }
+.bk-title small { display: block; font-size: 12px; font-weight: 400; color: #5a6575; }
+.bk-tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; }
+.bk-tab { white-space: nowrap; padding: 0 10px; flex: none; }
+.bk-back { white-space: nowrap; }
+@media (min-width: 861px) { .bk-head { flex-wrap: nowrap; } .bk-title { min-width: 0; } }
+.bk-pdf { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 1.5px solid #1f6b45; color: #1f6b45; border-radius: 10px; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.bk-pdf:hover { background: #eef6f1; }
+.bk-tab, .bk-btn { min-height: 44px; min-width: 44px; padding: 0 14px; font: inherit; font-size: 15px;
+  border: 1.5px solid #1d3a6b; background: #fff; color: #1d3a6b; border-radius: 10px; cursor: pointer; }
+.bk-tab[aria-selected="true"] { background: #1d3a6b; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.bk-btn[aria-pressed="true"] { background: #1d3a6b; color: #fff; }
+.bk-wrap { display: flex; align-items: flex-start; }
+.bk-left { flex: 1 1 56%; min-width: 0; padding: 12px 12px 40px; }
+.bk-right { flex: 0 0 44%; width: 44%; min-width: 0; overflow: hidden; position: sticky; top: var(--bk-hd, 58px); height: calc(100vh - var(--bk-hd, 58px)); border-left: 1px solid #c9d2df;
+  display: flex; flex-direction: column; background: #fff; }
+.bk-hint { font-size: 14px; color: #3d4756; margin: 0 0 10px; line-height: 1.6; }
+.bk-hint b { background: #fff3b0; border-bottom: 2px dotted #1d3a6b; padding: 0 2px; font-weight: 700; }
+
+/* 図解のページを左の幅に合わせて縮める */
+.bk-zukai .tk-page { margin: 0 auto 14px !important; box-shadow: 0 0 0 1px #d5dbe5; }
+.bk-kw { font: inherit; color: inherit; background: #fff3b0; border: 0; border-bottom: 2px dotted #1d3a6b;
+  padding: 0 1px; margin: 0; cursor: pointer; border-radius: 2px; line-height: inherit; letter-spacing: inherit; }
+.bk-kw:hover, .bk-kw:focus-visible { background: #ffe066; outline: 2px solid #1d3a6b; }
+.bk-kw.bk-now { background: #1d3a6b; color: #fff; }
+.bk-zukai svg text.bk-kws { cursor: pointer; text-decoration: underline dotted 2px; text-underline-offset: 3px; fill: #0f2a57; }
+.bk-zukai svg text.bk-kws:hover, .bk-zukai svg text.bk-kws.bk-now { fill: #b8860b; text-decoration-style: solid; }
+
+/* 原文の窓 */
+.bk-p-head { padding: 10px 14px 8px; border-bottom: 1px solid #e1e6ee; }
+.bk-p-go { font-size: 20px; font-weight: 700; color: #1d3a6b; margin: 0; }
+.bk-p-yomi { font-size: 12px; color: #5a6575; }
+.bk-p-setsu { font-size: 14px; line-height: 1.65; margin: 6px 0 8px; }
+.bk-p-srcs { display: flex; gap: 6px; flex-wrap: wrap; }
+.bk-p-srcs .bk-btn { font-size: 14px; padding: 0 10px; }
+.bk-p-quote { font-size: 14px; line-height: 1.6; margin: 8px 0 0; padding: 6px 10px; background: #f4f6fa; border-radius: 8px; }
+.bk-p-quote::before { content: "原文："; font-weight: 700; color: #1d3a6b; }
+.bk-p-view { flex: 1; overflow: auto; position: relative; background: #eef1f5; }
+.bk-p-img { position: relative; margin: 10px; background: #fff; box-shadow: 0 0 0 1px #c9d2df; }
+.bk-p-img img { display: block; width: 100%; height: auto; }
+.bk-mark { animation: bk-pika .45s ease-in-out 0s 4 alternate; }
+@keyframes bk-pika { from { outline-color: var(--ink, #1d3a6b); } to { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .bk-mark { animation: none; } }
+.bk-mark { position: absolute; background: rgba(255, 214, 0, .38); outline: 3px solid #1d3a6b; outline-offset: 1px; border-radius: 2px; }
+.bk-mark-tag { position: absolute; transform: translate(-4px, -100%); background: #1d3a6b; color: #fff; font-size: 13px;
+  font-weight: 700; padding: 2px 8px; border-radius: 6px 6px 6px 0; white-space: nowrap; }
+.bk-p-foot { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid #e1e6ee; font-size: 14px; flex-wrap: wrap; }
+.bk-p-foot a { color: #1d3a6b; margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; }
+.bk-p-empty { padding: 24px 18px; font-size: 15px; line-height: 1.8; color: #3d4756; }
+.bk-close { display: none; }
+
+/* キーワード集 */
+.bk-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.bk-tools input { min-height: 44px; font: inherit; font-size: 15px; padding: 0 12px; border: 1.5px solid #8a96a8; border-radius: 10px; flex: 1; min-width: 160px; }
+.bk-bu { font-size: 17px; color: #1f6b45; margin: 18px 0 8px; }
+.bk-bu span { font-size: 13px; color: #5a6575; font-weight: 400; margin-left: 6px; }
+.bk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.bk-card { border: 1.5px solid #c3ccd9; border-radius: 12px; padding: 10px 12px; background: #fff; }
+.bk-card h3 { margin: 0; font-size: 16px; color: #1d3a6b; line-height: 1.4; }
+.bk-card .bk-yomi { font-size: 11px; color: #5a6575; margin: 2px 0 4px; }
+.bk-card p { font-size: 14px; line-height: 1.65; margin: 4px 0 8px; }
+.bk-card .bk-srcs { display: flex; gap: 6px; flex-wrap: wrap; }
+.bk-card .bk-srcs .bk-btn { font-size: 14px; padding: 0 10px; }
+.bk-kakusu .bk-card p { background: repeating-linear-gradient(135deg, #e7ebf1 0 6px, #f3f5f8 6px 12px); color: transparent; border-radius: 6px; cursor: pointer; user-select: none; }
+.bk-kakusu .bk-card p::before { content: "押すと説明が出ます"; color: #3d4756; font-size: 13px; padding: 0 6px; }
+.bk-kakusu .bk-card.bk-mieru p { background: none; color: inherit; cursor: auto; }
+.bk-kakusu .bk-card.bk-mieru p::before { content: none; }
+.bk-none { font-size: 15px; color: #5a6575; }
+[hidden] { display: none !important; }
+/* 覚えた・メモ */
+.bk-card-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.bk-oboe[aria-pressed="true"] { background: #1f6b45; border-color: #1f6b45; color: #fff; }
+.bk-card.bk-oboeta { border-color: #1f6b45; background: #f6faf7; }
+.bk-card.bk-oboeta h3::after { content: "覚えた"; font-size: 12px; font-weight: 700; color: #1f6b45; border: 1.5px solid #1f6b45; border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.bk-memo { width: 100%; box-sizing: border-box; min-height: 64px; font: inherit; font-size: 14px; line-height: 1.6; padding: 6px 8px; border: 1.5px solid #8a96a8; border-radius: 8px; margin-top: 6px; resize: vertical; }
+.bk-memo-lb { font-size: 13px; color: #3d4756; display: block; margin-top: 6px; }
+/* たしかめ */
+.bk-qbox { border: 1.5px solid #c3ccd9; border-radius: 12px; padding: 14px 16px; margin-top: 8px; }
+.bk-qno { font-size: 14px; color: #5a6575; }
+.bk-qtext { font-size: 17px; line-height: 1.8; margin: 6px 0 12px; }
+.bk-qtext .bk-ana { display: inline-block; min-width: 6em; border-bottom: 2px solid #1d3a6b; text-align: center; color: #1d3a6b; font-weight: 700; }
+.bk-qsrc { font-size: 13px; color: #5a6575; }
+.bk-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bk-choice { min-height: 52px; font: inherit; font-size: 15px; text-align: left; padding: 8px 12px; border: 1.5px solid #8a96a8; background: #fff; border-radius: 10px; cursor: pointer; color: #1f2733; }
+.bk-choice.bk-ok { border: 3px solid #1f6b45; background: #eef6f1; }
+.bk-choice.bk-ok::before { content: "正解　"; color: #1f6b45; font-weight: 700; }
+.bk-choice.bk-ng { border: 3px dashed #9a3412; background: #fdf1ea; }
+.bk-choice.bk-ng::before { content: "ちがう　"; color: #9a3412; font-weight: 700; }
+.bk-qafter { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bk-qafter p { flex-basis: 100%; margin: 0; font-size: 14px; line-height: 1.7; }
+/* 歩み */
+@media (min-width: 861px) { .bk-hiroi .bk-right { display: none; } .bk-hiroi .bk-left { max-width: 1100px; margin: 0 auto; } }
+.bk-fig { overflow-x: auto; border: 1px solid #c9d2df; border-radius: 10px; }
+.bk-fig table { border-collapse: collapse; font-size: 13px; min-width: 760px; width: 100%; }
+.bk-fig th, .bk-fig td { border: 1px solid #d5dbe5; padding: 6px 6px; vertical-align: middle; text-align: center; line-height: 1.45; }
+.bk-fig thead th { background: #f4f6fa; color: #1d3a6b; }
+.bk-fig thead th button { font: inherit; font-weight: 700; color: #1d3a6b; background: none; border: 0; min-height: 44px; min-width: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.bk-fig tbody th { background: #f4f6fa; color: #1d3a6b; white-space: nowrap; text-align: left; }
+.bk-fig td.bk-on { background: #edf2f9; color: #1d3a6b; font-weight: 600; }
+.bk-fig td.bk-tsugi { background: #eef6f1; color: #1f6b45; font-weight: 700; border: 2px dashed #1f6b45; }
+.bk-era { border: 1.5px solid #c3ccd9; border-radius: 12px; padding: 10px 14px; margin-top: 10px; scroll-margin-top: 70px; }
+.bk-era.bk-ima { border-color: #1d3a6b; }
+.bk-era.bk-tsugi { border: 2px dashed #1f6b45; background: #f6faf7; }
+.bk-era h3 { margin: 0; font-size: 17px; color: #1d3a6b; }
+.bk-era h3 small { font-size: 13px; color: #5a6575; font-weight: 400; margin-left: 8px; }
+.bk-era .bk-name { font-size: 15px; font-weight: 700; margin: 4px 0; }
+.bk-era ul { margin: 4px 0 6px 1.2em; padding: 0; font-size: 14px; line-height: 1.7; }
+.bk-era .bk-lb { font-size: 13px; color: #1f6b45; font-weight: 700; margin-top: 6px; }
+.bk-era .bk-src { font-size: 12.5px; color: #5a6575; line-height: 1.6; }
+.bk-era .bk-src a { color: #1d3a6b; }
+.bk-tag-ima { font-size: 12px; border: 1.5px solid #1d3a6b; border-radius: 6px; padding: 0 6px; margin-left: 6px; color: #1d3a6b; }
+@media print {
+  .bk-tools, .bk-card .bk-srcs, .bk-card-tools, .bk-hint { display: none !important; }
+  .bk-left { padding: 0; }
+  .bk-card, .bk-era { break-inside: avoid; }
+  .bk-kakusu .bk-card p { background: none !important; color: inherit !important; }
+  .bk-kakusu .bk-card p::before { content: none !important; }
+}
+@media (max-height: 760px) {
+  .bk-p-setsu { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; margin: 4px 0 6px; }
+  .bk-p-setsu.bk-zen { display: block; }
+  .bk-p-quote { display: none; }
+  .bk-p-head { padding: 6px 12px 6px; }
+  .bk-p-go { font-size: 18px; }
+}
+
+/* せまい画面：原文は全面の窓で出す */
+@media (max-width: 860px) {
+  .bk-wrap { display: block; }
+  .bk-right { position: fixed; inset: 0; top: 0; height: 100%; width: 100%; z-index: 40; border: 0; transform: translateY(100%); transition: transform .2s; }
+  .bk-right.bk-open { transform: none; }
+  .bk-close { display: inline-block; margin-left: auto; }
+  .bk-title small { display: none; }
+}
+@media print { .bk-head, .bk-right { display: none !important; } .bk-kw { background: none; border: 0; } }
+/* ══ HPに合わせる（2026-12-07 見本） ══ */
+html, body { background: var(--bg) !important; }
+/* iPhone の Safari が字を自動で大きくしないように（縮めて見せる図解からあふれるため。2026-12-07 iPhone で重なり） */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 画面で読むときは、ページの高さを中身に合わせてのばす（万一あふれても、下の出典に重ならない）。印刷・PDFは A4 のまま */
+@media screen { .bk-zukai .tk-page { height: auto !important; min-height: 297mm; } }
+.obi { position: static; }  /* このページでは、タブの帯だけを上に残す */
+.obi, .obi *, .bk-midashi, .bk-head, .bk-head * { box-sizing: border-box; }
+body { font-family: var(--f-hon); color: var(--ink); }
+.bk-zukai, .bk-shosai { background: transparent !important; }
+.bk-midashi { max-width: 1160px; margin: 0 auto; padding: 14px var(--pad) 6px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bk-midashi .bk-back { font-family: var(--f-maru); font-weight: 700; color: var(--ink); }
+.bk-midashi .bk-title { font-family: var(--f-maru); font-weight: 900; font-size: 24px; color: var(--ink); letter-spacing: .04em; margin: 0; }
+.bk-midashi .bk-title small { display: block; font-family: var(--f-hon); font-weight: 400; font-size: 13px; color: var(--mute); letter-spacing: 0; }
+.bk-head { background: var(--bg); border-bottom: 2.5px solid var(--ink); padding: 8px var(--pad); justify-content: flex-end; }
+.bk-head .bk-tabs { margin-right: auto; }
+.bk-tab, .bk-btn { font-family: var(--f-maru); font-weight: 700; border: 2px solid var(--ink); color: var(--ink); background: var(--bg); border-radius: 999px; }
+.bk-tab[aria-selected="true"], .bk-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); text-decoration: none; }
+.bk-tab:hover, .bk-btn:hover { background: var(--men-ki); }
+.bk-tab[aria-selected="true"]:hover, .bk-btn[aria-pressed="true"]:hover { background: var(--ink); }
+.bk-pdf { font-family: var(--f-maru); font-weight: 700; background: var(--shu); color: var(--bg); border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); padding: 0 18px; }
+.bk-pdf:hover { background: var(--shu); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+/* 特活の歩み（2026-12-08 図と年表に） */
+.bk-ay-h { font-family: var(--f-maru); font-size: 18px; font-weight: 900; color: var(--ink); margin: 22px 0 8px; }
+.bk-ay-nagare { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.bk-ay-step { position: relative; border: 2px solid var(--ink); border-radius: 14px; background: #fff; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bk-ay-step:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; border: 8px solid transparent; border-left: 11px solid var(--ink); transform: translateY(-50%); }
+.bk-ay-step.bk-ay-ima { background: var(--men-sora); }
+.bk-ay-step-y { font-family: var(--f-maru); font-weight: 700; font-size: 14px; color: var(--mute); }
+.bk-ay-step-n { font-family: var(--f-maru); font-size: 17px; color: var(--ink); line-height: 1.35; }
+.bk-ay-step-s { font-size: 14px; color: var(--mute); }
+.bk-ay-nenpyo { list-style: none; margin: 0; padding: 0 0 0 0; position: relative; }
+.bk-ay-nenpyo::before { content: ""; position: absolute; left: 33px; top: 12px; bottom: 12px; border-left: 3px solid var(--ink); }
+.bk-ay-nen { position: relative; margin: 0 0 8px; scroll-margin-top: 80px; }
+.bk-ay-nen summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; }
+.bk-ay-nen summary::-webkit-details-marker { display: none; }
+.bk-ay-maru { flex: none; width: 68px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--f-maru); font-weight: 900; font-size: 16px; color: var(--ink); background: var(--bg); border: 2.5px solid var(--ink); border-radius: 999px; position: relative; z-index: 1; }
+.bk-ay-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bk-ay-wa { font-size: 14px; color: var(--mute); }
+.bk-ay-ichi { font-size: 16px; color: var(--ink); line-height: 1.5; }
+.bk-ay-hiraku { flex: none; font-family: var(--f-maru); font-weight: 700; font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.bk-ay-nen details[open] .bk-ay-hiraku { border-bottom-style: dashed; }
+.bk-ay-k2, .bk-ay-nen details[open] .bk-ay-k1 { display: none; }
+.bk-ay-nen details[open] .bk-ay-k2 { display: inline; }
+.bk-ay-body { margin: 4px 0 6px 80px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; padding: 10px 14px; }
+.bk-ay-name { font-family: var(--f-maru); font-weight: 700; font-size: 15px; }
+.bk-ay-lb { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+.bk-ay-body ul { margin: 4px 0 4px 1.2em; padding: 0; font-size: 15px; line-height: 1.7; }
+.bk-ay-src { font-size: 14px; color: var(--mute); line-height: 1.6; margin-top: 6px; }
+.bk-ay-src a { color: var(--ink); }
+.bk-ay-tsugi .bk-ay-maru { background: var(--men-midori); border-style: dashed; color: var(--accent); }
+.bk-ay-tsugi .bk-ay-body { border-style: dashed; border-color: var(--accent); }
+.bk-ay-kiri { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.bk-ay-kiri .bk-btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.bk-ay-lane { list-style: none; margin: 0; padding: 0; border: 2px solid var(--ink); border-radius: 14px; background: #fff; overflow: hidden; }
+.bk-ay-seg { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1.5px solid #d9d4c7; min-height: 44px; }
+.bk-ay-seg:first-child { border-top: 0; }
+.bk-ay-seg-y { flex: none; width: 104px; font-family: var(--f-maru); font-weight: 700; font-size: 15px; color: var(--ink); }
+.bk-ay-seg-t { font-size: 15px; line-height: 1.5; color: var(--ink); }
+.bk-ay-seg.bk-ay-nashi .bk-ay-seg-t { color: var(--mute); }
+.bk-ay-seg.bk-ay-tsugi { background: var(--men-midori); }
+.bk-ay-seg.bk-ay-tsugi .bk-ay-seg-t { font-weight: 700; color: var(--accent); }
+@media (max-width: 700px) {
+  .bk-ay-nagare { grid-template-columns: 1fr; gap: 20px; }
+  .bk-ay-step { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .bk-ay-step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -19px; border: 8px solid transparent; border-top: 11px solid var(--ink); transform: translateX(-50%); }
+  .bk-ay-body { margin-left: 0; }
+  .bk-ay-seg-y { width: 84px; }
+}
+@media print { .bk-ay-hiraku, .bk-ay-kiri { display: none; } .bk-ay-nen details > .bk-ay-body { display: block; } }
+/* 原文（文部科学省のPDF）へのボタン（2026-12-08） */
+.bk-genbun { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 0; }
+.bk-genbun-mi { font-family: var(--f-hon); font-size: 14px; color: var(--mute); }
+.bk-genbun-a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; font-family: var(--f-maru); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; }
+@media print { .bk-genbun { display: none; } }
+.bk-genbun-a:hover { background: var(--men-ki); }
+.bk-hint { font-family: var(--f-te); font-size: 15px; color: var(--ink); }
+.bk-hint b { background: var(--men-ki); border-bottom: 2px dotted var(--ink); }
+.bk-kw { background: var(--men-ki); border-bottom-color: var(--ink); }
+.bk-kw:hover, .bk-kw:focus-visible { background: var(--ki); outline-color: var(--ink); }
+.bk-kw.bk-now { background: var(--ink); color: var(--bg); }
+.bk-zukai .tk-page { box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 var(--rule) !important; border-radius: 4px; }
+.bk-right { border-left: 2.5px solid var(--ink); background: var(--bg); }
+.bk-p-head { border-bottom: 2px solid var(--ink); }
+.bk-p-go, .bk-card h3, .bk-era h3, .bk-bu { font-family: var(--f-maru); font-weight: 900; color: var(--ink); }
+.bk-bu { color: var(--accent); }
+.bk-p-view { background: var(--men-sora); }
+.bk-p-img { box-shadow: 0 0 0 2px var(--ink); }
+.bk-mark { background: rgba(232, 197, 71, .40); outline: 3px solid var(--ink); outline-offset: 2px; }
+.bk-mark-tag { background: var(--shu); color: #fff; font-family: var(--f-maru); }
+.bk-p-quote { background: var(--men-ki); border: 1.5px solid var(--ink); }
+.bk-p-quote::before { color: var(--ink); }
+.bk-p-foot { border-top: 2px solid var(--ink); }
+.bk-p-foot a { color: var(--ink); font-family: var(--f-maru); font-weight: 700; }
+.bk-card, .bk-qbox, .bk-era { background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--rule); }
+.bk-card.bk-oboeta { background: var(--men-midori); border-color: var(--ink); }
+.bk-card.bk-oboeta h3::after { color: var(--accent); border-color: var(--accent); }
+.bk-oboe[aria-pressed="true"] { background: var(--accent); border-color: var(--ink); color: #fff; }
+.bk-era.bk-ima { box-shadow: 4px 4px 0 var(--kon); }
+.bk-era.bk-tsugi { background: var(--men-midori); border-style: dashed; }
+.bk-tools input, .bk-memo { border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--f-hon); }
+.bk-choice { border: 2px solid var(--ink); border-radius: 14px; font-family: var(--f-hon); }
+.bk-choice:hover { background: var(--men-ki); }
+.bk-fig { border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+.bk-fig thead th, .bk-fig tbody th { background: var(--men-ki); color: var(--ink); font-family: var(--f-maru); }
+.bk-fig thead th button { color: var(--ink); font-family: var(--f-maru); }
+.bk-fig td.bk-on { background: var(--men-sora); color: var(--ink); }
+.bk-fig td.bk-tsugi { background: var(--men-midori); color: var(--accent); border-color: var(--accent); }
+.bk-shutten, .bk-shutten a { color: var(--mute); }
+.bk-p-empty b { font-family: var(--f-maru); }
+@media (max-width: 860px) {
+  .bk-midashi .bk-title { font-size: 19px; }
+  .bk-right { border-left: 0; }
+  .bk-head .bk-pdf { padding: 0 12px; }
+  .bk-head { position: static; }
+  .bk-head .bk-tabs { flex-wrap: wrap; overflow: visible; }
+  .bk-tab { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ill-m-okuru" data-vb="0 0 96 96"><title>封筒と、上を向いた矢印</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="44" width="72" height="40" rx="5" fill="#FCFBF7"/>
+<path d="M12 49 48 72 84 49" fill="#3A6EA5"/>
+<path d="M12 82 38 62M84 82 58 62" fill="none" stroke-width="2.2"/>
+<path d="M42 40V22H32L48 6l16 16H54v18z" fill="#D2552A"/>
+</g></g><g id="ill-m-bansho" data-vb="0 0 96 96"><title>重なった実践の写真</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 48 50)"><rect x="18" y="22" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<g transform="rotate(7 48 50)"><rect x="20" y="20" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<rect x="20" y="28" width="56" height="48" rx="4" fill="#FCFBF7"/>
+<rect x="26" y="34" width="44" height="26" rx="2" fill="#A9E1F5"/>
+<path d="M26 60 40 44l10 10 10-12 10 18z" fill="#1F5C3F" stroke-width="2.2"/>
+<circle cx="62" cy="39" r="4" fill="#E8C547" stroke-width="2.2"/>
+<path d="M28 67h30M28 72h20" fill="none" stroke-width="2.6"/>
+</g></g><g id="ill-m-nittei" data-vb="0 0 96 96"><title>日づけに印のついたカレンダー</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 10v14M68 10v14" fill="none" stroke-width="5"/>
+<rect x="12" y="20" width="72" height="66" rx="5" fill="#FCFBF7"/>
+<path d="M17 20h62a5 5 0 0 1 5 5v13H12V25a5 5 0 0 1 5-5z" fill="#D2552A"/>
+<rect x="21" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="61" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="21" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="64" width="14" height="10" rx="2" fill="#E8C547" stroke-width="2.2"/>
+<rect x="61" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<circle cx="48" cy="69" r="11" fill="none" stroke="#D2552A" stroke-width="3.4"/>
+</g></g><g id="ill-m-komari" data-vb="0 0 96 96"><title>はてなの入った、ふきだし</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14h56a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H52L30 88l5-22H20a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#FCFBF7"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke-width="10"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke="#D2552A" stroke-width="5.6"/>
+<circle cx="48" cy="57" r="4.6" fill="#1C1C1A" stroke="none"/>
+<circle cx="48" cy="57" r="2.4" fill="#D2552A" stroke="none"/>
+</g></g><g id="ill-m-hajime" data-vb="0 0 96 96"><title>5段の階段と、いちばん上の旗</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M77 24V8" fill="none" stroke-width="4"/>
+<path d="M77 6 92 12 77 18z" fill="#E8C547"/>
+<rect x="8" y="74" width="16" height="10" rx="2" fill="#A9E1F5"/>
+<rect x="23" y="61" width="16" height="23" rx="2" fill="#E8C547"/>
+<rect x="38" y="48" width="16" height="36" rx="2" fill="#2FBA68"/>
+<rect x="53" y="35" width="16" height="49" rx="2" fill="#3A6EA5"/>
+<rect x="68" y="22" width="16" height="62" rx="2" fill="#D2552A"/>
+<path d="M6 86h84" fill="none" stroke-width="3"/>
+</g></g><g id="ill-m-about" data-vb="0 0 96 96"><title>黒板</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 66 18 86M70 66l8 20" fill="none" stroke-width="4"/>
+<rect x="10" y="14" width="76" height="52" rx="3" fill="#1F5C3F"/>
+<path d="M20 30h34M20 40h44M20 50h26" fill="none" stroke="#FCFBF7" stroke-width="3.4"/>
+<path d="M58 46l7 8 13-18" fill="none" stroke="#E8C547" stroke-width="5"/>
+<rect x="8" y="64" width="80" height="8" rx="3" fill="#E8C547"/>
+</g></g><g id="ill-m-news" data-vb="0 0 96 96"><title>新聞</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(5 48 50)"><rect x="22" y="16" width="58" height="60" rx="3" fill="#FCFBF7"/></g>
+<rect x="12" y="24" width="62" height="58" rx="3" fill="#FCFBF7"/>
+<rect x="18" y="30" width="50" height="12" rx="2" fill="#D2552A"/>
+<rect x="18" y="48" width="22" height="18" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<path d="M46 51h22M46 57h22M46 63h16M18 72h50M18 77h32" fill="none" stroke-width="2.4"/>
+</g></g><g id="ill-m-monka" data-vb="0 0 96 96"><title>表紙に「文」の字がある緑の冊子</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(8 52 50)"><rect x="30" y="14" width="50" height="66" rx="3" fill="#A9E1F5"/></g>
+<rect x="18" y="14" width="54" height="70" rx="3" fill="#2FBA68"/>
+<path d="M26 14v70" fill="none" stroke-width="2.4"/>
+<rect x="33" y="26" width="32" height="34" rx="3" fill="#FCFBF7"/>
+<path d="M49 30v4M38 36h22M42 38c3 9 8 15 16 18M56 38c-3 9-8 15-16 18" fill="none" stroke-width="3"/>
+<path d="M34 70h30M34 76h18" fill="none" stroke="#FCFBF7" stroke-width="3"/>
+</g></g></defs></svg><nav class="obi" aria-label="みんなの特活ひろば（仮）の中の、8 の行き先">
+  <div class="obi-uchi">
+    <ul class="obi-l">
+      <li class="o--okuru"><a class="obi-s p--okuru s--okuru" href="okuru.html#okuru"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-okuru"/></svg></span><span class="obi-ji" data-en="Send" data-ar="أرسل">送る</span></a></li>
+      <li class="o--bansho"><a class="obi-s p--bansho s--bansho" href="bansho.html#bansho"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-bansho"/></svg></span><span class="obi-ji" data-en="Practices" data-ar="الممارسات">実践集</span></a></li>
+      <li class="o--ima"><a class="obi-s p--atsumaru s--ima" href="atsumaru.html#ima"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-nittei"/></svg></span><span class="obi-ji" data-en="Societies" data-ar="الجمعيات">研究会</span></a></li>
+      <li class="o--komari"><a class="obi-s p--komari s--komari" href="komari.html#komari"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-komari"/></svg></span><span class="obi-ji" data-en="Questions" data-ar="الأسئلة">お悩み</span></a></li>
+      <li class="o--manabu"><a class="obi-s p--manabu s--manabu" href="manabu.html#manabu"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-hajime"/></svg></span><span class="obi-ji" data-en="Tools" data-ar="أدوات">グッズ</span></a></li>
+      <li class="o--about"><a class="obi-s p--shiru s--about" href="shiru.html#about"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-about"/></svg></span><span class="obi-ji" data-en="About Tokkatsu" data-ar="عن توكاتسو">特活とは</span></a></li>
+      <li class="o--news"><a class="obi-s p--news s--news obi-ima" href="news.html" aria-current="page"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-news"/></svg></span><span class="obi-ji" data-en="News" data-ar="الأخبار">ニュース</span></a></li>
+      <li class="o--monka"><a class="obi-s p--shiru s--monka" href="shiru.html#monka"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-monka"/></svg></span><span class="obi-ji" data-en="MEXT documents" data-ar="وثائق وزارة التعليم">文科省資料</span></a></li>
+    </ul>
+  </div>
+</nav>
+<div class="bk-midashi"><a class="bk-back" href="toshin-an-kyouka.html">← 教科の一覧へ</a><h1 class="bk-title">答申（案）を原文で読む｜国語<small>中教審 教育課程企画特別部会（第24回）令和8年12月7日</small></h1>
+  <p class="bk-genbun"><span class="bk-genbun-mi">原文（文部科学省のPDF）</span><a class="bk-genbun-a" href="https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_03.pdf#page=132" target="_blank" rel="noopener">本文・国語の章（p.131〜）</a><a class="bk-genbun-a" href="https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_08.pdf" target="_blank" rel="noopener">概要</a></p></div>
+<header class="bk-head">
+  <div class="bk-tabs" role="tablist">
+    <button class="bk-tab" role="tab" id="bk-t1" aria-selected="true" aria-controls="bk-v1">図解で読む</button>
+    
+    <button class="bk-tab" role="tab" id="bk-t2" aria-selected="false" aria-controls="bk-v2">キーワード集</button>
+    <button class="bk-tab" role="tab" id="bk-t3" aria-selected="false" aria-controls="bk-v3">たしかめ</button>
+  </div>
+  <a class="bk-pdf" href="downloads/chukyoshin-20261207-toshin-an-kokugo.pdf" download>PDFで保存</a>
+</header>
+<div class="bk-wrap">
+  <main class="bk-left">
+    <section id="bk-v1" role="tabpanel" aria-labelledby="bk-t1">
+      <p class="bk-hint"><b>このような言葉</b>を押すと、右（スマホでは全面）に答申（案）の原文が出て、その場所に印が付きます。</p>
+      <div class="bk-zukai" id="bk-zukai">
+<section class="tk-page cover kk-cover">
+<header><span><b>校内向け資料</b>｜国語</span><span>1 / 5</span></header>
+<main>
+<p class="eyebrow">中教審 答申（案）令和8年12月7日</p>
+<h1>国語は「話や文章の機能」で<br>話す・聞く、書く、読むをつなぐ</h1>
+<p class="lede">これからの国語科は、言葉を手掛かりに考えや思いを広げ深め、伝え合ってさらに深める力を育てる教科として再構造化されます。小学校の先生に関わるところを中心に5枚にまとめました。</p>
+<h3>これからの国語科で育てる力</h3>
+<svg class="diagram" viewBox="0 0 688 262" role="img" aria-label="これからの国語科で育てる力の図"><defs><marker id="kmA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<text x="344" y="18" class="bold" text-anchor="middle">言葉を手掛かりに、相手や状況、目的に応じて</text>
+<rect x="0" y="34" width="290" height="96" rx="8" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="145" y="64" class="bold" text-anchor="middle">理解して 広げ深める</text>
+<text x="145" y="92" text-anchor="middle">話や文章の内容を理解して</text>
+<text x="145" y="115" text-anchor="middle">自分の考えや思いを広げ深める</text>
+<rect x="398" y="34" width="290" height="96" rx="8" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="543" y="64" class="bold green" text-anchor="middle">表現して 伝え合う</text>
+<text x="543" y="92" text-anchor="middle">それらをよりよく表現し、</text>
+<text x="543" y="115" text-anchor="middle">他者と伝え合う</text>
+<path d="M298 64H390" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmA)"/>
+<path d="M390 100H298" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmA)"/>
+<text x="344" y="158" class="bold" text-anchor="middle">伝え合うことで、考えや思いをさらに深める</text>
+<line x1="0" y1="176" x2="688" y2="176" stroke="#a6afbd" stroke-width="1"/>
+<text x="0" y="200" class="bold" text-anchor="start">人間ならではの力</text>
+<text x="132" y="200" class="small" text-anchor="start">（生成AIが飛躍的に発展する社会で必要になる）</text>
+<rect x="0" y="210" width="224" height="50" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="112" y="231" class="kk13" text-anchor="middle">論理的かつ説得的に</text><text x="112" y="251" class="kk13" text-anchor="middle">表現し対話する力</text>
+<rect x="232" y="210" width="224" height="50" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="344" y="231" class="kk13" text-anchor="middle">多様な他者の感性や情緒を理解し、</text><text x="344" y="251" class="kk13" text-anchor="middle">思いや経験を効果的に表現する力</text>
+<rect x="464" y="210" width="224" height="50" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="576" y="231" class="kk13" text-anchor="middle">他者と協働して</text><text x="576" y="251" class="kk13" text-anchor="middle">考えを深める力</text>
+</svg>
+<h3>改善の3つのポイント（小・中・高を通じて）</h3>
+<div class="directions">
+<div class="card"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h6v-6h7V9h7V3"/><path d="M2 21h20"/></svg><span>1 目標と見方・考え方<br>を一貫して示す</span></h4><p>小・中・高で柱書の文言をそろえ、発達段階に応じて書き分ける</p></div>
+<div class="card"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="m6 6 4 4m8-4-4 4m-2 5v4"/></svg><span>2 「話や文章の機能」<br>で学びをつなぐ</span></h4><p>話す・聞く、書く、読むの学習を、機能によって関連付ける</p></div>
+<div class="card"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="1"/><rect x="14" y="4" width="8" height="16" rx="1"/><path d="M5 9h2m-2 4h2m10-4h2m-2 4h2"/></svg><span>3 「知・技」を<br>2つの側面に整理</span></h4><p>運用しながら深める側面と、教養として深める側面</p></div>
+</div>
+<h3>2〜5枚目の中身</h3>
+<svg class="diagram" viewBox="0 0 688 58" role="img" aria-label="2から5枚目の中身"><defs><marker id="kmM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="2" width="154" height="54" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="77" y="23" class="small" text-anchor="middle">2枚目</text><text x="77" y="45" class="bold kk13" text-anchor="middle">成果と課題</text>
+<rect x="178" y="2" width="154" height="54" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="255" y="23" class="small" text-anchor="middle">3枚目</text><text x="255" y="45" class="bold kk13" text-anchor="middle">目標と見方・考え方</text>
+<rect x="356" y="2" width="154" height="54" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="433" y="23" class="small" text-anchor="middle">4枚目</text><text x="433" y="45" class="bold kk13" text-anchor="middle">話や文章の機能</text>
+<rect x="534" y="2" width="154" height="54" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="611" y="23" class="small" text-anchor="middle">5枚目</text><text x="611" y="45" class="bold kk13" text-anchor="middle">知・技と評価</text>
+<path d="M157 29H174" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmM)"/><path d="M335 29H352" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmM)"/><path d="M513 29H530" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmM)"/>
+</svg>
+<div class="warning" style="margin-top:4mm"><b>注意</b>まだ「案」です。このあと答申、学習指導要領の告示、解説で、言葉や中身が変わることがあります。</div>
+</main>
+<footer><span>出典：中央教育審議会 答申（案）本文 p.134</span><span>国語・校内向け</span></footer>
+</section>
+
+<section class="tk-page kk-p2"><header><span><b>校内向け資料</b>｜国語</span><span>2 / 5</span></header><main>
+<h2><span class="tag">現状</span>いまの成果と課題</h2>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">A</span>これまでの成果と、見られる課題</h3>
+<svg class="diagram" viewBox="0 0 688 296" role="img" aria-label="A これまでの成果と見られる課題"><defs><marker id="kmB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="300" height="292" rx="8" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="16" y="28" class="bold">これまでの成果</text>
+<circle cx="22" cy="55" r="3.5" fill="#1d3a6b"/><text x="34" y="60">情報を理解し、自らの考えを</text><text x="34" y="80">表現する学習活動の充実</text>
+<circle cx="22" cy="107" r="3.5" fill="#1d3a6b"/><text x="34" y="112">伝統的な言語文化に親しむ</text><text x="34" y="132">学習の重視</text>
+<circle cx="22" cy="159" r="3.5" fill="#1d3a6b"/><text x="34" y="164">課題解決的な学習活動の充実</text>
+<line x1="16" y1="186" x2="284" y2="186" stroke="#a6afbd"/>
+<text x="16" y="212" class="bold">PISA調査（15歳）の読解力は</text>
+<text x="16" y="236" class="bold">世界トップクラスを維持</text>
+<text x="16" y="262" class="small">生徒の学力層は幅広い状況に</text><text x="16" y="280" class="small">あることに留意が必要</text>
+<path d="M306 146H380" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmB)"/>
+<text x="342" y="136" class="small" text-anchor="middle">一方で</text>
+<rect x="388" y="0" width="300" height="65" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="398" y="12" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="409" y="28" class="bold" text-anchor="middle">a</text>
+<text x="430" y="28" class="bold kk13">言葉で思考を整理・深める</text><text x="400" y="54" class="small">思いに合う言葉で表す・語彙・読書習慣</text>
+<rect x="388" y="76" width="300" height="65" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="398" y="88" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="409" y="104" class="bold" text-anchor="middle">b</text>
+<text x="430" y="104" class="bold kk13">目的や場面に応じたコミュニケーション</text><text x="400" y="130" class="small">考えを整理・伝わるように構成・合意形成</text>
+<rect x="388" y="152" width="300" height="65" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="398" y="164" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="409" y="180" class="bold" text-anchor="middle">c</text>
+<text x="430" y="180" class="bold kk13">文章理解、情報の評価・熟考</text><text x="400" y="206" class="small">目的に応じて読む・妥当性や信頼性を確かめる</text>
+<rect x="388" y="228" width="300" height="65" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="398" y="240" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="409" y="256" class="bold" text-anchor="middle">d</text>
+<text x="430" y="256" class="bold kk13">言語文化を継承・発展させる態度</text><text x="400" y="282" class="small">言語文化の担い手としての自覚をもつこと</text>
+</svg>
+<p class="fig-note">課題は全国学力・学習状況調査などから。ほかにも、国語の「読む力」と「教科書等を読み解く力」の役割分担や、AIによる要約を単純にコピー＆ペーストする実態が挙げられています。</p></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">B</span>いまの課題 → これからの改善</h3>
+<div class="kk-cmp-head"><span>いま（課題）</span><span></span><span>これから（改善）</span></div>
+<div class="kk-cmp-row"><div class="kk-now"><span class="num">1</span><span>学習過程が「話すこと」「聞くこと」「話し合うこと」「書くこと」「読むこと」で異なり、各領域の学習が個別のものと意識される</span></div><div class="kk-arr"><svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="#1d3a6b" stroke-width="2"><path d="M2 10h22m-6-6 6 6-6 6"/></svg></div><div class="kk-next">「話や文章の機能」で、領域の学びをつなぐ。学習過程もそろえて示す</div></div>
+<div class="kk-cmp-row"><div class="kk-now"><span class="num">2</span><span>目的を意識せず、文章の種類ごとに活動を細分化して指導する</span></div><div class="kk-arr"><svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="#1d3a6b" stroke-width="2"><path d="M2 10h22m-6-6 6 6-6 6"/></svg></div><div class="kk-next">話や文章の種類と、思考・判断・表現の要素を一括りの事項として示す</div></div>
+<div class="kk-cmp-row"><div class="kk-now"><span class="num">3</span><span>どの「知・技」を思考・判断・表現で活用し、どれを取り立てて学ぶのかが明確でない</span></div><div class="kk-arr"><svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="#1d3a6b" stroke-width="2"><path d="M2 10h22m-6-6 6 6-6 6"/></svg></div><div class="kk-next">「知・技」を2つの側面に整理する（5枚目）</div></div>
+<div class="kk-cmp-row"><div class="kk-now"><span class="num">4</span><span>単元を終えた後、事実的な知識を問うペーパーテストのみで総括的に評価する</span></div><div class="kk-arr"><svg viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="#1d3a6b" stroke-width="2"><path d="M2 10h22m-6-6 6 6-6 6"/></svg></div><div class="kk-next">学習の途中で見取って学習改善に生かし、まとめで総合的に見る（5枚目）</div></div>
+</div>
+</main><footer><span>答申（案）本文 p.132〜134・138・142・146</span><span>国語・校内向け</span></footer></section>
+
+<section class="tk-page kk-p3"><header><span><b>校内向け資料</b>｜国語</span><span>3 / 5</span></header><main>
+<h2><span class="tag">目標</span>目標と見方・考え方</h2>
+<p class="lede">小・中・高で目標の柱書の文言を統一し、発達段階に応じて書き分けます。</p>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">C</span>見方・考え方の示し方　いま → これから</h3>
+<svg class="diagram" viewBox="0 0 688 262" role="img" aria-label="C 見方・考え方の示し方"><defs><marker id="kmC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="10" width="250" height="248" rx="8" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="14" y="38" class="small bold">いま</text>
+<text x="14" y="64" class="bold">「言葉による見方・考え方」</text>
+<text x="14" y="100">対象と言葉、言葉と言葉との</text>
+<text x="14" y="124">関係を、言葉の意味、働き、</text>
+<text x="14" y="148">使い方等に着目して捉えたり</text>
+<text x="14" y="172">問い直したりして、言葉への</text>
+<text x="14" y="196">自覚を高めること</text>
+<path d="M256 134H302" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmC)"/>
+<text x="279" y="122" class="small" text-anchor="middle">端的に</text>
+<rect x="310" y="10" width="378" height="74" rx="7" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/>
+<rect x="322" y="22" width="22" height="22" rx="4" fill="#fff" stroke="#1f6b45" stroke-width="1.5"/><text x="333" y="38" class="bold green" text-anchor="middle">1</text>
+<text x="354" y="38" class="small">教科で扱う事象や対象</text>
+<text x="354" y="68" class="bold">「様々な事象を表す自他の言葉を」</text>
+<rect x="310" y="92" width="378" height="74" rx="7" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/>
+<rect x="322" y="104" width="22" height="22" rx="4" fill="#fff" stroke="#1f6b45" stroke-width="1.5"/><text x="333" y="120" class="bold green" text-anchor="middle">2</text>
+<text x="354" y="120" class="small">教科固有の物事を捉える視点</text>
+<text x="354" y="150" class="bold">「その意味や働き、使い方」</text>
+<rect x="310" y="174" width="378" height="84" rx="7" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/>
+<rect x="322" y="186" width="22" height="22" rx="4" fill="#fff" stroke="#1f6b45" stroke-width="1.5"/><text x="333" y="202" class="bold green" text-anchor="middle">3</text>
+<text x="354" y="202" class="small">教科固有の考え方や判断の仕方</text>
+<text x="354" y="228" class="bold">「多様な立場や考えを理解して、</text>
+<text x="368" y="250" class="bold">よりよく伝え合おうとすること」</text>
+</svg>
+<p class="fig-note">「様々な事象」には「心情や考え」なども含まれます。くわしくは学習指導要領の解説で説明されます。</p></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">D</span>資質・能力の三つの柱ごとの目標</h3>
+<div class="kk-pillars">
+<div class="card"><h4>知識及び技能</h4><p>国語の特質を理解し適切に使う</p><p>我が国の言語文化に親しみ理解を深める</p></div>
+<div class="card"><h4>思考力、判断力、表現力等</h4><p>小中高で統一して示す力</p><ol><li>論理的に思考する力</li><li>多様な他者の感性や情緒を理解し、豊かに想像したり表現したりする力</li><li>互いの立場や考えを尊重しながら伝え合う力</li></ol></div>
+<div class="card"><h4>学びに向かう力、人間性等</h4><p>「国語を尊重する態度を養うこと」が基盤</p><p>言語感覚の高まりや言語文化への関わり方を、学校種に応じて示す</p></div>
+</div></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">E</span>学びや生活に向かう態度の重点</h3>
+<svg class="diagram" viewBox="0 0 688 168" role="img" aria-label="E 学校種ごとの態度の重点">
+<rect x="0" y="86" width="220" height="78" rx="6" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="110" y="108" class="bold" text-anchor="middle">小学校</text>
+<text x="110" y="132" text-anchor="middle">表現や伝え合いの</text><text x="110" y="154" text-anchor="middle">過程に注意を向ける</text>
+<rect x="234" y="56" width="220" height="108" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="344" y="80" class="bold" text-anchor="middle">中学校</text>
+<text x="344" y="106" text-anchor="middle">その過程を確かめながら</text><text x="344" y="128" text-anchor="middle">捉え直す</text>
+<rect x="468" y="26" width="220" height="138" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="578" y="50" class="bold" text-anchor="middle">高等学校</text>
+<text x="578" y="76" text-anchor="middle">過程を吟味する</text>
+<text x="0" y="16" class="small">学校種が上がるほど、過程への関わり方が深まる</text>
+</svg></div>
+</main><footer><span>答申（案）本文 p.134・136</span><span>国語・校内向け</span></footer></section>
+
+<section class="tk-page kk-p4"><header><span><b>校内向け資料</b>｜国語</span><span>4 / 5</span></header><main>
+<h2><span class="tag">内容</span>「話や文章の機能」で 領域をつなぐ</h2>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">F</span>4つの「話や文章の機能」と、つなぎ方の例</h3>
+<svg class="diagram" viewBox="0 0 688 268" role="img" aria-label="F 話や文章の機能"><defs><marker id="kmF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="320" height="60" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="10" y="9" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="21" y="25" class="bold" text-anchor="middle">1</text>
+<text x="42" y="26" class="bold">事柄の整理と理解</text><text x="12" y="51" class="small">構造や因果関係などを筋道立てて示し、理解を促す</text>
+<rect x="0" y="68" width="320" height="60" rx="7" fill="#edf2f9" stroke="#1d3a6b" stroke-width="2.5"/>
+<rect x="10" y="77" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="21" y="93" class="bold" text-anchor="middle">2</text>
+<text x="42" y="94" class="bold">主張の構築と吟味</text><text x="12" y="119" class="small">理由や根拠と結び付けて示し、判断や納得を促す</text>
+<rect x="0" y="136" width="320" height="60" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="10" y="145" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="21" y="161" class="bold" text-anchor="middle">3</text>
+<text x="42" y="162" class="bold">思いや経験の表出と想像</text><text x="12" y="187" class="small">表現の工夫で描き出し、想像し感じ考えることを促す</text>
+<rect x="0" y="204" width="320" height="60" rx="7" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<rect x="10" y="213" width="22" height="22" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/><text x="21" y="229" class="bold" text-anchor="middle">4</text>
+<text x="42" y="230" class="bold">考えの共有と深化</text><text x="12" y="255" class="small">考えを出し合い吟味・調整し、理解や考えを深める</text>
+<path d="M324 98H372V132H430" fill="none" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#kmF)"/>
+<text x="348" y="88" class="small bold" text-anchor="middle">例</text>
+<line x1="548" y1="98" x2="548" y2="58" stroke="#1d3a6b" stroke-width="1.5"/>
+<line x1="500" y1="162" x2="450" y2="206" stroke="#1d3a6b" stroke-width="1.5"/>
+<line x1="596" y1="162" x2="620" y2="206" stroke="#1d3a6b" stroke-width="1.5"/>
+<ellipse cx="548" cy="132" rx="110" ry="34" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="548" y="137" class="bold" text-anchor="middle">主張の構築と吟味</text>
+<rect x="458" y="0" width="180" height="56" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="548" y="21" class="small" text-anchor="middle">読むこと</text><text x="548" y="44" class="bold" text-anchor="middle">「論説を読む」</text>
+<rect x="356" y="206" width="158" height="56" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="435" y="227" class="small" text-anchor="middle">書くこと</text><text x="435" y="250" class="bold" text-anchor="middle">「意見文を書く」</text>
+<rect x="522" y="206" width="166" height="56" rx="6" fill="#fff" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="605" y="227" class="small" text-anchor="middle">話すこと・聞くこと</text><text x="605" y="250" class="bold" text-anchor="middle">「提案のスピーチをする」</text>
+</svg>
+<p class="fig-note">種類ごとに学習を別々に完結させず、同じ機能で関連付けた指導計画にします。主張と根拠との関係など、学んだ「知・技」を思い出しやすくなります。</p></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">G</span>学習過程の示し方をそろえる</h3>
+<svg class="diagram" viewBox="0 0 688 208" role="img" aria-label="G 学習過程の再整理"><defs><marker id="kmG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<text x="0" y="16" class="small bold">いま（例：「読むこと」は4つに細分化）</text>
+<rect x="0" y="26" width="150" height="34" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="75" y="48" text-anchor="middle">構造と内容の把握</text>
+<rect x="174" y="26" width="150" height="34" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="249" y="48" text-anchor="middle">精査・解釈</text>
+<rect x="348" y="26" width="150" height="34" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="423" y="48" text-anchor="middle">考えの形成</text>
+<rect x="522" y="26" width="150" height="34" rx="4" fill="#fff" stroke="#1d3a6b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="597" y="48" text-anchor="middle">共有</text>
+<path d="M152 43H170M326 43H344M500 43H518" fill="none" stroke="#1d3a6b" stroke-width="1.5"/>
+<path d="M344 64V84" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmG)"/>
+<text x="358" y="80" class="small bold green">これから（領域をまたいでそろえる）</text>
+<rect x="0" y="92" width="200" height="32" rx="4" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/><text x="100" y="113" class="bold" text-anchor="middle">話すこと、書くこと</text>
+<rect x="230" y="92" width="210" height="32" rx="4" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/><text x="335" y="113" text-anchor="middle">考えの形成</text>
+<rect x="470" y="92" width="218" height="32" rx="4" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/><text x="579" y="113" text-anchor="middle">表現・推敲</text>
+<rect x="0" y="132" width="200" height="32" rx="4" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/><text x="100" y="153" class="bold" text-anchor="middle">聞くこと、読むこと</text>
+<rect x="230" y="132" width="210" height="32" rx="4" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/><text x="335" y="153" text-anchor="middle">構造と内容の理解・解釈</text>
+<rect x="470" y="132" width="218" height="32" rx="4" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/><text x="579" y="153" text-anchor="middle">考えの形成</text>
+<rect x="0" y="172" width="200" height="32" rx="4" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/><text x="100" y="193" class="bold" text-anchor="middle">話し合うこと</text>
+<rect x="230" y="172" width="210" height="32" rx="4" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5"/><text x="335" y="193" text-anchor="middle">考えの形成</text>
+<text x="470" y="193" class="small">（くわしい過程は示さない）</text>
+<path d="M202 108H226M442 108H466M202 148H226M442 148H466M202 188H226" fill="none" stroke="#1d3a6b" stroke-width="1.5"/>
+</svg>
+<p class="fig-note">領域ごとに「総合的な発揮」の姿を示し、学習活動全体でひとまとまりの思考・判断・表現を深める示し方にします。</p></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">H</span>教科書：教材の役割をはっきりさせる</h3>
+<svg class="diagram" viewBox="0 0 688 122" role="img" aria-label="H 基幹教材と関連教材"><defs><marker id="kmH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1d3a6b" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="6" width="250" height="110" rx="8" fill="#edf2f9" stroke="#1d3a6b" stroke-width="1.5"/>
+<text x="125" y="40" class="bold" text-anchor="middle">基幹教材</text>
+<text x="125" y="68" text-anchor="middle">身に付けるべき資質・能力</text><text x="125" y="90" text-anchor="middle">の育成を主として担う</text>
+<path d="M256 61H318" fill="none" stroke="#1d3a6b" stroke-width="1.5" marker-end="url(#kmH)"/>
+<text x="287" y="50" class="small" text-anchor="middle">繰り返し</text><text x="287" y="82" class="small" text-anchor="middle">発展的に</text>
+<rect x="326" y="6" width="362" height="110" rx="8" fill="#f3f8f4" stroke="#1f6b45" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="342" y="34" class="bold green">関連教材（状況に応じて弾力的に）</text>
+<text x="342" y="60" class="small">例：同じテーマで構成が異なる論説</text>
+<text x="342" y="80" class="small">例：より複雑な構成・展開をもつ論説</text>
+<text x="342" y="104" class="small">時数を増減するときは、活用の程度で調整</text>
+</svg></div>
+</main><footer><span>答申（案）本文 p.135・137〜138・143</span><span>国語・校内向け</span></footer></section>
+
+<section class="tk-page kk-p5"><header><span><b>校内向け資料</b>｜国語</span><span>5 / 5</span></header><main>
+<h2><span class="tag">指導と評価</span>「知・技」の2つの側面と評価</h2>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">I</span>「知識及び技能」を2つの側面で整理</h3>
+<div class="kk-two">
+<div class="card"><h4><span class="num">1</span>運用しながら深める側面</h4><p>話や文章の構造、表現の仕方などの「知・技」を、話す・聞く、書く、読む中で結び付けて使う。何のために働かせるかを明確に。</p></div>
+<div class="card"><h4><span class="num">2</span>教養として深める側面</h4><p>言葉や文字の仕組み、古典や読書、文字を整えて書くことなどを、その意義や価値と結び付けて理解する。</p></div>
+</div></div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">J</span>評価のイメージ</h3>
+<div class="kk-ev-head"><span></span><span class="kk-go">学習の途中：形成的評価<svg viewBox="0 0 28 16" aria-hidden="true" fill="none" stroke="#1d3a6b" stroke-width="2"><path d="M2 8h22m-6-6 6 6-6 6"/></svg></span><span>まとめ：総括的評価</span></div>
+<div class="kk-ev-row"><div>〔思・判・表〕<small>思考力、判断力、表現力等</small></div><div>関連する「知・技」の学習状況に留意して見取り、学習改善に生かす</div><div>単元の成果として、事項の要素が総合的に発揮されているかを見る</div></div>
+<div class="kk-ev-row"><div>〔知・技〕1<small>運用しながら深める事項</small></div><div>思考・判断・表現の過程で活用できているかに重点を置く</div><div>複数の単元での学習を経た後に</div></div>
+<div class="kk-ev-row"><div>〔知・技〕2<small>教養として深める事項</small></div><div>機械的な習得に偏らず、試行錯誤や実際に使う場面の学習の中で</div><div>単元の終末や学期末などに</div></div>
+</div>
+<div class="fig-block"><h3 class="figure-title"><span class="fig-letter">K</span>小学校の授業で気にしておきたいこと</h3>
+<div class="kk-topics">
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>語彙</span></h4><p>文脈の中で語句を使いながら語感を磨く学習と、意味や語句同士の関係を理解し語彙を豊かにする学習</p></div>
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7c2 0 3 1 3 3v13c0-2-1-3-3-3H2zM22 5h-7c-2 0-3 1-3 3v13c0-2 1-3 3-3h7z"/></svg><span>読書</span></h4><p>読書へのきっかけづくりと、自立的な読書への移行を支える学習。学校図書館や学校司書と連携</p></div>
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6"/></svg><span>情報の扱い方</span></h4><p>事実と意見を区別し関係を整理する力と、情報の信頼性や妥当性を見極める力を、系統的に</p></div>
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10h2m4 0h2"/></svg><span>生成AI・ICT</span></h4><p>ねらいに合う場合に使うのが原則。要約や初発の思考を書く場面などでは、不用意に使わない</p></div>
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3M3 22h18"/></svg><span>書写</span></h4><p>小学校では手書きによる書写を丁寧に。書字に困難さがある子には、デジタルや代替の手立ても</p></div>
+<div class="topic"><h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span>時数・学年</span></h4><p>国語も調整授業時数制度の対象。学年を超えた前倒し・後ろ倒しで、学び直しの時間をつくれる</p></div>
+</div>
+<p class="kk-hs">高等学校：必履修科目は「現代の国語Ⅰ」「言語文化Ⅰ」。選択科目は、新8単位の標準科目2つと新4単位の発展科目4つに組み直します。</p></div>
+</main><footer><span>答申（案）本文 p.135・139〜142・144〜146</span><span>国語・校内向け</span></footer></section>
+
+      </div>
+      
+      <p class="bk-shutten">原文の絵：文部科学省 中央教育審議会 教育課程企画特別部会（第24回・令和8年12月7日）資料1-1「答申（案）第1・2部」、資料2「答申（案）【概要】」より。図解と言葉の説明は、こちらでまとめたものです。まだ「案」の段階で、答申・告示・解説で変わることがあります。</p>
+    </section>
+    <section id="bk-v2" role="tabpanel" aria-labelledby="bk-t2" hidden>
+      <div class="bk-tools">
+        <input id="bk-q" type="search" placeholder="言葉でしぼる（例：評価・時数・合意）" aria-label="キーワードをしぼる">
+        <button class="bk-btn" id="bk-kakusu" aria-pressed="false">説明をかくす</button>
+      </div>
+      <p class="bk-hint">「説明をかくす」にすると、言葉だけが出ます。自分で説明できるか試して、カードを押すと答えが出ます。</p>
+      <div class="bk-tools">
+        <button class="bk-btn" id="bk-mada" aria-pressed="false">まだ覚えていない言葉だけ</button>
+      </div>
+      <div id="bk-list"></div>
+    </section>
+    
+    <section id="bk-v3" role="tabpanel" aria-labelledby="bk-t3" hidden>
+      <p class="bk-hint">キーワード集の言葉から10問。原文の一文の中で伏せた言葉や、説明に合う言葉を選びます。答えたら「原文で見る」で、その場所を確かめられます。</p>
+      <div class="bk-tools">
+        <button class="bk-btn" id="bk-q-start">10問はじめる</button>
+        <button class="bk-btn" id="bk-q-mada">まだ覚えていない言葉から</button>
+      </div>
+      <div id="bk-quiz"></div>
+    </section>
+  </main>
+  <aside class="bk-right" id="bk-panel" aria-label="原文">
+    <div class="bk-p-empty" id="bk-empty">
+      <p><b>原文の窓</b></p>
+      <p>左の図解やキーワード集で言葉を押すと、ここに答申（案）の原文のページが出ます。黄色の地と黒い枠の所が、その言葉の出どころです。</p>
+      <p>「本文」は答申（案）の本体（資料1-1）です。ページ番号は、紙に印刷されている番号です。</p>
+    </div>
+    <div id="bk-show" hidden style="display:flex;flex-direction:column;height:100%">
+      <div class="bk-p-head">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div><p class="bk-p-go" id="bk-go"></p><div class="bk-p-yomi" id="bk-yomi"></div></div>
+          <button class="bk-btn bk-close" id="bk-close">とじる</button>
+        </div>
+        <p class="bk-p-setsu" id="bk-setsu"></p>
+        <div class="bk-p-srcs" id="bk-srcs"></div>
+        <p class="bk-p-quote" id="bk-quote"></p>
+      </div>
+      <div class="bk-p-view" id="bk-view"><div class="bk-p-img" id="bk-img"></div></div>
+      <div class="bk-p-foot">
+        <button class="bk-btn" id="bk-minus" aria-label="小さく">小さく</button>
+        <button class="bk-btn" id="bk-plus" aria-label="大きく">大きく</button>
+        <a id="bk-pdf" href="#" target="_blank" rel="noopener">元のPDFで開く（文部科学省）</a>
+      </div>
+    </div>
+  </aside>
+</div>
+<script>
+(function () {
+  var K = [{"id": "saikozoka", "bu": "課題とめざす姿", "go": "再構造化", "yomi": "さいこうぞうか", "setsu": "これからの国語科を、言葉を手掛かりに考えや思いを広げ深め、よりよく表現し伝え合ってさらに深める力を育てる教科として組み立て直すこと。", "src": [{"doc": "h", "p": 135, "find": "てる教科として再構造化する。", "img": "downloads/toshin-an-kokugo-honbun-p135.webp", "rects": [[0.0447, 0.5644, 0.1841, 0.0263]], "ratio": 0.6923}], "kakeru": ["再構造化"]}, {"id": "ningen-naradeha", "bu": "課題とめざす姿", "go": "人間ならではの力", "yomi": "にんげんならではのちから", "setsu": "生成AIが飛躍的に発展する社会で必要になる力。自らの考えを言葉にして説得的に表現し対話する力や、他者と協働して考えを深める力など。", "src": [{"doc": "h", "p": 135, "find": "人間ならではの力の育成が必要である", "img": "downloads/toshin-an-kokugo-honbun-p135.webp", "rects": [[0.251, 0.2755, 0.2314, 0.0263]], "ratio": 0.6923}], "kakeru": ["人間ならではの力"]}, {"id": "dokkairyoku", "bu": "課題とめざす姿", "go": "読解力は世界トップクラス", "yomi": "どっかいりょくはせかいとっぷくらす", "setsu": "PISA調査で示された、日本の15歳の生徒の読む力の水準。ただし生徒の学力層は幅広い状況にあることに留意が必要とされる。", "src": [{"doc": "h", "p": 133, "find": "読解力は世界トップクラスを維持している", "img": "downloads/toshin-an-kokugo-honbun-p133.webp", "rects": [[0.0875, 0.9324, 0.2445, 0.0263]], "ratio": 0.6923}], "kakeru": ["世界トップクラスを維持"]}, {"id": "kyokasho-yomitoku", "bu": "課題とめざす姿", "go": "教科書等を読み解く力", "yomi": "きょうかしょなどをよみとくちから", "setsu": "各教科の学習で必要とされる読む力。国語科で育てる「読む力」との役割分担が十分に整理されておらず、育成が不十分という指摘がある。", "src": [{"doc": "h", "p": 134, "find": "「教科書等を読み解く力」の役割分担", "img": "downloads/toshin-an-kokugo-honbun-p134.webp", "rects": [[0.8859, 0.1304, 0.0962, 0.0281], [0.5354, 0.1571, 0.134, 0.0263]], "ratio": 0.6923}], "kakeru": ["教科書等を読み解く力"]}, {"id": "mikata-genko", "bu": "見方・考え方と目標", "go": "言葉による見方・考え方", "yomi": "ことばによるみかた・かんがえかた", "setsu": "現行の国語科の見方・考え方。対象と言葉、言葉と言葉との関係を、意味や働きなどに着目して捉え直し、言葉への自覚を高めること。", "src": [{"doc": "h", "p": 137, "find": "現行の「言葉による見方・考え方」は", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.5139, 0.1606, 0.2194, 0.0281]], "ratio": 0.6923}], "kakeru": ["言葉による見方・考え方"]}, {"id": "jisho", "bu": "見方・考え方と目標", "go": "様々な事象を表す自他の言葉", "yomi": "さまざまなじしょうをあらわすじたのことば", "setsu": "新しい見方・考え方で「教科で扱う事象や対象」として示す言い方。「心情や考え」なども含むが、本則には書かず解説で説明する。", "src": [{"doc": "h", "p": 137, "find": "「様々な事象を表す自他の言葉を」と示す", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.8694, 0.4329, 0.1094, 0.0263], [0.5001, 0.4606, 0.1446, 0.0263]], "ratio": 0.6923}], "kakeru": ["様々な事象を表す自他の言葉"]}, {"id": "imi-hataraki", "bu": "見方・考え方と目標", "go": "意味や働き、使い方", "yomi": "いみやはたらき、つかいかた", "setsu": "新しい見方・考え方で「教科固有の物事を捉える視点」として示す言い方。語句や文が表す意味、文章の組み立て、場面に応じた用い方などを含む。", "src": [{"doc": "h", "p": 137, "find": "（＝様々な事象を表す言葉の）意味や働き、使い方」と示す", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.5001, 0.6384, 0.3744, 0.0263]], "ratio": 0.6923}], "kakeru": ["意味や働き、使い方"]}, {"id": "yoriyoku", "bu": "見方・考え方と目標", "go": "多様な立場や考えを理解して、よりよく伝え合おうとすること", "yomi": "たようなたちばやかんがえをりかいして、よりよくつたえあおうとすること", "setsu": "新しい見方・考え方で「教科固有の考え方や判断の仕方」として示す言い方。卒業後の人生でも働かせるもので、社会の分断の危険性も踏まえている。", "src": [{"doc": "h", "p": 137, "find": "多様な立場や考えを理解して、よりよく伝え合おうとすること", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.5999, 0.7885, 0.3508, 0.0263]], "ratio": 0.6923}], "kakeru": ["よりよく伝え合おうとすること"]}, {"id": "katei-chui", "bu": "見方・考え方と目標", "go": "表現や伝え合いの過程に注意を向ける", "yomi": "ひょうげんやつたえあいのかていにちゅういをむける", "setsu": "学びや生活に向かう態度について、小学校で重点を置くこと。中学校ではその過程を確かめて捉え直し、高等学校では吟味する、と系統的に示す。", "src": [{"doc": "h", "p": 137, "find": "小学校では表現や伝え合いの過程に注意を向けること", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.3537, 0.7127, 0.1026, 0.0263], [0.0785, 0.7394, 0.2265, 0.0263]], "ratio": 0.6923}], "kakeru": ["過程に注意を向ける"]}, {"id": "kokugo-sonchou", "bu": "見方・考え方と目標", "go": "国語を尊重する態度", "yomi": "こくごをそんちょうするたいど", "setsu": "学習で育みたい情意・感性の基盤とされるもの。その上に、言語感覚の高まりや言語文化への関わり方を学校種に応じて系統的に示す。", "src": [{"doc": "h", "p": 137, "find": "「国語を尊重する態度を養うこと」を基盤として", "img": "downloads/toshin-an-kokugo-honbun-p137.webp", "rects": [[0.2706, 0.8305, 0.1835, 0.0263], [0.0785, 0.8572, 0.0928, 0.0263]], "ratio": 0.6923}], "kakeru": ["国語を尊重する態度"]}, {"id": "kino", "bu": "話や文章の機能", "go": "話や文章の機能", "yomi": "はなしやぶんしょうのきのう", "setsu": "様々な話や文章が社会の中で果たす主な働きによる整理。これを軸に、話す・聞く、書く、読むの学習を関連付けて事項を示す。4つある。", "src": [{"doc": "h", "p": 136, "find": "その主な機能を「話や文章の機能」として", "img": "downloads/toshin-an-kokugo-honbun-p136.webp", "rects": [[0.2632, 0.6846, 0.2456, 0.0263]], "ratio": 0.6923}], "kakeru": ["話や文章の機能"]}, {"id": "kotogara", "bu": "話や文章の機能", "go": "事柄の整理と理解", "yomi": "ことがらのせいりとりかい", "setsu": "4つの機能の1つ。事物や事象の構造・しくみ・因果関係などを整理し、筋道立てて分かりやすく示して、理解を促す働き。", "src": [{"doc": "h", "p": 139, "find": "事物や事象の構造・しくみ・意味・特徴・因果関係", "img": "downloads/toshin-an-kokugo-honbun-p139.webp", "rects": [[0.5397, 0.2311, 0.3042, 0.0263]], "ratio": 0.6923}], "kakeru": ["事柄の整理と理解"]}, {"id": "shucho", "bu": "話や文章の機能", "go": "主張の構築と吟味", "yomi": "しゅちょうのこうちくとぎんみ", "setsu": "4つの機能の1つ。考えや主張を理由や根拠と結び付けて筋道立てて示し、判断や納得を促す働き。論説を読む・意見文を書くなどをつなぐ例に使われる。", "src": [{"doc": "h", "p": 139, "find": "考えや主張を、理由や根拠と結び付けて筋道立てて示す", "img": "downloads/toshin-an-kokugo-honbun-p139.webp", "rects": [[0.5397, 0.3244, 0.3442, 0.0263]], "ratio": 0.6923}, {"doc": "h", "p": 136, "find": "「論説を読む」「意見文を書く」「提案のスピーチをす", "img": "downloads/toshin-an-kokugo-honbun-p136.webp", "rects": [[0.2121, 0.8144, 0.3052, 0.0263]], "ratio": 0.6923}], "kakeru": ["主張の構築と吟味"]}, {"id": "omoi", "bu": "話や文章の機能", "go": "思いや経験の表出と想像", "yomi": "おもいやけいけんのひょうしゅつとそうぞう", "setsu": "4つの機能の1つ。経験や想像した出来事・情景、心情などを多様な表現の工夫で描き出し、想像し、感じたり考えたりすることを促す働き。", "src": [{"doc": "h", "p": 139, "find": "経験や想像した出来事・情景、思いや心情など", "img": "downloads/toshin-an-kokugo-honbun-p139.webp", "rects": [[0.5397, 0.4178, 0.2873, 0.0263]], "ratio": 0.6923}], "kakeru": ["思いや経験の表出と想像"]}, {"id": "kyoyu", "bu": "話や文章の機能", "go": "考えの共有と深化", "yomi": "かんがえのきょうゆうとしんか", "setsu": "4つの機能の1つ。他者と協働して互いの考えや情報を出し合い、吟味・調整して理解を深め、必要に応じて合意形成や意思決定に向かう働き。", "src": [{"doc": "h", "p": 139, "find": "他者と協働して互いの考えや情報を出し合い、吟味・調整する", "img": "downloads/toshin-an-kokugo-honbun-p139.webp", "rects": [[0.5397, 0.5378, 0.3761, 0.0263]], "ratio": 0.6923}], "kakeru": ["考えの共有と深化"]}, {"id": "kangae-keisei", "bu": "話や文章の機能", "go": "考えの形成", "yomi": "かんがえのけいせい", "setsu": "再整理した学習過程で、話す・書く、聞く・読む、話し合うのどの領域にも共通して置かれる過程。複数の領域で学んだ内容が生きるようにする。", "src": [{"doc": "h", "p": 139, "find": "話すこと、書くこと：考えの形成／表現・推敲", "img": "downloads/toshin-an-kokugo-honbun-p139.webp", "rects": [[0.1133, 0.8391, 0.205, 0.0211]], "ratio": 0.6923}], "kakeru": ["考えの形成"]}, {"id": "hitokukuri", "bu": "話や文章の機能", "go": "一括りの事項", "yomi": "ひとくくりのじこう", "setsu": "細分化して別々に示していた内容を、まとめて1つの事項として示すこと。例えば書くことでは、文章の種類と、根拠を検討するなどの要素を一体的に示す。", "src": [{"doc": "h", "p": 143, "find": "一括りの事項として示す", "img": "downloads/toshin-an-kokugo-honbun-p143.webp", "rects": [[0.831, 0.3399, 0.1271, 0.0232]], "ratio": 0.6923}], "kakeru": ["一括りの事項"]}, {"id": "sogo-hakki", "bu": "話や文章の機能", "go": "総合的な発揮", "yomi": "そうごうてきなはっき", "setsu": "相手や状況、目的に応じて思考・判断・表現の力を総合的に働かせ、考えをよりよく伝えたり広げ深めたりできる状態。領域ごとに示す。", "src": [{"doc": "h", "p": 138, "find": "思考・判断・表現の力を総合的に発揮し", "img": "downloads/toshin-an-kokugo-honbun-p138.webp", "rects": [[0.1146, 0.6402, 0.2473, 0.0263]], "ratio": 0.6923}], "kakeru": ["総合的な発揮"]}, {"id": "unyo", "bu": "知識及び技能", "go": "運用しながら深める側面", "yomi": "うんようしながらふかめるそくめん", "setsu": "「知・技」の2つの側面の1つ。話や文章の構造や表現の仕方などの知識を、各領域の学習の過程で実際に使い、何のために働かせるかを明確にする。", "src": [{"doc": "h", "p": 136, "find": "運用しながら深める側面（各領域の学習の過程で生かし深める）", "img": "downloads/toshin-an-kokugo-honbun-p136.webp", "rects": [[0.5637, 0.1638, 0.4086, 0.0263]], "ratio": 0.6923}], "kakeru": ["運用しながら深める側面"]}, {"id": "kyoyo", "bu": "知識及び技能", "go": "教養として深める側面", "yomi": "きょうようとしてふかめるそくめん", "setsu": "「知・技」の2つの側面の1つ。言葉や文字の仕組み、古典や読書、文字を整えて書くことなどを、その意義や価値と結び付けて理解する。", "src": [{"doc": "h", "p": 136, "find": "言語文化に関する「知・技」を、その意義や価値と結び付け", "img": "downloads/toshin-an-kokugo-honbun-p136.webp", "rects": [[0.5921, 0.4121, 0.3538, 0.0263]], "ratio": 0.6923}], "kakeru": ["教養として深める側面"]}, {"id": "goi", "bu": "知識及び技能", "go": "語感を磨き、語彙を豊かにする", "yomi": "ごかんをみがき、ごいをゆたかにする", "setsu": "人間ならではの実感を伴った理解や表現を支える学習。文脈の中で語句を使う学習と、意味や語句同士の関係を理解する学習が影響し合うようにする。", "src": [{"doc": "h", "p": 141, "find": "語感を磨き、語彙を豊かにするための学習", "img": "downloads/toshin-an-kokugo-honbun-p141.webp", "rects": [[0.139, 0.3764, 0.2544, 0.0263]], "ratio": 0.6923}], "kakeru": ["語感"]}, {"id": "dokusho", "bu": "知識及び技能", "go": "自立的な読書", "yomi": "じりつてきなどくしょ", "setsu": "読書習慣の形成のため、授業内外の読書活動をつなぎながら移行していく先。読書へのきっかけづくりや動機付けを高める機会と合わせて充実する。", "src": [{"doc": "h", "p": 141, "find": "自立的な読書への移行を支える学習の充実", "img": "downloads/toshin-an-kokugo-honbun-p141.webp", "rects": [[0.0748, 0.7651, 0.2709, 0.0282]], "ratio": 0.6923}], "kakeru": ["自立的な読書"]}, {"id": "joho", "bu": "知識及び技能", "go": "情報の信頼性や妥当性を見極める力", "yomi": "じょうほうのしんらいせいやだとうせいをみきわめるちから", "setsu": "情報の扱い方で示す、性質の異なる2つの力の1つ。もう1つは事実と意見を区別して関係を吟味し整理する力。発達段階に応じて系統的に示す。", "src": [{"doc": "h", "p": 141, "find": "情報の信頼性や妥当性を見極める力", "img": "downloads/toshin-an-kokugo-honbun-p141.webp", "rects": [[0.5824, 0.178, 0.2311, 0.0263]], "ratio": 0.6923}], "kakeru": ["情報の信頼性や妥当性"]}, {"id": "kikan", "bu": "教科書と時数", "go": "基幹教材", "yomi": "きかんきょうざい", "setsu": "教科書の教材のうち、身に付けるべき資質・能力の育成を主として担うもの。例えば主張と根拠の関係が比較的明確な論説などの文章。", "src": [{"doc": "h", "p": 144, "find": "「基幹教材」を明確にした上で", "img": "downloads/toshin-an-kokugo-honbun-p144.webp", "rects": [[0.1168, 0.6716, 0.1824, 0.0263]], "ratio": 0.6923}], "kakeru": ["基幹教材"]}, {"id": "kanren", "bu": "教科書と時数", "go": "関連教材", "yomi": "かんれんきょうざい", "setsu": "各校の教育課程や児童生徒の状況に応じて弾力的に使う教材。時数を増減するときは、これを活用する程度で調整することが考えられる。", "src": [{"doc": "h", "p": 144, "find": "弾力的に活用できる「関連教材」を位置付ける", "img": "downloads/toshin-an-kokugo-honbun-p144.webp", "rects": [[0.1132, 0.6994, 0.2837, 0.0263]], "ratio": 0.6923}], "kakeru": ["関連教材"]}, {"id": "chousei", "bu": "教科書と時数", "go": "調整授業時数制度", "yomi": "ちょうせいじゅぎょうじすうせいど", "setsu": "多様な子供たちを包摂する柔軟な教育課程のため、義務教育段階で創設される仕組み。国語科も対象の教科等とされ、裁量的な時間が示されている。", "src": [{"doc": "h", "p": 146, "find": "義務教育段階の調整授業時数制度の創設", "img": "downloads/toshin-an-kokugo-honbun-p146.webp", "rects": [[0.637, 0.1724, 0.2714, 0.0263]], "ratio": 0.6923}], "kakeru": ["調整授業時数制度"]}, {"id": "ai", "bu": "指導と評価", "go": "生成AIを含むICT", "yomi": "せいせいえーあいをふくむあいしーてぃー", "setsu": "ねらいに合う場合に使うのが原則。要約や初発の思考を文章化するなど、目標に直結する場面では子供の思考が代わりに行われないよう注意する。", "src": [{"doc": "h", "p": 145, "find": "活動のねらいに合致する場合に活用することを原則", "img": "downloads/toshin-an-kokugo-honbun-p145.webp", "rects": [[0.5503, 0.393, 0.3086, 0.0263]], "ratio": 0.6923}, {"doc": "h", "p": 145, "find": "育成に直結するような場面でAIを不用意に", "img": "downloads/toshin-an-kokugo-honbun-p145.webp", "rects": [[0.71, 0.5596, 0.2625, 0.0263]], "ratio": 0.6923}], "kakeru": ["生成AI・ICT"]}, {"id": "shosha", "bu": "指導と評価", "go": "手書きによる書写", "yomi": "てがきによるしょしゃ", "setsu": "書字能力は全ての学びを支える基礎なので、とりわけ小学校で丁寧に指導する。書字に困難さがある子には、デジタルや代替措置も含めて対応する。", "src": [{"doc": "h", "p": 146, "find": "小学校では、手書きによる書写の丁寧な指導を", "img": "downloads/toshin-an-kokugo-honbun-p146.webp", "rects": [[0.1275, 0.2788, 0.2892, 0.0263]], "ratio": 0.6923}], "kakeru": ["手書きによる書写"]}, {"id": "keisei", "bu": "指導と評価", "go": "形成的評価", "yomi": "けいせいてきひょうか", "setsu": "学習の途中で学習状況を見取り、学習の改善に生かす評価。運用しながら深める事項では、思考・判断・表現の過程で活用できているかに重点を置く。", "src": [{"doc": "h", "p": 147, "find": "形成的評価を行うことに重点を置き", "img": "downloads/toshin-an-kokugo-honbun-p147.webp", "rects": [[0.9309, 0.3514, 0.0461, 0.0263], [0.5565, 0.3811, 0.1692, 0.0263]], "ratio": 0.6923}], "kakeru": ["形成的評価"]}, {"id": "sokatsu", "bu": "指導と評価", "go": "総括的評価", "yomi": "そうかつてきひょうか", "setsu": "学習のまとめで行う評価。思考・判断・表現では、単元の成果として表れたパフォーマンスから、事項の要素がまとめて働いているかを見ることが考えられる。", "src": [{"doc": "h", "p": 147, "find": "という視点から、総括的評価を行う", "img": "downloads/toshin-an-kokugo-honbun-p147.webp", "rects": [[0.6129, 0.2866, 0.2097, 0.0263]], "ratio": 0.6923}], "kakeru": ["総括的評価"]}];
+  var AY = {};
+  var PDF = { g: 'https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_08.pdf',
+              h: 'https://www.mext.go.jp/content/20261207-mxt_kyoiku01-000053902_03.pdf' };
+  var byId = {}; K.forEach(function (w) { byId[w.id] = w; });
+  function srcName(s) { return s.doc === 'g' ? '概要 ' + s.p + '枚目' : '本文 p.' + (s.p - 1); }
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ── タブ ──
+  var TABS = [].slice.call(document.querySelectorAll('.bk-tab'));
+  function tab(n) {
+    TABS.forEach(function (b) {
+      var on = b.id === 'bk-t' + n;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      $(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    document.body.classList.toggle('bk-hiroi', String(n) === '4');
+    var pb = document.querySelector('.bk-pdf');
+    if (pb && pb.dataset.shosai) {
+      var s5 = String(n) === '5';
+      pb.href = s5 ? pb.dataset.shosai : pb.dataset.zukai;
+      pb.title = s5 ? '詳細版（15ページ）をPDFで保存' : '図解（5ページ）をPDFで保存';
+    }
+    window.scrollTo(0, 0);
+    fit();
+  }
+  TABS.forEach(function (b) { b.onclick = function () { tab(b.id.slice(4)); }; });
+
+  // ── 図解のページを左の幅に合わせる ──
+  function fit() {
+    document.querySelectorAll('.bk-zukai').forEach(function (box) {
+      var pg = box.querySelector('.tk-page');
+      if (!pg || !box.offsetParent) return;
+      box.style.zoom = 1;
+      box.style.zoom = Math.min(1, (box.clientWidth - 4) / pg.offsetWidth);
+    });
+  }
+  window.addEventListener('resize', fit);
+
+  // ── 図解の中の言葉を押せるようにする（1ページに1つの言葉は最初の1回だけ） ──
+  var pats = [];
+  K.forEach(function (w) { (w.kakeru || []).forEach(function (a) { pats.push([a, w.id]); }); });
+  pats.sort(function (a, b) { return b[0].length - a[0].length; });
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var RE = pats.length ? new RegExp(pats.map(function (p) { return esc(p[0]); }).join('|'), 'g') : null;
+  var pid = {}; pats.forEach(function (p) { pid[p[0]] = p[1]; });
+  if (RE) document.querySelectorAll('.bk-zukai .tk-page').forEach(function (page) {
+    var done = {};
+    var tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = tw.nextNode())) {
+      if (n.parentNode.closest('header, footer, button, script, style')) continue;
+      var sv = n.parentNode.closest('svg');
+      if (sv) {
+        // 図の中の字は、言葉をふくむ <text> ごと押せるようにする
+        var tx = n.parentNode.closest('text');
+        if (!tx || tx.dataset.id) continue;
+        RE.lastIndex = 0; var mm = RE.exec(n.nodeValue);
+        if (!mm || done[pid[mm[0]]]) continue;
+        done[pid[mm[0]]] = 1;
+        tx.dataset.id = pid[mm[0]];
+        tx.classList.add('bk-kw', 'bk-kws');
+        tx.setAttribute('role', 'button'); tx.setAttribute('tabindex', '0');
+        tx.setAttribute('aria-label', mm[0] + '（原文を見る）');
+        continue;
+      }
+      nodes.push(n);
+    }
+    nodes.forEach(function (node) {
+      var t = node.nodeValue, m, last = 0, frag = null;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(t))) {
+        var id = pid[m[0]];
+        if (done[id]) continue;
+        done[id] = 1;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        var b = document.createElement('button');
+        b.className = 'bk-kw'; b.dataset.id = id; b.textContent = m[0];
+        b.setAttribute('aria-label', m[0] + '（原文を見る）');
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); node.parentNode.replaceChild(frag, node); }
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bk-kws')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.bk-kw') : null;
+    if (b) { open(b.dataset.id, 0); document.querySelectorAll('.bk-kw.bk-now').forEach(function (x) { x.classList.remove('bk-now'); }); b.classList.add('bk-now'); }
+  });
+
+  // ── 原文の窓 ──
+  var cur = null, zoom = 1, ZOOM0 = { g: 2, h: 1.5 };
+  function open(id, i) {
+    var w = byId[id]; if (!w) return;
+    cur = { w: w, i: i };
+    zoom = ZOOM0[w.src[i].doc];
+    $('bk-empty').hidden = true; $('bk-show').hidden = false;
+    $('bk-go').textContent = w.go; $('bk-yomi').textContent = w.yomi || '';
+    $('bk-setsu').textContent = w.setsu;
+    var sb = $('bk-srcs'); sb.innerHTML = '';
+    w.src.forEach(function (s, j) {
+      var b = document.createElement('button');
+      b.className = 'bk-btn'; b.textContent = srcName(s);
+      b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      b.onclick = function () { open(id, j); };
+      sb.appendChild(b);
+    });
+    show();
+    $('bk-panel').classList.add('bk-open');
+  }
+  function show() {
+    var s = cur.w.src[cur.i];
+    $('bk-quote').textContent = '「' + s.find + '」（' + srcName(s) + '）';
+    $('bk-pdf').href = PDF[s.doc] + '#page=' + s.p;
+    var box = $('bk-img'), view = $('bk-view');
+    box.innerHTML = '';
+    var base = view.clientWidth - 20;
+    box.style.width = Math.round(base * zoom) + 'px';
+    var img = document.createElement('img');
+    img.alt = srcName(s) + 'のページ'; img.src = s.img;
+    box.appendChild(img);
+    s.rects.forEach(function (r, k) {
+      var m = document.createElement('div');
+      m.className = 'bk-mark';
+      m.style.left = (r[0] * 100) + '%'; m.style.top = (r[1] * 100) + '%';
+      m.style.width = (r[2] * 100) + '%'; m.style.height = (r[3] * 100) + '%';
+      box.appendChild(m);
+      // 「ここ」の札は原文の字に重なるのでやめた（2026-12-07 スマホで文字被り）。枠を太くし、開いたときに2回だけ点滅させる
+    });
+    // 印がまん中に来るように動かす
+    var r0 = s.rects[0];
+    function go() {
+      var h = box.offsetWidth * s.ratio;
+      view.scrollTop = Math.max(0, r0[1] * h + 10 - view.clientHeight * 0.4);
+      view.scrollLeft = Math.max(0, r0[0] * box.offsetWidth - 20);
+    }
+    go(); img.onload = go;
+  }
+  $('bk-plus').onclick = function () { if (cur) { zoom = Math.min(3, zoom + 0.5); show(); } };
+  $('bk-minus').onclick = function () { if (cur) { zoom = Math.max(1, zoom - 0.5); show(); } };
+  $('bk-setsu').onclick = function () { this.classList.toggle('bk-zen'); };
+  $('bk-close').onclick = function () { $('bk-panel').classList.remove('bk-open'); };
+
+  // ── キーワード集 ──
+  var MEM = 'tkhb-toshin-an-';
+  function yomu(k, d) { try { var v = localStorage.getItem(MEM + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function kaku(k, v) { try { localStorage.setItem(MEM + k, JSON.stringify(v)); } catch (e) {} }
+  var oboe = yomu('oboe', {}), memo = yomu('memo', {});
+  var bus = [];
+  K.forEach(function (w) { if (bus.indexOf(w.bu) < 0) bus.push(w.bu); });
+  function list() {
+    var q = $('bk-q').value.trim(), L = $('bk-list'); L.innerHTML = ''; var hit = 0;
+    bus.forEach(function (bu) {
+      var ws = K.filter(function (w) {
+        return w.bu === bu && (!q || (w.go + w.yomi + w.setsu + w.bu + (memo[w.id] || '')).indexOf(q) >= 0)
+          && !(madaDake && oboe[w.id]);
+      });
+      if (!ws.length) return;
+      hit += ws.length;
+      var h = document.createElement('h2'); h.className = 'bk-bu';
+      h.innerHTML = ''; h.textContent = bu;
+      var sp = document.createElement('span'); sp.textContent = ws.length + '語'; h.appendChild(sp);
+      L.appendChild(h);
+      var g = document.createElement('div'); g.className = 'bk-cards';
+      ws.forEach(function (w) {
+        var c = document.createElement('article'); c.className = 'bk-card';
+        var t = document.createElement('h3'); t.textContent = w.go; c.appendChild(t);
+        var y = document.createElement('div'); y.className = 'bk-yomi'; y.textContent = w.yomi || ''; c.appendChild(y);
+        var p = document.createElement('p'); p.textContent = w.setsu; c.appendChild(p);
+        p.onclick = function () { c.classList.add('bk-mieru'); };
+        var sb = document.createElement('div'); sb.className = 'bk-srcs';
+        w.src.forEach(function (s, j) {
+          var b = document.createElement('button'); b.className = 'bk-btn';
+          b.textContent = srcName(s) + 'で見る';
+          b.onclick = function () { open(w.id, j); };
+          sb.appendChild(b);
+        });
+        c.appendChild(sb);
+        if (oboe[w.id]) c.classList.add('bk-oboeta');
+        var ct = document.createElement('div'); ct.className = 'bk-card-tools';
+        var ob = document.createElement('button'); ob.className = 'bk-btn bk-oboe';
+        ob.textContent = '覚えた'; ob.setAttribute('aria-pressed', oboe[w.id] ? 'true' : 'false');
+        ob.onclick = function () {
+          oboe[w.id] = !oboe[w.id]; if (!oboe[w.id]) delete oboe[w.id]; kaku('oboe', oboe);
+          ob.setAttribute('aria-pressed', oboe[w.id] ? 'true' : 'false');
+          c.classList.toggle('bk-oboeta', !!oboe[w.id]);
+        };
+        var mb = document.createElement('button'); mb.className = 'bk-btn';
+        mb.textContent = memo[w.id] ? 'メモを見る' : 'メモを書く';
+        ct.appendChild(ob); ct.appendChild(mb); c.appendChild(ct);
+        var mwrap = document.createElement('div'); mwrap.hidden = !memo[w.id];
+        var lb = document.createElement('label'); lb.className = 'bk-memo-lb';
+        lb.textContent = '自分のメモ（だから学級では？）';
+        var ta = document.createElement('textarea'); ta.className = 'bk-memo';
+        ta.value = memo[w.id] || ''; lb.appendChild(ta); mwrap.appendChild(lb); c.appendChild(mwrap);
+        ta.oninput = function () {
+          if (ta.value.trim()) memo[w.id] = ta.value; else delete memo[w.id];
+          kaku('memo', memo);
+        };
+        mb.onclick = function () { mwrap.hidden = !mwrap.hidden; if (!mwrap.hidden) ta.focus(); };
+        g.appendChild(c);
+      });
+      L.appendChild(g);
+    });
+    if (!hit) L.innerHTML = '<p class="bk-none">その言葉は見つかりませんでした。</p>';
+  }
+  var madaDake = false;
+  $('bk-q').oninput = list;
+  $('bk-mada').onclick = function () {
+    madaDake = !madaDake; this.setAttribute('aria-pressed', madaDake ? 'true' : 'false'); list();
+  };
+  $('bk-kakusu').onclick = function () {
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('bk-v2').classList.toggle('bk-kakusu', on);
+    document.querySelectorAll('.bk-card.bk-mieru').forEach(function (c) { c.classList.remove('bk-mieru'); });
+  };
+  list();
+
+  // ── たしかめ（クイズ） ──
+  function mazeru(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function names(w) { return (w.kakeru || []).concat([w.go]); }
+  function mondai(w) {
+    // 原文の一文の中に、この言葉が出ていれば「穴うめ」。なければ「説明から選ぶ」
+    var cand = [];
+    w.src.forEach(function (s, i) {
+      names(w).forEach(function (a) { if (a.length >= 2 && s.find.indexOf(a) >= 0) cand.push({ s: s, i: i, a: a }); });
+    });
+    var hoka = mazeru(K.filter(function (x) { return x.id !== w.id; }));
+    hoka.sort(function (x, y) { return (y.bu === w.bu) - (x.bu === w.bu); });
+    if (cand.length) {
+      cand.sort(function (x, y) { return y.a.length - x.a.length; });
+      var c = cand[0];
+      var opts = [c.a];
+      hoka.forEach(function (x) { var n = (x.kakeru && x.kakeru[0]) || x.go; if (opts.length < 4 && opts.indexOf(n) < 0) opts.push(n); });
+      return { w: w, kind: 'ana', text: c.s.find.split(c.a).join('\u0000'), si: c.i, src: c.s, ans: c.a, opts: mazeru(opts) };
+    }
+    var setsu = w.setsu;
+    names(w).forEach(function (a) { if (a.length >= 2) setsu = setsu.split(a).join('\u0000'); });
+    var o2 = [w.go];
+    hoka.forEach(function (x) { if (o2.length < 4) o2.push(x.go); });
+    return { w: w, kind: 'setsu', text: setsu, si: 0, src: w.src[0], ans: w.go, opts: mazeru(o2) };
+  }
+  var Q = null;
+  function qStart(madaDakeQ) {
+    var pool = K.filter(function (w) { return !(madaDakeQ && oboe[w.id]); });
+    if (!pool.length) { $('bk-quiz').innerHTML = '<p class="bk-none">まだ覚えていない言葉がありません。「10問はじめる」で全部から出します。</p>'; return; }
+    Q = { list: mazeru(pool).slice(0, 10).map(mondai), n: 0, machi: [] };
+    qShow();
+  }
+  function qStartList(ws) { Q = { list: mazeru(ws).map(mondai), n: 0, machi: [] }; qShow(); }
+  function qShow() {
+    var box = $('bk-quiz'); box.innerHTML = '';
+    if (Q.n >= Q.list.length) {
+      var end = document.createElement('div'); end.className = 'bk-qbox';
+      var p = document.createElement('p'); p.className = 'bk-qtext';
+      p.textContent = Q.machi.length ? 'おわりました。もう一度たしかめたい言葉：' + Q.machi.map(function (w) { return w.go; }).join('、') : 'おわりました。全部の言葉を選べました。';
+      end.appendChild(p);
+      if (Q.machi.length) {
+        var again = document.createElement('button'); again.className = 'bk-btn'; again.textContent = 'この言葉だけ、もう一度';
+        var ms = Q.machi.slice(); again.onclick = function () { qStartList(ms); };
+        end.appendChild(again);
+      }
+      box.appendChild(end); return;
+    }
+    var q = Q.list[Q.n];
+    var d = document.createElement('div'); d.className = 'bk-qbox';
+    var no = document.createElement('div'); no.className = 'bk-qno';
+    no.textContent = (Q.n + 1) + '問目（' + Q.list.length + '問中）　' + (q.kind === 'ana' ? '原文の＿＿に入る言葉は？' : 'この説明に合う言葉は？');
+    d.appendChild(no);
+    var tx = document.createElement('p'); tx.className = 'bk-qtext';
+    q.text.split('\u0000').forEach(function (part, i) {
+      if (i) { var a = document.createElement('span'); a.className = 'bk-ana'; a.textContent = '？'; tx.appendChild(a); }
+      tx.appendChild(document.createTextNode(part));
+    });
+    if (q.kind === 'ana') { tx.insertBefore(document.createTextNode('「'), tx.firstChild); tx.appendChild(document.createTextNode('」')); }
+    d.appendChild(tx);
+    if (q.kind === 'ana') { var sr = document.createElement('div'); sr.className = 'bk-qsrc'; sr.textContent = '答申（案）' + srcName(q.src); d.appendChild(sr); }
+    var ch = document.createElement('div'); ch.className = 'bk-choices'; ch.style.marginTop = '10px';
+    var done = false;
+    q.opts.forEach(function (o) {
+      var b = document.createElement('button'); b.className = 'bk-choice'; b.textContent = o;
+      b.onclick = function () {
+        if (done) return; done = true;
+        var ok = o === q.ans;
+        if (!ok) { b.classList.add('bk-ng'); Q.machi.push(q.w); }
+        [].forEach.call(ch.children, function (x) { if (x.textContent === q.ans) x.classList.add('bk-ok'); });
+        d.querySelectorAll('.bk-ana').forEach(function (a) { a.textContent = q.ans; });
+        var af = document.createElement('div'); af.className = 'bk-qafter';
+        var ex = document.createElement('p'); ex.textContent = q.w.go + '：' + q.w.setsu; af.appendChild(ex);
+        var gb = document.createElement('button'); gb.className = 'bk-btn'; gb.textContent = '原文で見る';
+        gb.onclick = function () { open(q.w.id, q.si); }; af.appendChild(gb);
+        var nx = document.createElement('button'); nx.className = 'bk-btn'; nx.setAttribute('aria-pressed', 'true');
+        nx.textContent = Q.n + 1 < Q.list.length ? '次の問題へ' : 'おわる';
+        nx.onclick = function () { Q.n++; qShow(); }; af.appendChild(nx);
+        d.appendChild(af); nx.focus();
+      };
+      ch.appendChild(b);
+    });
+    d.appendChild(ch); box.appendChild(d);
+  }
+  $('bk-q-start').onclick = function () { qStart(false); };
+  $('bk-q-mada').onclick = function () { qStart(true); };
+
+  // ── 特活の歩み（2026-12-08 図と年表にした）──
+  (function () {
+    if (!AY.hist) return;
+    var cols = AY.fig.cols, H = AY.hist;
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function nenMei(y) { return y === '次' ? '次（案）' : y; }
+    // ① 大きな流れ
+    var N = $('bk-ay-nagare');
+    (AY.nagare || []).forEach(function (n, i) {
+      var li = el('li', 'bk-ay-step' + (i === AY.nagare.length - 1 ? ' bk-ay-ima' : ''));
+      li.appendChild(el('span', 'bk-ay-step-y', n[0]));
+      li.appendChild(el('b', 'bk-ay-step-n', n[1]));
+      li.appendChild(el('span', 'bk-ay-step-s', n[2]));
+      N.appendChild(li);
+    });
+    // ② 年表（押すと開く）
+    var L = $('bk-ayumi');
+    H.forEach(function (y) {
+      var li = el('li', 'bk-ay-nen' + (y.year === '次' ? ' bk-ay-tsugi' : ''));
+      li.id = 'bk-era-' + y.year;
+      var dt = el('details'), sm = el('summary');
+      sm.appendChild(el('span', 'bk-ay-maru', nenMei(y.year)));
+      var mid = el('span', 'bk-ay-mid');
+      mid.appendChild(el('span', 'bk-ay-wa', y.when));
+      mid.appendChild(el('b', 'bk-ay-ichi', y.ichi || y.name));
+      sm.appendChild(mid);
+      var hk = el('span', 'bk-ay-hiraku'); hk.appendChild(el('span', 'bk-ay-k1', 'くわしく')); hk.appendChild(el('span', 'bk-ay-k2', 'とじる')); sm.appendChild(hk);
+      dt.appendChild(sm);
+      var bd = el('div', 'bk-ay-body');
+      bd.appendChild(el('div', 'bk-ay-name', '名前：' + y.name));
+      function ul(lb, xs) {
+        if (!xs || !xs.length) return;
+        bd.appendChild(el('div', 'bk-ay-lb', lb));
+        var u = el('ul'); xs.forEach(function (x) { u.appendChild(el('li', null, x)); }); bd.appendChild(u);
+      }
+      ul('中身', y.parts); ul('ここが変わった', y.points);
+      var s = el('div', 'bk-ay-src', '出典：' + y.src + '　');
+      if (y.url) { var a = el('a', null, '元の資料を開く'); a.href = y.url; a.target = '_blank'; a.rel = 'noopener'; s.appendChild(a); }
+      bd.appendChild(s);
+      dt.appendChild(bd); li.appendChild(dt); L.appendChild(li);
+    });
+    // ③ 内容ごとの移り変わり（切りかえ）
+    var K = $('bk-ay-kiri'), LN = $('bk-ay-lane');
+    var lanes = AY.fig.lanes.filter(function (l) { return l.n !== '名前'; });
+    var mei = { '学級': '学級活動', '児童会': '児童会活動', 'クラブ': 'クラブ活動', '学校行事': '学校行事' };
+    function showLane(i) {
+      [].forEach.call(K.children, function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+      LN.innerHTML = '';
+      lanes[i].seg.forEach(function (sg) {
+        var li = el('li', 'bk-ay-seg' + (sg[0] === '次' ? ' bk-ay-tsugi' : '') + (sg[2] ? '' : ' bk-ay-nashi'));
+        li.appendChild(el('span', 'bk-ay-seg-y', sg[0] === sg[1] ? nenMei(sg[0]) : sg[0] + '〜' + sg[1]));
+        li.appendChild(el('span', 'bk-ay-seg-t', sg[2] || '（この内容としては示されていない）'));
+        LN.appendChild(li);
+      });
+    }
+    lanes.forEach(function (l, i) {
+      var b = el('button', 'bk-btn', mei[l.n] || l.n); b.type = 'button'; b.onclick = function () { showLane(i); }; K.appendChild(b);
+    });
+    showLane(0);
+    $('bk-ayumi-moto').textContent = '「特活の歩み」は、文部科学省・国立教育政策研究所の資料（学習指導要領の各版・「学習指導要領の変遷」など）をもとに、こちらでまとめたものです。くわしくは各時代の出典を見てください。';
+  })();
+  function hd() { document.documentElement.style.setProperty('--bk-hd', document.querySelector('.bk-head').offsetHeight + 'px'); }
+  window.addEventListener('resize', hd); hd();
+  window.addEventListener('load', fit); fit();
+})();
+</script>
+</body>
+</html>
