@@ -108,7 +108,7 @@ def main(site, out):
             if na and days:
                 ds = re.findall(r"'(\d{4}-\d\d-\d\d)'", days.group(1))
                 if ds:
-                    nittei.append({'title': na.group(1), 'day': ds[0], 'url': url.group(1) if url else ''})
+                    nittei.append({'title': na.group(1), 'day': ds[0], 'day2': ds[-1], 'url': url.group(1) if url else ''})
     except OSError:
         pass
     for f in files(src, 'nittei'):
