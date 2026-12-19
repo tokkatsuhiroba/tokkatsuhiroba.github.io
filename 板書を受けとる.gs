@@ -199,6 +199,9 @@ function doPost(e) {
     }
     var d = JSON.parse(e.postData.contents);
 
+    // LINE公式アカウント（2026-12-19）。LINE から届いた悩みを困りごとにします（→ _line）
+    if (d.events && d.destination) return _line(d);
+
     // 見られた数（2026-09-22）。いちばん軽いので、いちばん先に返します。
     if (d.kind === 'miru') return _miru(d);
 
@@ -311,7 +314,8 @@ function _komari(d) {
     nose.riyu = String(err);
   }
   _shiraseru_komari(slug, d, m, nose);
-  return _kotae({ ok: true, noseta: nose.ok });
+  if (nose.ok && d._line) P.setProperty('LINEtoi_' + slug, d._line);   // 答えが付いたら LINE で知らせる先
+  return _kotae({ ok: true, noseta: nose.ok, slug: slug });
 }
 
 /* ══ 1の3. お悩みへの答え（2026-09-24 依頼）════════════════
@@ -395,6 +399,7 @@ function _kotae_okuru(d) {
     nose.riyu = String(err);
   }
   _shiraseru_kotae(slug, d, m, toi, nose);
+  if (nose.ok) { try { _line_shiraseru(toi); } catch (e) {} }   // LINEで送った人へ（2026-12-19）
   return _kotae({ ok: true, noseta: nose.ok });
 }
 
@@ -908,6 +913,86 @@ function _tsuho(d) {
     + '投稿：' + id + '\nページ：' + p + '\n中身のはじめ：' + t + '\n\n'
     + 'https://tokkatsuhiroba.github.io/' + p + '.html#' + id);
   return _kotae({ ok: true });
+}
+
+/* ══ LINE公式アカウント（2026-12-19）═══════════════════════
+   LINE の Webhook URL に、このスクリプトのURLをそのまま入れます。
+
+   ・1対1のトークで送られた文 → 困りごとに1件のせる（名前は付けない）
+   ・グループでは「#なやみ」で始まる発言だけ拾う（ほかの会話は読まない）
+   ・オープンチャットには公式アカウントを入れられないので、
+     管理人が拾いたい発言を、このアカウントに「転送」する
+   ・答えが付いたら、送った人に LINE で「答えが届きました」（→ _kotae_okuru の終わり）
+
+   スクリプトのプロパティに置くもの
+     LINE_TOKEN … チャネルアクセストークン（長期）
+     LINE_BOT   … Bot のユーザーID（U から始まる。Webhook の destination と同じ）
+   ★Apps Script は署名（X-Line-Signature）を読めないので、destination で
+     自分あてかを確かめます。URL を人に教えないでください。 */
+function _line(d) {
+  if (!P.getProperty('LINE_TOKEN') || d.destination !== P.getProperty('LINE_BOT')) {
+    return _kotae({ ok: false });
+  }
+  (d.events || []).forEach(function (ev) {
+    try {
+      if (ev.type === 'follow') {
+        _line_henji(ev.replyToken, 'みんなの特活ひろばです。\n特活の悩みを、このトークにそのまま送ってください。'
+          + '名前や学校名を消してから、ひろばの「困りごと」にのせます。答えが付いたら、ここでお知らせします。');
+        return;
+      }
+      if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
+      var t = String(ev.message.text || '').trim();
+      var src = ev.source || {};
+      if (src.type !== 'user') {
+        if (!/^[#＃]なやみ/.test(t)) return;          // グループは「#なやみ」だけ
+      }
+      t = t.replace(/^[#＃]なやみ\s*/, '');
+      if (t.length < 10) {
+        _line_henji(ev.replyToken, 'もう少しくわしく書いてもらえますか？（10字以上）');
+        return;
+      }
+      var r = JSON.parse(_komari({
+        kind: 'komari', m: t.slice(0, 1000), g: '', n: '', t: '', na: '', sh: '', ko: 0,
+        nushi: _line_nushi(src.userId || ''), _line: src.userId || ''
+      }).getContent());
+      _line_henji(ev.replyToken, r.ok
+        ? '受けとりました。数分で「困りごと」にのります。\nhttps://tokkatsuhiroba.github.io/komari.html'
+          + (r.slug ? '#k-' + r.slug : '') + '\n答えが付いたら、ここでお知らせします。'
+        : 'うまく受けとれませんでした（' + (r.riyu || '理由不明') + '）。');
+    } catch (err) {
+      console.error('LINE: ' + err);
+    }
+  });
+  return _kotae({ ok: true });
+}
+
+/* LINE の人ごとの「合いことばのハッシュ」。userId そのものは .md に書きません */
+function _line_nushi(uid) {
+  if (!uid) return '';
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'line:' + uid + ':' + (P.getProperty('LINE_BOT') || ''),
+                                  Utilities.Charset.UTF_8);
+  return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
+}
+
+function _line_henji(token, text) {
+  if (!token) return;
+  _line_api('reply', { replyToken: token, messages: [{ type: 'text', text: text }] });
+}
+
+/* 答えが付いたことを、困りごとを LINE で送った人に知らせる（月200通の無料ぶんを使う） */
+function _line_shiraseru(toi) {
+  var uid = P.getProperty('LINEtoi_' + toi);
+  if (!uid || !P.getProperty('LINE_TOKEN')) return;
+  _line_api('push', { to: uid, messages: [{ type: 'text',
+    text: 'あなたの困りごとに答えが届きました。\nhttps://tokkatsuhiroba.github.io/komari.html#k-' + toi }] });
+}
+
+function _line_api(kind, body) {
+  UrlFetchApp.fetch('https://api.line.me/v2/bot/message/' + kind, {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') },
+    payload: JSON.stringify(body)
+  });
 }
 
 function _kotae(o) {
