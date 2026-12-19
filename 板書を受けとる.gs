@@ -926,11 +926,11 @@ function _tsuho(d) {
 
    スクリプトのプロパティに置くもの
      LINE_TOKEN … チャネルアクセストークン（長期）
-     LINE_BOT   … Bot のユーザーID（U から始まる。Webhook の destination と同じ）
+     （Bot のユーザーID は、トークンから自分で調べて LINE_BOT に控えます）
    ★Apps Script は署名（X-Line-Signature）を読めないので、destination で
      自分あてかを確かめます。URL を人に教えないでください。 */
 function _line(d) {
-  if (!P.getProperty('LINE_TOKEN') || d.destination !== P.getProperty('LINE_BOT')) {
+  if (!P.getProperty('LINE_TOKEN') || d.destination !== _line_bot()) {
     return _kotae({ ok: false });
   }
   (d.events || []).forEach(function (ev) {
@@ -969,9 +969,19 @@ function _line(d) {
 /* LINE の人ごとの「合いことばのハッシュ」。userId そのものは .md に書きません */
 function _line_nushi(uid) {
   if (!uid) return '';
-  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'line:' + uid + ':' + (P.getProperty('LINE_BOT') || ''),
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'line:' + uid + ':' + _line_bot(),
                                   Utilities.Charset.UTF_8);
   return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
+}
+
+function _line_bot() {
+  var b = P.getProperty('LINE_BOT');
+  if (b) return b;
+  var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/info', {
+    muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') } });
+  try { b = JSON.parse(r.getContentText()).userId || ''; } catch (e) { b = ''; }
+  if (b) P.setProperty('LINE_BOT', b);
+  return b;
 }
 
 function _line_henji(token, text) {
