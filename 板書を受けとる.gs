@@ -221,6 +221,10 @@ function doPost(e) {
     // なおす（2026-09-22 夜）。本人と管理人だけ通ります（→ _naosu）
     if (d.kind === 'naosu') return _naosu(d);
 
+    // 通報（2026-12-19・iPhoneアプリ）。どの札かだけを管理人にメールします。
+    //   App Store の決まり（利用者の投稿には通報の窓口が要る）のためです。
+    if (d.kind === 'tsuho') return _tsuho(d);
+
     var shashin = (d.e || []).slice(0, MAI_MAX);
     var pdfs    = (d.p || []).slice(0, 1);        // PDFは1つまで（2026-09-21 夜）
     if (!shashin.length && !pdfs.length) {
@@ -890,6 +894,22 @@ function _hi_ja(ymd) {
 
 /* サイト側は fetch で投げっぱなしなので、返す中身は使われません。
    それでも、あとで見たときに分かるように返しておきます。 */
+/* 通報（2026-12-19）。管理人（このスクリプトの持ち主）にメールで知らせます。
+   ★通報した人のことは、何も受けとりません（送られてきません）。
+   ★1日に数えきれないほど来ても困らないよう、_kazoeru の数に入れます。 */
+function _tsuho(d) {
+  var id = String(d.id || '').slice(0, 80), p = String(d.p || '').slice(0, 20);
+  var t = String(d.t || '').slice(0, 120);
+  if (!id) return _kotae({ ok: false, riyu: 'どの投稿かが分かりません' });
+  if (!_kazoeru()) return _kotae({ ok: false, riyu: '今日はもう受けとれません' });
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+    '【特活ひろば】通報が届きました：' + id,
+    'アプリから通報がありました。24時間以内を目安に確かめてください。\n\n'
+    + '投稿：' + id + '\nページ：' + p + '\n中身のはじめ：' + t + '\n\n'
+    + 'https://tokkatsuhiroba.github.io/' + p + '.html#' + id);
+  return _kotae({ ok: true });
+}
+
 function _kotae(o) {
   return ContentService.createTextOutput(JSON.stringify(o))
     .setMimeType(ContentService.MimeType.JSON);
