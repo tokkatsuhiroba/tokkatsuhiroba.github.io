@@ -122,13 +122,74 @@ def douga(uijs):
     return kake
 
 
+SITE = 'https://tokkatsuhiroba.github.io/'
+
+
+def jpg(src, out):
+    """LINE は WebP を出せないので、JPEG の写しを src/downloads/ に平らに作る（ワークフローが cp で写すため平らに）"""
+    from PIL import Image
+    if not os.path.exists(src):
+        return ''
+    dst = os.path.join(R, 'src', 'downloads', out)
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        im = Image.open(src).convert('RGB')
+        if im.width > 1024:
+            im = im.resize((1024, round(im.height * 1024 / im.width)), Image.LANCZOS)
+        im.save(dst, 'JPEG', quality=80, optimize=True)
+    return SITE + 'downloads/' + out
+
+
+def fm_yomu(f):
+    s = open(f, encoding='utf-8').read()
+    m = re.match(r'---\n(.*?)\n---\n(.*)', s, re.S)
+    if not m:
+        return None, ''
+    return dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M)), m.group(2)
+
+
+def cards(uijs):
+    """相談の答えといっしょに送るカード（グッズ・実践・動画）"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(R, 'src', 'goods', '*.md'))):
+        if os.path.basename(f).startswith('_'):
+            continue
+        fm, hon = fm_yomu(f)
+        if not fm or fm.get('share', 'true') == 'false':
+            continue
+        gid = os.path.splitext(os.path.basename(f))[0]
+        img = jpg(os.path.join(R, 'src', 'goods', 'mihon', (fm.get('mihon') or gid) + '.webp'), 'line-goods-%s.jpg' % gid)
+        d = fm.get('desc') or fm.get('sub') or ''
+        out.append({'k': 'goods', 'id': gid, 't': fm.get('title', ''), 'd': d[:70], 'img': img,
+                    'url': SITE + 'manabu.html#goods-' + gid, 'pdf': fm.get('pdf', ''),
+                    'kw': ' '.join([fm.get('title', ''), d, fm.get('naiyo', ''), fm.get('nen', ''), hon[:300]])})
+    for f in sorted(glob.glob(os.path.join(R, 'src', 'jissen', '*.md'))):
+        if os.path.basename(f).startswith('_'):
+            continue
+        fm, hon = fm_yomu(f)
+        if not fm or fm.get('share', 'true') == 'false':
+            continue
+        slug = fm.get('bansho', '')
+        if not slug:          # 板書のページが無い実践は、カードにしない（押した先が無いため）
+            continue
+        img = jpg(os.path.join(R, 'src', 'bansho', slug, '01.webp'), 'line-jissen-%s.jpg' % slug) if slug else ''
+        hon1 = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF]', '', hon).strip()
+        out.append({'k': 'jissen', 'id': slug, 't': fm.get('title', ''), 'd': (fm.get('scene', '') + '・' + fm.get('grade', '')).strip('・'),
+                    'img': img, 'url': SITE + 'bansho.html#b-' + slug,
+                    'kw': ' '.join([fm.get('title', ''), fm.get('scene', ''), fm.get('grade', ''), hon1[:400]])})
+    s = open(uijs, encoding='utf-8').read()
+    for v, t, g, n in re.findall(r"\['([\w-]{11})', '([^']+)', '([^']+)', (\d+)\]", s):
+        out.append({'k': 'douga', 'id': v, 't': t, 'd': '%s・%s分' % (g, n), 'img': 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % v,
+                    'url': 'https://www.youtube.com/watch?v=' + v, 'kw': t + ' ' + g + ' 動画'})
+    return out
+
+
 def main():
     pdf, hon, uijs = sys.argv[1:4]
     kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + douga(uijs)
     for i, k in enumerate(kake):
         k['i'] = i
     out = {'v': 2, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
-           'yoryo': yoryo(hon), 'kake': kake}
+           'yoryo': yoryo(hon), 'cards': cards(uijs), 'kake': kake}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     kazu = {}

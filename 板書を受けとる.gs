@@ -960,7 +960,12 @@ function _line(d) {
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
         if (/学習指導要領|指導要領/.test(t)) { _line_yoryo(ev.replyToken, t); return; }   // 本文はそのまま（AI を通さない）
-        if (!soudan.test(t)) { _line_henji(ev.replyToken, _line_ai(t, src.userId || '')); return; }
+        if (!soudan.test(t)) {
+          var kotae = _line_ai(t, src.userId || '');
+          var card = _line_cards(t, src.userId || '');
+          _line_okuru(ev.replyToken, [{ type: 'text', text: kotae }].concat(card ? [card] : []));
+          return;
+        }
         t = t.replace(soudan, '');
       }
       if (t.length < 10) {
@@ -988,7 +993,7 @@ function _line(d) {
    ・カギ（GEMINI_KEY）は「Geminiのカギを入れる」で伊藤さんが入れる。モデルもそのとき自分で選んで GEMINI_MODEL に控える
    ★無料枠は、送った文が Google の改善に使われることがある。だから子どもの名前・学校名は書かないよう案内する */
 var LINE_AI_JOGEN = 300;
-var LINE_AI_ANNAI = '\n\n全国の先生にも聞きたいときは、はじめに「そうだん」と付けて送ってください。';
+var LINE_AI_ANNAI = '';   // 「そうだんと付けて」の案内は外した（2026-12-20 伊藤さん。相談はリッチメニューから）
 
 /* 会話のつながり（2026-12-20 伊藤さん「会話のつながり性が弱い」）。
    同じ人の前のやりとりを 30分だけ・6つまで CacheService に覚えて、AI に渡す。
@@ -1017,7 +1022,7 @@ function _line_ai(t, uid) {
       payload: JSON.stringify({
         systemInstruction: { parts: [{ text: _line_ai_tebiki() + '\n\n' + _line_ai_shiryo(t, mae) }] },
         contents: contents,
-        generationConfig: { maxOutputTokens: 700, temperature: 0.3 }
+        generationConfig: { maxOutputTokens: 1100, temperature: 0.3 }
       })
     });
     var j = JSON.parse(r.getContentText());
@@ -1036,6 +1041,50 @@ function _line_ai(t, uid) {
   }
 }
 
+/* ══ 相談の答えといっしょに送るカード（2026-12-20 伊藤さん「たくさん情報を教えてくれるBOTに」「写真とか資料とか」）══
+   知識の束の cards（グッズ＝見本の絵＋PDF／実践＝板書の写真／文科省の動画）から、質問に合うものを5つまで。
+   同じ会話で一度送ったものは送らない（30分覚える）。合うものが無ければ送らない */
+function _line_cards(t, uid) {
+  var cards = _chishiki_yomu().cards || [];
+  if (!cards.length) return null;
+  var cache = CacheService.getScriptCache(), na = uid ? _line_ai_na(uid) + 'c' : '', okutta = [], mae = [];
+  if (na) { try { okutta = JSON.parse(cache.get(na) || '[]'); } catch (e) { okutta = []; } }
+  if (uid) { try { mae = JSON.parse(cache.get(_line_ai_na(uid)) || '[]'); } catch (e) { mae = []; } }
+  var maeq = mae.filter(function (x) { return x.r === 'user'; }).slice(-2, -1).map(function (x) { return x.t; }).join(' ');
+  var erabi = _bm25(cards, function (c) { return c.kw || c.t; }, String(t) + ' ' + maeq, function (ten) {
+    if (!ten.length) return [];
+    var top = ten[0].sc, kazu = {}, out = [];
+    ten.forEach(function (x) {
+      var c = x.k;
+      if (out.length >= 5 || x.sc < top * 0.4 || okutta.indexOf(c.k + c.id) >= 0) return;
+      if ((kazu[c.k] || 0) >= 2) return;              // 同じ種類は2つまで（グッズ・実践・動画をまぜる）
+      kazu[c.k] = (kazu[c.k] || 0) + 1; out.push(c);
+    });
+    return out;
+  });
+  if (!erabi.length) return null;
+  if (na) cache.put(na, JSON.stringify(okutta.concat(erabi.map(function (c) { return c.k + c.id; })).slice(-40)), LINE_AI_KIOKU_BYO);
+  var SHU = { goods: 'グッズ', jissen: 'ひろばの実践', douga: '文科省の動画' };
+  var bubbles = erabi.map(function (c) {
+    var b = { type: 'bubble', size: 'kilo',
+      body: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [
+        { type: 'text', text: SHU[c.k], size: 'xs', color: '#1F5C3F', weight: 'bold' },
+        { type: 'text', text: c.t, weight: 'bold', size: 'md', wrap: true, maxLines: 3 },
+        { type: 'text', text: c.d || ' ', size: 'sm', color: '#505C54', wrap: true, maxLines: 3 }] },
+      footer: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [] } };
+    if (c.img) b.hero = { type: 'image', url: c.img, size: 'full', aspectRatio: c.k === 'douga' ? '16:9' : '4:3', aspectMode: 'cover',
+      action: { type: 'uri', uri: c.k === 'goods' && c.pdf ? c.pdf : c.url } };
+    if (c.k === 'goods' && c.pdf) b.footer.contents.push({ type: 'button', style: 'primary', color: '#1F5C3F', height: 'sm',
+      action: { type: 'uri', label: 'PDF をひらく', uri: c.pdf } });
+    b.footer.contents.push({ type: 'button', style: c.k === 'goods' && c.pdf ? 'secondary' : 'primary', color: c.k === 'goods' && c.pdf ? undefined : '#1F5C3F', height: 'sm',
+      action: { type: 'uri', label: c.k === 'douga' ? '動画を見る' : 'くわしく見る', uri: c.url } });
+    if (b.footer.contents[b.footer.contents.length - 1].color === undefined) delete b.footer.contents[b.footer.contents.length - 1].color;
+    return b;
+  });
+  return { type: 'flex', altText: 'ひろばのおすすめ：' + erabi.map(function (c) { return c.t; }).join('／').slice(0, 300),
+    contents: { type: 'carousel', contents: bubbles } };
+}
+
 /* ══ 学習指導要領の本文をそのまま出す（2026-12-20 伊藤さん「学習指導要領もすぐ出たり教えてくれたり」）═════
    「学習指導要領」だけ → 6つのボタン。「学習指導要領 学級活動」や「学習指導要領で委員会は？」→ その所の本文を、AI を通さずそのまま。
    本文は知識の束（line-chishiki.json の yoryo。国の学習指導要領コード 82V12）から */
@@ -1050,8 +1099,7 @@ var YORYO_DOKO = [
 var YORYO_BOTAN = [['目標', '学習指導要領 目標'], ['学級活動', '学習指導要領 学級活動'], ['児童会活動', '学習指導要領 児童会活動'],
   ['クラブ活動', '学習指導要領 クラブ活動'], ['学校行事', '学習指導要領 学校行事'], ['指導計画と内容の取扱い', '学習指導要領 指導計画']];
 function _line_yoryo(token, t) {
-  var d = {};
-  try { d = JSON.parse(UrlFetchApp.fetch(CHISHIKI_URL, { muteHttpExceptions: true }).getContentText()); } catch (e) {}
+  var d = _chishiki_yomu();
   var yo = d.yoryo || [], q = String(t).replace(/学習指導要領|指導要領/g, '');
   var doko = '';
   for (var i = 0; i < YORYO_DOKO.length && !doko; i++) if (YORYO_DOKO[i][1].test(q)) doko = YORYO_DOKO[i][0];
@@ -1080,36 +1128,46 @@ function _chishiki_kumi(t) {
   }
   return o;
 }
+var _CHISHIKI = null;
+function _chishiki_yomu() {        // 1回の呼び出しの中では、1度だけ読む
+  if (_CHISHIKI) return _CHISHIKI;
+  try { _CHISHIKI = JSON.parse(UrlFetchApp.fetch(CHISHIKI_URL, { muteHttpExceptions: true }).getContentText()); } catch (e) { _CHISHIKI = {}; }
+  return _CHISHIKI;
+}
 function _line_chishiki(q) {
-  var d;
-  try { d = JSON.parse(UrlFetchApp.fetch(CHISHIKI_URL, { muteHttpExceptions: true }).getContentText()); } catch (e) { return []; }
-  var kake = d.kake || [], qk = _chishiki_kumi(q), N = kake.length, df = {};
+  return _bm25(_chishiki_yomu().kake || [], function (k) { return k.t; }, q, function (ten) {
+    var out = [], jisu = 0, kai = 0;
+    for (var i = 0; i < ten.length && out.length < 5; i++) {
+      var k = ten[i].k;
+      if (k.s === '解説' && kai >= 3) continue;
+      if (jisu + k.t.length > 3200) continue;
+      if (k.s === '解説') kai++;
+      out.push(k); jisu += k.t.length;
+    }
+    return out;
+  });
+}
+/* BM25（何回出てくるか・どれだけ珍しいか・長さ）で、q に合う順に並べて erabu にわたす */
+function _bm25(kake, mojiOf, q, erabu) {
+  var qk = _chishiki_kumi(q), N = kake.length, df = {};
   var keys = Object.keys(qk);
   if (!keys.length) return [];
   var heikin = 0;
-  kake.forEach(function (k) { heikin += k.t.length; keys.forEach(function (x) { if (k.t.indexOf(x) >= 0) df[x] = (df[x] || 0) + 1; }); });
+  kake.forEach(function (k) { var m = mojiOf(k); heikin += m.length; keys.forEach(function (x) { if (m.indexOf(x) >= 0) df[x] = (df[x] || 0) + 1; }); });
   heikin = heikin / Math.max(1, N);
   // BM25（何回出てくるか・どれだけ珍しいか・かけらの長さ）で点をつける
   var ten = kake.map(function (k) {
-    var sc = 0, L = k.t.length / heikin;
+    var m = mojiOf(k), sc = 0, L = m.length / heikin;
     keys.forEach(function (x) {
       if (!df[x]) return;
-      var tf = k.t.split(x).length - 1;
+      var tf = m.split(x).length - 1;
       if (!tf) return;
       var idf = Math.log(1 + (N - df[x] + 0.5) / (df[x] + 0.5));
       sc += qk[x] * idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * L));
     });
     return { k: k, sc: sc };
   }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
-  var out = [], jisu = 0, kai = 0;
-  for (var i = 0; i < ten.length && out.length < 5; i++) {
-    var k = ten[i].k;
-    if (k.s === '解説' && kai >= 3) continue;
-    if (jisu + k.t.length > 3200) continue;
-    if (k.s === '解説') kai++;
-    out.push(k); jisu += k.t.length;
-  }
-  return out;
+  return erabu(ten);
 }
 function _chishiki_mie(k) {
   return '【' + k.s + (k.s === '解説' && k.p ? ' p.' + k.p : k.p ? '「' + k.p + '」' : '') + '】' + k.t;
@@ -1143,7 +1201,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki5');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki6');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1154,7 +1212,9 @@ function _line_ai_tebiki() {
   });
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
-    + '・相手は小学校の先生。やさしい日本語で、すぐ使える形（例・手順・声かけ）で答える。長くても350字くらいまで。\n'
+    + '・相手は小学校の先生。やさしい日本語で、たくさん役に立つ情報を、すぐ使える形で答える。\n'
+    + '・答えの形：はじめに要点を1〜2行。次に「すぐできること」を2〜4つ（・で始める短い行）。合えば「声かけの例」を1〜2つ（「」で）。最後に、資料の出どころ。全部で600字くらいまで。\n'
+    + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
     + '・資料に無いことを聞かれたら「手もとの資料（学習指導要領・解説・ひろばの実践）には見当たりません」と正直に言う。そのうえで、一般的な工夫を言うときは「一般的な工夫として」とことわる。数字・決まり・年数・ページを作らない。\n'
     + '・資料を使ったところには、（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように出どころを短く付ける。\n'
@@ -1166,7 +1226,7 @@ function _line_ai_tebiki() {
     + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。この会話ですでにすすめたものは、もうくり返さない。アドレスは下にあるものだけを使い、作らない。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki5', m, 3600);
+  c.put('LINEai_tebiki6', m, 3600);
   return m;
 }
 
@@ -1197,7 +1257,10 @@ function _line_tameshi_kuchi() {
   var log = [];
   LINE_AI_TAMESHI.forEach(function (kaiwa, i) {
     var uid = 'tameshi-' + i + '-' + Date.now();
-    kaiwa.forEach(function (q) { log.push({ k: i + 1, q: q, a: _line_ai(q, uid) }); });
+    kaiwa.forEach(function (q) {
+      var a = _line_ai(q, uid), c = _line_cards(q, uid);
+      log.push({ k: i + 1, q: q, a: a, c: c ? c.contents.contents.map(function (b) { return b.body.contents[0].text + '「' + b.body.contents[1].text + '」'; }) : [] });
+    });
   });
   return _kotae({ ok: true, log: log });
 }
@@ -1255,6 +1318,11 @@ function _line_bot() {
   try { b = JSON.parse(r.getContentText()).userId || ''; } catch (e) { b = ''; }
   if (b) P.setProperty('LINE_BOT', b);
   return b;
+}
+
+function _line_okuru(token, messages) {
+  if (!token) return;
+  _line_api('reply', { replyToken: token, messages: messages.slice(0, 5) });
 }
 
 function _line_henji(token, text, botan) {
