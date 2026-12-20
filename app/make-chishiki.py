@@ -9,6 +9,7 @@
 #     ・ひろばの「ことばの意味」（src/kotoba.md）
 #     ・ひろばの実践（src/jissen/*.md の題名・場面・学年・本文。送った先生の名前は入れない）
 #     ・文部科学省 公式チャンネルの特別活動の動画（アプリの ui.js の DOUGA）
+#     ・みんなの学び（オープンチャットの学びをまとめ直したもの。src/manabi/manabi.json。名前は入っていない）
 #
 #   使い方（Mac で。解説の PDF は手もとにしか無いので、ここで作ってコミットする）
 #     python3 app/make-chishiki.py <解説のPDF> <tokkatsu.json> <アプリの ui.js>
@@ -114,6 +115,23 @@ def jissen():
     return kake
 
 
+def manabi():
+    """みんなの学び（オープンチャットで先生たちが話したことを、内容ごとにまとめ直したもの。src/manabi/manabi.json）
+    2026-12-20 伊藤さん「これ使っていいよ」。名前・学校名は manabi.py の検問で入っていない。"""
+    p = os.path.join(R, 'src', 'manabi', 'manabi.json')
+    if not os.path.exists(p):
+        return []
+    kake = []
+    for x in json.load(open(p, encoding='utf-8')).get('items', []):
+        dai = x.get('dai', '')
+        t = 'みんなの学び「%s」（%s）%s%s' % (dai, x.get('bunrui', ''), x.get('matome', ''), x.get('kuwashiku', ''))
+        if x.get('pointo'):
+            t += 'ポイント：' + '／'.join(x['pointo'])
+        for k in kizamu(t, 600):
+            kake.append({'s': 'みんなの学び', 'p': dai, 't': k})
+    return kake
+
+
 def douga(uijs):
     s = open(uijs, encoding='utf-8').read()
     kake = []
@@ -185,7 +203,7 @@ def cards(uijs):
 
 def main():
     pdf, hon, uijs = sys.argv[1:4]
-    kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + douga(uijs)
+    kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + manabi() + douga(uijs)
     for i, k in enumerate(kake):
         k['i'] = i
     out = {'v': 2, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},

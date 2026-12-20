@@ -1255,12 +1255,12 @@ function _chishiki_yomu() {        // 1回の呼び出しの中では、1度だ�
 }
 function _line_chishiki(q) {
   return _bm25(_chishiki_yomu().kake || [], function (k) { return k.t; }, q, function (ten) {
-    var out = [], jisu = 0, kai = 0;
-    for (var i = 0; i < ten.length && out.length < 5; i++) {
+    var out = [], jisu = 0, kazu = {}, JOGEN = { '解説': 3, 'みんなの学び': 2 };
+    for (var i = 0; i < ten.length && out.length < 6; i++) {
       var k = ten[i].k;
-      if (k.s === '解説' && kai >= 3) continue;
-      if (jisu + k.t.length > 3200) continue;
-      if (k.s === '解説') kai++;
+      if (JOGEN[k.s] && (kazu[k.s] || 0) >= JOGEN[k.s]) continue;
+      if (jisu + k.t.length > 3800) continue;
+      kazu[k.s] = (kazu[k.s] || 0) + 1;
       out.push(k); jisu += k.t.length;
     }
     return out;
@@ -1297,12 +1297,12 @@ function _chishiki_mie(k) {
    ・（解説 p.71）のような出どころは、小さい灰色の字 */
 var LINE_AO = '#1F5C3F', LINE_MUTE = '#505C54';
 function _line_kumi_moji(t, size, color, weight) {
-  var parts = String(t).split(/(（(?:解説|学習指導要領|ひろばの実践|グッズ|文科省)[^）]*）)/).filter(function (x) { return x; });
+  var parts = String(t).split(/(（(?:解説|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)[^）]*）)/).filter(function (x) { return x; });
   var o = { type: 'text', wrap: true, size: size || 'md', color: color || '#202923', lineSpacing: '6px' };
   if (weight) o.weight = weight;
   if (parts.length === 1 && !/^（/.test(parts[0])) { o.text = parts[0]; return o; }
   o.contents = parts.map(function (x) {
-    return /^（(解説|学習指導要領|ひろばの実践|グッズ|文科省)/.test(x)
+    return /^（(解説|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)/.test(x)
       ? { type: 'span', text: x, size: 'xs', color: LINE_MUTE }
       : { type: 'span', text: x };
   });
@@ -1390,7 +1390,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki8');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki9');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1406,6 +1406,7 @@ function _line_ai_tebiki() {
     + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
     + '・資料に無いことを聞かれたら「手もとの資料（学習指導要領・解説・ひろばの実践）には見当たりません」と正直に言う。そのうえで、一般的な工夫を言うときは「一般的な工夫として」とことわる。数字・決まり・年数・ページを作らない。\n'
+    + '・資料の「みんなの学び」は、全国の先生がオープンチャットで話し合った工夫をまとめ直したもの。現場の工夫として紹介してよい（学習指導要領の決まりとは分けて言う）。出どころは（みんなの学び「題」）。\n'
     + '・出どころは、その文の中身が資料にそのまま書いてあるときだけ、その文の終わりに（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように付ける。自分で考えた工夫や言いかえには付けない。答えの最後に「資料をもとにお伝えしました」のようにまとめて書かない。\n'
     + '・資料が児童会（代表委員会・委員会）の話で、質問が学級会の話のときは、そのまま当てはめない（逆も同じ）。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
@@ -1416,7 +1417,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki8', m, 3600);
+  c.put('LINEai_tebiki9', m, 3600);
   return m;
 }
 
