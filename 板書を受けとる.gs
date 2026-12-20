@@ -1833,10 +1833,10 @@ function _line_ai_kado(a, koeId) {
   if (de.length) shita = [{ type: 'text', text: '出どころ（押すと開きます）', size: 'xs', color: LINE_MUTE, weight: 'bold' }].concat(de.map(function (d) {
       return { type: 'button', style: 'link', height: 'sm', color: LINE_AO, action: { type: 'uri', label: d[0].slice(0, 40), uri: d[1] } }; }));
   // 注意書きは、どの答えにも必ず下に出す（2026-12-20 伊藤さん「正解ではないという注意書きも入れたいね」）
-  if (koeId) shita.push({ type: 'box', layout: 'horizontal', spacing: 'sm', margin: de.length ? 'md' : 'none', contents: [
-    { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: '役に立った', data: 'koe=ok&i=' + koeId } },
-    { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: 'ちがう', data: 'koe=ng&i=' + koeId } }] });
   shita.push({ type: 'text', text: LINE_AI_CHUI, size: 'xs', color: LINE_MUTE, wrap: true, margin: shita.length ? 'md' : 'none' });
+  // 「ちがう」は注意書きの下の小さな1行だけ（2026-12-20 伊藤さん「役に立った・違うが毎回出てうざいかも」。大きなボタン2つはやめた）
+  if (koeId) shita.push({ type: 'text', text: '答えがちがうときは、ここを押して知らせる', size: 'xs', color: LINE_AO, decoration: 'underline', wrap: true,
+    action: { type: 'postback', label: 'ちがう', data: 'koe=ng&i=' + koeId } });
   bubble.footer = { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', backgroundColor: '#F2F5F2', contents: shita };
   return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380), contents: bubble };
 }
