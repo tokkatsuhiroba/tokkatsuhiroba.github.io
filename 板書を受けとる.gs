@@ -1397,7 +1397,19 @@ function _line_ai_tashikame(a) {
 /* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
 function _line_ai_shiryo(t, mae) {
   var maeq = (mae || []).filter(function (x) { return x.r === 'user'; }).slice(-1).map(function (x) { return x.t; }).join(' ');
-  var ks = _line_chishiki(String(t) + ' ' + maeq);
+  var q = String(t) + ' ' + maeq;
+  var ks = _line_chishiki(q);
+  // これからの話（次の学習指導要領・改訂・答申）には、答申（案）の概要1つと本文3つをかならず入れる
+  //   （2026-12-20 ためし口：ほかの資料が強く合って、答申（案）が1つも選ばれなかった）
+  if (/次の|次期|改訂|答申|変わ|これから|新しい学習指導要領/.test(String(t))) {
+    var kake = _chishiki_yomu().kake || [];
+    function ue(na, n) {
+      return _bm25(kake.filter(function (k) { return k.s === na; }), function (k) { return k.t; }, q + ' 特別活動',
+        function (ten) { return ten.slice(0, n).map(function (x) { return x.k; }); });
+    }
+    var toshin = ue('答申案の概要', 1).concat(ue('答申案', 3));
+    ks = toshin.concat(ks.filter(function (k) { return toshin.indexOf(k) < 0; })).slice(0, 9);
+  }
   if (!ks.length) return '資料：この質問に合う資料は見つかりませんでした。';
   return '資料（この質問に合いそうな所。答えはここに書いてあることを根拠にする）：\n' + ks.map(_chishiki_mie).join('\n\n');
 }
