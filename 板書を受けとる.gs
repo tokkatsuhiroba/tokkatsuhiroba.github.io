@@ -202,6 +202,8 @@ function doPost(e) {
     // LINE の AI の会話のためし口（2026-12-20）。決まった会話を本物の AI に流して、答えを返すだけ。
     //   LINE には送らない・サイトにものせない。1日10回まで（AI の上限 300 の内でもある）
     if (d.kind === 'line-tameshi') return _line_tameshi_kuchi();
+    // 下のメニューを LINE に登録する（版ごとに1回だけ。2026-12-20）
+    if (d.kind === 'line-menu') return _line_menu_tsukuru();
 
     // LINE公式アカウント（2026-12-19）。LINE から届いた悩みを困りごとにします（→ _line）
     if (d.events && d.destination) return _line(d);
@@ -944,9 +946,10 @@ function _line(d) {
   (d.events || []).forEach(function (ev) {
     try {
       if (ev.type === 'follow') {
-        _line_henji(ev.replyToken, 'みんなの特活ひろばです。\n特活のことを、このトークで気軽に聞いてください。AI がその場で答えます。'
-          + '\n全国の先生にも聞きたいときは、はじめに「そうだん」と付けて送ってください。ひろばの「相談」にのせ、答えが付いたらお知らせします。'
-          + '\n子どもの名前・学校名は書かないでください。');
+        _line_henji(ev.replyToken, 'みんなの特活ひろばです。友だちになってくれて、ありがとうございます。\n'
+          + '特活のことを、このトークで気軽に聞いてください。学習指導要領・解説・ひろばの実践をもとに、その場で答えます。\n'
+          + '下のメニューから、学習指導要領・グッズ・研究会の日程・動画も見られます。\n'
+          + '子どもの名前・学校名は書かないでください。');
         return;
       }
       if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
@@ -959,6 +962,7 @@ function _line(d) {
       // 1対1で「そうだん」と付けていない文は、AI がチャットで答える（相談にはのせない）
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
+        if (_line_menu(ev.replyToken, t)) return;                                          // 下のメニューの6つ（AI を通さない）
         if (/学習指導要領|指導要領/.test(t)) { _line_yoryo(ev.replyToken, t); return; }   // 本文はそのまま（AI を通さない）
         if (!soudan.test(t)) {
           var kotae = _line_ai(t, src.userId || '');
@@ -1073,8 +1077,14 @@ function _line_cards(t, uid, kotae) {
   var erabi = out;
   if (!erabi.length) return null;
   if (na) cache.put(na, JSON.stringify(okutta.concat(erabi.map(function (c) { return c.k + c.id; })).slice(-40)), LINE_AI_KIOKU_BYO);
+  return _line_carousel(erabi, 'ひろばのおすすめ：');
+}
+
+/* カード（グッズ・実践・動画）の束。横にめくる形。12枚まで */
+function _line_carousel(list, mae) {
   var SHU = { goods: 'グッズ', jissen: 'ひろばの実践', douga: '文科省の動画' };
-  var bubbles = erabi.map(function (c) {
+  var bubbles = list.slice(0, 12).map(function (c) {
+    var pdf = c.k === 'goods' && c.pdf;
     var b = { type: 'bubble', size: 'kilo',
       body: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [
         { type: 'text', text: SHU[c.k], size: 'xs', color: '#1F5C3F', weight: 'bold' },
@@ -1082,16 +1092,116 @@ function _line_cards(t, uid, kotae) {
         { type: 'text', text: c.d || ' ', size: 'sm', color: '#505C54', wrap: true, maxLines: 3 }] },
       footer: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [] } };
     if (c.img) b.hero = { type: 'image', url: c.img, size: 'full', aspectRatio: c.k === 'douga' ? '16:9' : '4:3', aspectMode: 'cover',
-      action: { type: 'uri', uri: c.k === 'goods' && c.pdf ? c.pdf : c.url } };
-    if (c.k === 'goods' && c.pdf) b.footer.contents.push({ type: 'button', style: 'primary', color: '#1F5C3F', height: 'sm',
-      action: { type: 'uri', label: 'PDF をひらく', uri: c.pdf } });
-    b.footer.contents.push({ type: 'button', style: c.k === 'goods' && c.pdf ? 'secondary' : 'primary', color: c.k === 'goods' && c.pdf ? undefined : '#1F5C3F', height: 'sm',
-      action: { type: 'uri', label: c.k === 'douga' ? '動画を見る' : 'くわしく見る', uri: c.url } });
-    if (b.footer.contents[b.footer.contents.length - 1].color === undefined) delete b.footer.contents[b.footer.contents.length - 1].color;
+      action: { type: 'uri', uri: pdf ? c.pdf : c.url } };
+    if (pdf) b.footer.contents.push({ type: 'button', style: 'primary', color: '#1F5C3F', height: 'sm', action: { type: 'uri', label: 'PDF をひらく', uri: c.pdf } });
+    var btn = { type: 'button', style: pdf ? 'secondary' : 'primary', height: 'sm',
+      action: { type: 'uri', label: c.k === 'douga' ? '動画を見る' : 'くわしく見る', uri: c.url } };
+    if (!pdf) btn.color = '#1F5C3F';
+    b.footer.contents.push(btn);
     return b;
   });
-  return { type: 'flex', altText: 'ひろばのおすすめ：' + erabi.map(function (c) { return c.t; }).join('／').slice(0, 300),
+  return { type: 'flex', altText: (mae + list.map(function (c) { return c.t; }).join('／')).slice(0, 300),
     contents: { type: 'carousel', contents: bubbles } };
+}
+
+/* ══ 下のメニュー（リッチメニュー）（2026-12-20 伊藤さん「いれていいよ」）════════════════
+   絵は src/downloads/line-menu-1.png（見本 tokkatsuhiroba-app/mock/line-menu/）。押すと下の言葉を送る。
+   ここは AI を通さずに、すぐ返す。「相談」は項目を選ぶ →「相談：学級会」→ 例のボタン → 押すと AI が答える */
+var LINE_MENU = ['AIに聞く', '学習指導要領', 'グッズ・資料', '相談', '研究会の日程', '動画'];
+var LINE_MENU_BAN = '1', LINE_MENU_E = 'https://tokkatsuhiroba.github.io/downloads/line-menu-1.png';
+var LINE_SODAN = [
+  ['学級会', ['議題が出てこない', '話合いがまとまらない', '司会の子が育たない', '少数意見をどう生かす？']],
+  ['係活動', ['係が活発にならない', '係と当番のちがいは？', '係の発表の時間がとれない']],
+  ['集会活動', ['学級集会のアイデアがほしい', '集会の準備を子どもに任せたい', 'みんなが楽しめる集会にしたい']],
+  ['学級活動(2)(3)', ['学級活動(2)の題材の選び方', 'キャリア・パスポートの使い方', '学級活動(3)の進め方']],
+  ['児童会・委員会', ['委員会が先生主導になる', '代表委員会の進め方', '縦割り活動のアイデア']],
+  ['クラブ活動', ['クラブの計画の立て方', 'クラブの発表会のしかた', 'クラブ活動の時数は？']],
+  ['学校行事', ['運動会を子ども主体にしたい', '行事のふり返りのしかた', '6年生を送る会のアイデア']],
+  ['そのほか', []]
+];
+var LINE_DOUGA = [['学級活動(1)', /学級活動\(1\)/], ['学級活動(2)(3)', /学級活動\([23]\)/], ['児童会活動', /児童会|委員会|代表委員/],
+  ['クラブ活動', /クラブ/], ['先生向け', /先生向け/]];
+function _line_menu(token, t) {
+  var m;
+  if (t === 'AIに聞く') {
+    _line_henji(token, '特活のことを、何でも聞いてください。学習指導要領・解説・ひろばの実践をもとに答えます。\n例えば…',
+      [['学級会の議題が出ない', '学級会の議題が出てこなくて困っています'], ['係活動を活発にしたい', '係活動を活発にしたい'],
+       ['委員会が先生主導になる', '委員会活動が先生主導になってしまう'], ['話合いがまとまらない', '学級会の話合いがまとまらない']]);
+    return true;
+  }
+  if (t === '学習指導要領') { _line_yoryo(token, t); return true; }
+  if (t === 'グッズ・資料') {
+    var g = (_chishiki_yomu().cards || []).filter(function (c) { return c.k === 'goods'; });
+    _line_okuru(token, [{ type: 'text', text: 'すぐ使えるグッズです。［PDF をひらく］で印刷できます。横にめくって見てください。' }]
+      .concat(g.length ? [_line_carousel(g, 'グッズ：')] : []));
+    return true;
+  }
+  if (t === '相談') {
+    _line_henji(token, 'どんなことで困っていますか？近いものを選んでください。',
+      LINE_SODAN.map(function (x) { return [x[0], '相談：' + x[0]]; }));
+    return true;
+  }
+  if ((m = t.match(/^相談：(.+)$/))) {
+    var so = LINE_SODAN.filter(function (x) { return x[0] === m[1]; })[0];
+    if (!so) return false;
+    _line_henji(token, so[1].length
+      ? so[0] + 'のどんなことで困っていますか？近いものを選ぶか、学年や様子をそのまま書いてください。'
+      : 'どんなことでも、学年や様子をそのまま書いてください。', so[1].map(function (q) { return [q, so[0] + '：' + q]; }));
+    return true;
+  }
+  if (t === '研究会の日程') { _line_henji(token, _line_nittei_bun()); return true; }
+  if (t === '動画') {
+    _line_henji(token, '文部科学省の特別活動の動画です。どれを見ますか？', LINE_DOUGA.map(function (x) { return [x[0], '動画：' + x[0]]; }));
+    return true;
+  }
+  if ((m = t.match(/^動画：(.+)$/))) {
+    var dg = LINE_DOUGA.filter(function (x) { return x[0] === m[1]; })[0];
+    if (!dg) return false;
+    var vs = (_chishiki_yomu().cards || []).filter(function (c) { return c.k === 'douga' && dg[1].test(c.t + ' ' + c.d); });
+    _line_okuru(token, [{ type: 'text', text: dg[0] + 'の動画です。押すと YouTube で見られます。' }].concat(vs.length ? [_line_carousel(vs, '動画：')] : []));
+    return true;
+  }
+  return false;
+}
+
+/* 研究会の日程（これからの3つ・あと何日） */
+function _line_nittei_bun() {
+  var feed = {};
+  try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
+  var kyo = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'), YOUBI = '日月火水木金土';
+  var ns = (feed.nittei || []).filter(function (e) { return (e.day2 || e.day || e.date || '') >= kyo; })
+    .sort(function (a, b) { return (a.day || a.date) < (b.day || b.date) ? -1 : 1; }).slice(0, 3);
+  if (!ns.length) return 'いま決まっている研究会の日程はありません。';
+  var t0 = new Date(kyo + 'T00:00:00+09:00').getTime();
+  return '近い研究会です。\n\n' + ns.map(function (e) {
+    var d = e.day || e.date, dt = new Date(d + 'T00:00:00+09:00'), ato = Math.round((dt.getTime() - t0) / 864e5);
+    return (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + YOUBI.charAt(dt.getDay()) + '）　' + e.title
+      + '\n' + (ato <= 0 ? '今日から' : 'あと' + ato + '日') + (e.url ? '\n' + e.url : '');
+  }).join('\n\n');
+}
+
+/* メニューを LINE に登録する（ためし口と同じく doPost の kind:'line-menu'）。版ごとに1回だけ。古いメニューは消す */
+function _line_menu_tsukuru() {
+  if (!P.getProperty('LINE_TOKEN')) return _kotae({ ok: false, riyu: 'LINE のトークンがありません' });
+  if (P.getProperty('LINE_MENU_BAN') === LINE_MENU_BAN) return _kotae({ ok: true, riyu: 'もう作ってあります（版 ' + LINE_MENU_BAN + '）' });
+  var H = { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') };
+  var W = [0, 833, 1667, 2500], areas = LINE_MENU.map(function (t, i) {
+    var x = W[i % 3], y = i < 3 ? 0 : 843;
+    return { bounds: { x: x, y: y, width: W[i % 3 + 1] - x, height: 843 }, action: { type: 'message', text: t } };
+  });
+  var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/richmenu', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: H,
+    payload: JSON.stringify({ size: { width: 2500, height: 1686 }, selected: true, name: 'ひろば ' + LINE_MENU_BAN, chatBarText: 'メニュー', areas: areas }) });
+  var id = '';
+  try { id = JSON.parse(r.getContentText()).richMenuId || ''; } catch (e) {}
+  if (!id) return _kotae({ ok: false, riyu: 'メニューを作れませんでした ' + r.getResponseCode() + ' ' + String(r.getContentText()).slice(0, 200) });
+  var e = UrlFetchApp.fetch(LINE_MENU_E, { muteHttpExceptions: true }).getBlob().setContentType('image/png');
+  var u = UrlFetchApp.fetch('https://api-data.line.me/v2/bot/richmenu/' + id + '/content', { method: 'post', contentType: 'image/png', muteHttpExceptions: true, headers: H, payload: e });
+  if (u.getResponseCode && u.getResponseCode() !== 200) return _kotae({ ok: false, riyu: '絵をのせられませんでした ' + u.getResponseCode() });
+  UrlFetchApp.fetch('https://api.line.me/v2/bot/user/all/richmenu/' + id, { method: 'post', muteHttpExceptions: true, headers: H });
+  var mae = P.getProperty('LINE_MENU_ID');
+  if (mae && mae !== id) UrlFetchApp.fetch('https://api.line.me/v2/bot/richmenu/' + mae, { method: 'delete', muteHttpExceptions: true, headers: H });
+  P.setProperty('LINE_MENU_ID', id); P.setProperty('LINE_MENU_BAN', LINE_MENU_BAN);
+  return _kotae({ ok: true, id: id });
 }
 
 /* ══ 学習指導要領の本文をそのまま出す（2026-12-20 伊藤さん「学習指導要領もすぐ出たり教えてくれたり」）═════
