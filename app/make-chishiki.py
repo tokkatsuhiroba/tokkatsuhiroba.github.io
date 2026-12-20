@@ -1,0 +1,126 @@
+# LINE の AI に読ませる「特活の知識の束」を作る（2026-12-20）
+#
+#   伊藤さん「特活の学習をめっちゃさせたい」「間違っていることは教えないものにしたい」
+#   → AI を作り変えるのではなく、答えるたびに、この束から質問に合う所だけを読ませる（受け口の _line_chishiki）。
+#
+#   入れるもの（どれも公開されているもの）
+#     ・小学校学習指導要領（平成29年告示）第6章 特別活動 の本文（国のコード表 82V12。デジタル学習指導要領のデータ）
+#     ・同 解説 特別活動編（文部科学省 PDF。ページ番号つき）
+#     ・ひろばの「ことばの意味」（src/kotoba.md）
+#     ・ひろばの実践（src/jissen/*.md の題名・場面・学年・本文。送った先生の名前は入れない）
+#     ・文部科学省 公式チャンネルの特別活動の動画（アプリの ui.js の DOUGA）
+#
+#   使い方（Mac で。解説の PDF は手もとにしか無いので、ここで作ってコミットする）
+#     python3 app/make-chishiki.py <解説のPDF> <tokkatsu.json> <アプリの ui.js>
+#   出来上がり： src/downloads/line-chishiki.json（ワークフローが _site/downloads/ に写す）
+import json, re, sys, glob, os
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(R, 'src', 'downloads', 'line-chishiki.json')
+KAISETSU_URL = 'https://www.mext.go.jp/content/20221213-mxt_kyoiku02-100002607_014.pdf'
+NAGASA = 520   # 1かけらの字数のめやす
+
+
+def kizamu(text, nagasa=NAGASA):
+    """文の切れ目（。）で、nagasa くらいずつに分ける"""
+    bun = [b for b in re.split(r'(?<=。)', text) if b.strip()]
+    out, ima = [], ''
+    for b in bun:
+        if ima and len(ima) + len(b) > nagasa:
+            out.append(ima); ima = ''
+        ima += b
+    if ima.strip():
+        out.append(ima)
+    return out
+
+
+def kaisetsu(pdf):
+    import fitz
+    d = fitz.open(pdf)
+    kake = []
+    for p in d:
+        gyo = [g.strip() for g in p.get_text().split('\n')]
+        gyo = [g for g in gyo if g]
+        if not gyo:
+            continue
+        no = gyo[0] if re.fullmatch(r'\d{1,3}', gyo[0]) else ''
+        if no:
+            gyo = gyo[1:]
+        # ページの横の見出し（短い行が続く所）を、はじめの長い行まで外す
+        while gyo and len(gyo[0]) <= 9 and not gyo[0].endswith('。'):
+            gyo = gyo[1:]
+        t = ''.join(gyo)
+        t = re.sub(r'\s+', '', t).replace('，', '、').replace('．', '。')
+        if len(t) < 40:
+            continue
+        for k in kizamu(t):
+            kake.append({'s': '解説', 'p': no, 't': k})
+    return kake
+
+
+def honbun(path):
+    d = json.load(open(path, encoding='utf-8'))
+    na = {s['id']: s['n'] for s in d.get('secs', [])}
+    kake = []
+    for sid, items in (d.get('now') or {}).items():
+        t = ''.join(((i.get('n') or '') + (i.get('h') or '') + (i.get('t') or '')) for i in items)
+        for k in kizamu(t):
+            kake.append({'s': '学習指導要領', 'p': na.get(sid, sid), 't': k})
+    return kake
+
+
+def kotoba():
+    s = open(os.path.join(R, 'src', 'kotoba.md'), encoding='utf-8').read()
+    kake = []
+    for blk in re.split(r'\n## ', s)[1:]:
+        gyo = blk.strip().split('\n')
+        go = gyo[0].strip()
+        setsu = ''.join(g.strip() for g in gyo[1:] if g.strip() and not g.startswith('>') and not g.startswith('---'))
+        if setsu:
+            kake.append({'s': 'ことばの意味', 'p': go, 't': go + '：' + setsu})
+    return kake
+
+
+def jissen():
+    kake = []
+    for f in sorted(glob.glob(os.path.join(R, 'src', 'jissen', '*.md'))):
+        if os.path.basename(f).startswith('_'):      # 書き方の見本（_テンプレート.md）は入れない
+            continue
+        s = open(f, encoding='utf-8').read()
+        m = re.match(r'---\n(.*?)\n---\n(.*)', s, re.S)
+        if not m:
+            continue
+        fm = dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M))
+        if fm.get('share', 'true') == 'false':
+            continue
+        hon = re.sub(r'[\U0001F000-\U0001FAFF☀-➿]', '', m.group(2)).strip()   # 絵文字は外す
+        mae = '実践「%s」（%s・%s）' % (fm.get('title', ''), fm.get('scene', ''), fm.get('grade', ''))
+        for k in kizamu(hon, 400):
+            kake.append({'s': 'ひろばの実践', 'p': fm.get('title', ''), 't': mae + k})
+    return kake
+
+
+def douga(uijs):
+    s = open(uijs, encoding='utf-8').read()
+    kake = []
+    for v, t, g, n in re.findall(r"\['([\w-]{11})', '([^']+)', '([^']+)', (\d+)\]", s):
+        kake.append({'s': '文科省の動画', 'p': t, 't': '文部科学省の動画「%s」（%s・%s分）。アプリの「学ぶ」→「動画」で見られる。' % (t, g, n)})
+    return kake
+
+
+def main():
+    pdf, hon, uijs = sys.argv[1:4]
+    kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + douga(uijs)
+    for i, k in enumerate(kake):
+        k['i'] = i
+    out = {'v': 1, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '学習指導要領コード 82V12（文部科学省）'}, 'kake': kake}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    kazu = {}
+    for k in kake:
+        kazu[k['s']] = kazu.get(k['s'], 0) + 1
+    print(OUT, os.path.getsize(OUT) // 1024, 'KB', kazu)
+
+
+if __name__ == '__main__':
+    main()

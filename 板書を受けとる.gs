@@ -199,6 +199,10 @@ function doPost(e) {
     }
     var d = JSON.parse(e.postData.contents);
 
+    // LINE の AI の会話のためし口（2026-12-20）。決まった会話を本物の AI に流して、答えを返すだけ。
+    //   LINE には送らない・サイトにものせない。1日10回まで（AI の上限 300 の内でもある）
+    if (d.kind === 'line-tameshi') return _line_tameshi_kuchi();
+
     // LINE公式アカウント（2026-12-19）。LINE から届いた悩みを困りごとにします（→ _line）
     if (d.events && d.destination) return _line(d);
 
@@ -1010,9 +1014,9 @@ function _line_ai(t, uid) {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { 'x-goog-api-key': key },
       payload: JSON.stringify({
-        systemInstruction: { parts: [{ text: _line_ai_tebiki() }] },
+        systemInstruction: { parts: [{ text: _line_ai_tebiki() + '\n\n' + _line_ai_shiryo(t, mae) }] },
         contents: contents,
-        generationConfig: { maxOutputTokens: 600, temperature: 0.6 }
+        generationConfig: { maxOutputTokens: 700, temperature: 0.3 }
       })
     });
     var j = JSON.parse(r.getContentText());
@@ -1031,9 +1035,67 @@ function _line_ai(t, uid) {
   }
 }
 
+/* ══ 特活の知識の束から、質問に合う所だけを選ぶ（2026-12-20）════════════════
+   束は app/make-chishiki.py が作る src/downloads/line-chishiki.json（学習指導要領・解説・ことばの意味・実践・動画）。
+   伊藤さん「間違っていることは教えないものにしたい」→ AI には、ここで選んだ所だけを根拠に答えさせる。
+   選び方：質問の2字ずつの組（漢字・カタカナを重く）が多く重なるかけらを、多い順に。解説は3つまで、全部で5つ・3200字まで */
+var CHISHIKI_URL = 'https://tokkatsuhiroba.github.io/downloads/line-chishiki.json';
+function _chishiki_kumi(t) {
+  t = String(t || '').replace(/[\s、。，．・「」『』（）()！？!?：:…ー〜~]/g, '');
+  var o = {};
+  for (var i = 0; i < t.length - 1; i++) {
+    var k = t.substr(i, 2);
+    if (/^[ぁ-ん]{2}$/.test(k)) continue;           // ひらがなだけの組（「ので」「から」）は使わない
+    o[k] = /[一-龥ァ-ヶ]/.test(k) ? 2 : 1;
+  }
+  return o;
+}
+function _line_chishiki(q) {
+  var d;
+  try { d = JSON.parse(UrlFetchApp.fetch(CHISHIKI_URL, { muteHttpExceptions: true }).getContentText()); } catch (e) { return []; }
+  var kake = d.kake || [], qk = _chishiki_kumi(q), N = kake.length, df = {};
+  var keys = Object.keys(qk);
+  if (!keys.length) return [];
+  var heikin = 0;
+  kake.forEach(function (k) { heikin += k.t.length; keys.forEach(function (x) { if (k.t.indexOf(x) >= 0) df[x] = (df[x] || 0) + 1; }); });
+  heikin = heikin / Math.max(1, N);
+  // BM25（何回出てくるか・どれだけ珍しいか・かけらの長さ）で点をつける
+  var ten = kake.map(function (k) {
+    var sc = 0, L = k.t.length / heikin;
+    keys.forEach(function (x) {
+      if (!df[x]) return;
+      var tf = k.t.split(x).length - 1;
+      if (!tf) return;
+      var idf = Math.log(1 + (N - df[x] + 0.5) / (df[x] + 0.5));
+      sc += qk[x] * idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * L));
+    });
+    return { k: k, sc: sc };
+  }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
+  var out = [], jisu = 0, kai = 0;
+  for (var i = 0; i < ten.length && out.length < 5; i++) {
+    var k = ten[i].k;
+    if (k.s === '解説' && kai >= 3) continue;
+    if (jisu + k.t.length > 3200) continue;
+    if (k.s === '解説') kai++;
+    out.push(k); jisu += k.t.length;
+  }
+  return out;
+}
+function _chishiki_mie(k) {
+  return '【' + k.s + (k.s === '解説' && k.p ? ' p.' + k.p : k.p ? '「' + k.p + '」' : '') + '】' + k.t;
+}
+
+/* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
+function _line_ai_shiryo(t, mae) {
+  var maeq = (mae || []).filter(function (x) { return x.r === 'user'; }).slice(-1).map(function (x) { return x.t; }).join(' ');
+  var ks = _line_chishiki(String(t) + ' ' + maeq);
+  if (!ks.length) return '資料：この質問に合う資料は見つかりませんでした。';
+  return '資料（この質問に合いそうな所。答えはここに書いてあることを根拠にする）：\n' + ks.map(_chishiki_mie).join('\n\n');
+}
+
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki3');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki4');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1045,7 +1107,9 @@ function _line_ai_tebiki() {
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、すぐ使える形（例・手順・声かけ）で答える。長くても350字くらいまで。\n'
-    + '・学習指導要領（平成29年告示）と解説 特別活動編の考え方にそって答える。分からないこと・決まっていないことは、分からないと言う。\n'
+    + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
+    + '・資料に無いことを聞かれたら「手もとの資料（学習指導要領・解説・ひろばの実践）には見当たりません」と正直に言う。そのうえで、一般的な工夫を言うときは「一般的な工夫として」とことわる。数字・決まり・年数・ページを作らない。\n'
+    + '・資料を使ったところには、（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように出どころを短く付ける。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
     + '・これは LINE の会話。前のやりとりを受けて答える（「それ」「さっきの」が何を指すかを前から読みとる）。同じ説明をくり返さない。\n'
     + '・質問がばくぜんとしているときは、決めつけずに「何年生ですか」「どの場面ですか」など1つだけ聞き返してよい。\n'
@@ -1053,7 +1117,7 @@ function _line_ai_tebiki() {
     + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。アドレスは下にあるものだけを使い、作らない。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki3', m, 3600);
+  c.put('LINEai_tebiki4', m, 3600);
   return m;
 }
 
@@ -1074,6 +1138,19 @@ function LINEの会話をためす() {
       console.log('AI：' + _line_ai(q, uid));
     });
   });
+}
+
+function _line_tameshi_kuchi() {
+  var hi = 'LINEtameshi_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  var n = Number(P.getProperty(hi) || 0);
+  if (n >= 10) return _kotae({ ok: false, riyu: '今日のためしは10回まで' });
+  P.setProperty(hi, String(n + 1));
+  var log = [];
+  LINE_AI_TAMESHI.forEach(function (kaiwa, i) {
+    var uid = 'tameshi-' + i + '-' + Date.now();
+    kaiwa.forEach(function (q) { log.push({ k: i + 1, q: q, a: _line_ai(q, uid) }); });
+  });
+  return _kotae({ ok: true, log: log });
 }
 
 /* Gemini のカギを入れる（2026-12-20）。プロパティが50を超えて、設定の画面からは足せないため。
