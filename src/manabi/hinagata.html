@@ -76,6 +76,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .mn-naka { padding: 0 16px 14px; border-top: 1.5px dashed #d9d4c7; }
 .mn-toi { background: var(--men-ki); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; font-size: 15px; }
 .mn-naka ul { margin: 8px 0 4px 1.2em; padding: 0; font-size: 15px; line-height: 1.8; }
+.mn-sagasu { font-size: 14px; color: var(--ink); background: var(--men-sora); border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; }
 .mn-nashi { color: var(--mute); }
 /* UD フォントで（2026-12-20 依頼）。帯の外はぜんぶ BIZ UDPゴシック */
 .ms-wrap, .ms-wrap * { font-family: "BIZ UDPGothic", var(--f-hon) !important; }
@@ -129,7 +130,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     <input class="mn-kensaku" id="mn-q" type="search" placeholder="ことばでさがす（例：議題・板書・司会）" aria-label="ことばでさがす">
   </div>
   <div id="mn-list"></div>
-  <p class="ms-chu">まとめはサイトの係が要点をまとめ直したものです。くわしくはオープンチャットで聞いてみてください。</p>
+  <p class="ms-chu">まとめはサイトの係が要点をまとめ直したものです。元の話は、LINE のオープンチャットの右上の虫めがね（トーク内検索）に、各まとめの「探すとき」のことばを入れると見つかります。</p>
 </div>
 <script>
 (function () {
@@ -201,6 +202,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     if (x.pointo && x.pointo.length) n.appendChild(el('div', 'mn-lb', 'まねできるところ'));
     if (x.pointo && x.pointo.length) { var u = el('ul'); x.pointo.forEach(function (p) { u.appendChild(el('li', null, p)); }); n.appendChild(u); }
     n.appendChild(el('div', 'mn-moto', (x.dare || 'グループの先生') + '・' + hi(x.hi)));
+    if (x.sagasu) {
+      var sg = el('p', 'mn-sagasu');
+      sg.appendChild(document.createTextNode('トークで元の話を探すとき：' + hi(x.sagasu.hi) + 'のあたり／トーク内検索に「'));
+      sg.appendChild(el('b', null, x.sagasu.kotoba)); sg.appendChild(document.createTextNode('」'));
+      n.appendChild(sg);
+    }
     d.appendChild(n);
     return d;
   }

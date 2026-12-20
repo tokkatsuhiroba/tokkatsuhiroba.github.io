@@ -13,7 +13,7 @@ import io, json, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(ROOT, 'src', 'manabi')
 B = os.path.join(ROOT, 'src', 'shirabe', 'buhin')
-KEYS = {'bunrui', 'katachi', 'dai', 'toi', 'matome', 'kuwashiku', 'pointo', 'zu', 'hi', 'dare'}
+KEYS = {'bunrui', 'katachi', 'dai', 'toi', 'matome', 'kuwashiku', 'pointo', 'zu', 'hi', 'dare', 'sagasu'}
 
 
 def kenmon(items):
