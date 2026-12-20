@@ -204,6 +204,8 @@ function doPost(e) {
     if (d.kind === 'line-tameshi') return _line_tameshi_kuchi();
     // 下のメニューを LINE に登録する（版ごとに1回だけ。2026-12-20）
     if (d.kind === 'line-menu') return _line_menu_tsukuru();
+    // 答えのカード（図つき）を LINE が受けつけるかだけを確かめる（送らない・AI も使わない。2026-12-20）
+    if (d.kind === 'line-kado-tameshi') return _line_kado_tameshi();
 
     // LINE公式アカウント（2026-12-19）。LINE から届いた悩みを困りごとにします（→ _line）
     if (d.events && d.destination) return _line(d);
@@ -1317,15 +1319,74 @@ function _line_kumi_moji(t, size, color, weight) {
   });
   return o;
 }
+/* 図（2026-12-20 伊藤さん「もっと見やすく図解で」）。絵ではなく、カードの中に箱と矢印で組む
+   ながれ：①②③…の行 → 番号の丸つきの箱を縦に並べ、↓ でつなぐ
+   くらべ：「｜いま｜答申（案）」の見出しの行と「時数｜35｜35」の行 → 左右に並べた表 */
+function _line_zu_nagare(gyo) {
+  var bs = [];
+  gyo.forEach(function (g, i) {
+    var t = g.replace(/^([①-⑳]|\d+[.．)）]|[・･])\s*/, '');
+    if (i) bs.push({ type: 'text', text: '↓', size: 'sm', color: LINE_AO, align: 'center', weight: 'bold' });
+    bs.push({ type: 'box', layout: 'horizontal', spacing: 'md', alignItems: 'center', paddingAll: '10px', cornerRadius: 'md',
+      borderWidth: '1px', borderColor: '#C9D6CE', backgroundColor: '#F2F5F2', contents: [
+        { type: 'box', layout: 'vertical', width: '26px', height: '26px', cornerRadius: '13px', backgroundColor: LINE_AO, justifyContent: 'center',
+          contents: [{ type: 'text', text: String(i + 1), size: 'xs', color: '#FFFFFF', align: 'center', weight: 'bold' }] },
+        { type: 'text', text: t || ' ', size: 'sm', wrap: true, flex: 1, color: '#202923' }] });
+  });
+  return { type: 'box', layout: 'vertical', spacing: 'xs', margin: 'md', contents: bs };
+}
+function _line_zu_kurabe(gyo) {
+  var rows = gyo.map(function (g) { return g.replace(/^[｜|]/, '').split(/[｜|]/).map(function (x) { return x.trim(); }); })
+    .filter(function (r) { return r.length >= 2; });
+  if (!rows.length) return { type: 'filler' };
+  var midashi = gyo[0] && /^[｜|]/.test(gyo[0]);   // 1行目が「｜いま｜これから」なら見出しの行
+  var out = [];
+  rows.forEach(function (r, i) {
+    var mid = midashi && i === 0, cells = midashi ? r : r;
+    if (midashi && i === 0) cells = [''].concat(r);
+    out.push({ type: 'box', layout: 'horizontal', spacing: 'sm', paddingAll: '8px', cornerRadius: 'sm',
+      backgroundColor: mid ? LINE_AO : (i % 2 ? '#FFFFFF' : '#F2F5F2'),
+      contents: cells.slice(0, 3).map(function (c, j) {
+        return { type: 'text', text: c || ' ', size: 'xs', wrap: true, flex: j === 0 ? 2 : 3,
+          color: mid ? '#FFFFFF' : (j === 0 ? LINE_AO : '#202923'), weight: (mid || j === 0) ? 'bold' : 'regular' };
+      }) });
+  });
+  return { type: 'box', layout: 'vertical', spacing: 'none', margin: 'md', cornerRadius: 'md', borderWidth: '1px', borderColor: '#C9D6CE', contents: out };
+}
+
+function _line_kado_tameshi() {
+  if (!P.getProperty('LINE_TOKEN')) return _kotae({ ok: false, riyu: 'LINE のトークンがありません' });
+  var rei = '学級会は、子どもが議題を出し、話し合って決め、実践するまでの流れです（解説 p.71）。\n\n'
+    + '■図：ながれ\n①議題を集める\n②計画委員会で準備\n③学級会で話し合う\n④決めたことを実践\n⑤ふり返る\n\n'
+    + '■図：くらべ\n｜いま｜答申（案）\n時数｜35時間｜35時間\n大事にすること｜合意形成｜合意形成と意思決定\n\n'
+    + '■すぐできること\n・議題箱を置く（指導資料 p.12-13）\n・朝の会で1分聞く\n\n■声かけの例\n「どんなことを話し合いたい？」';
+  var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [_line_ai_kado(rei)] }) });
+  return _kotae({ ok: r.getResponseCode() === 200, code: r.getResponseCode(), henji: String(r.getContentText()).slice(0, 600) });
+}
+
 function _line_ai_kado(a) {
   var gyo = String(a).split('\n').map(function (g) { return g.trim(); }), naka = [], hajime = true, koe = [];
   function koe_dasu() {
     if (!koe.length) return;
     naka.push({ type: 'box', layout: 'vertical', spacing: 'sm', backgroundColor: '#F2F5F2', cornerRadius: 'md', paddingAll: '12px',
-      contents: koe.map(function (k) { return _line_kumi_moji(k, 'md'); }) });
+      contents: koe.map(function (k) { return _line_kumi_moji(k, 'sm'); }) });
     koe = [];
   }
+  var zu = null;                         // いま組んでいる図 { kata: 'ながれ'|'くらべ', gyo: [] }
+  function zu_dasu() {
+    if (!zu) return;
+    if (zu.kata === 'ながれ') naka.push(_line_zu_nagare(zu.gyo));
+    if (zu.kata === 'くらべ') naka.push(_line_zu_kurabe(zu.gyo));
+    zu = null;
+  }
   gyo.forEach(function (g) {
+    var mz = g.match(/^■\s*図[：:]\s*(ながれ|くらべ)/);
+    if (mz) { koe_dasu(); zu_dasu(); zu = { kata: mz[1], gyo: [] }; hajime = false; return; }
+    if (zu) {
+      if (!g || /^■/.test(g)) { zu_dasu(); if (!g) return; }
+      else { zu.gyo.push(g); return; }
+    }
     if (!g) { koe_dasu(); return; }
     if (/^■/.test(g)) {
       koe_dasu();
@@ -1337,16 +1398,16 @@ function _line_ai_kado(a) {
     koe_dasu();
     if (/^[・･\-]/.test(g)) {
       naka.push({ type: 'box', layout: 'baseline', spacing: 'sm', contents: [
-        { type: 'text', text: '・', flex: 0, size: 'md', color: LINE_AO, weight: 'bold' },
-        (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'md'); x.flex = 1; return x; })()] });
+        { type: 'text', text: '・', flex: 0, size: 'sm', color: LINE_AO, weight: 'bold' },
+        (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'sm'); x.flex = 1; return x; })()] });
       hajime = false; return;
     }
-    naka.push(_line_kumi_moji(g, 'md', null, hajime ? 'bold' : null));   // 要点も本文と同じ大きさ（太字だけ。2026-12-20「フォントでかくね」）
+    naka.push(_line_kumi_moji(g, 'sm', null, hajime ? 'bold' : null));   // 要点も本文と同じ大きさ（太字だけ）。字は sm（2026-12-20「まだフォントでかい」）
   });
-  koe_dasu();
+  koe_dasu(); zu_dasu();
   if (!naka.length) naka.push({ type: 'text', text: String(a) || ' ', wrap: true });
   return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380),
-    contents: { type: 'bubble', size: 'mega', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '18px', contents: naka } } };
+    contents: { type: 'bubble', size: 'giga', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px', contents: naka } } };
 }
 
 /* 答えを整える（2026-12-20 ためし口で見つけた）
@@ -1416,7 +1477,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki14');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki15');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1428,6 +1489,9 @@ function _line_ai_tebiki() {
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、たくさん役に立つ情報を、すぐ使える形で答える。\n'
+    + '・図：進め方・流れ・1年の見通しの答えには「■図：ながれ」を、ちがい・何が変わるの答えには「■図：くらべ」を、要点のすぐあとに1つだけ入れる。合わなければ入れない。\n'
+    + '　■図：ながれ の書き方：次の行から ①…②…③… を1行ずつ（3〜6つ。1つ20字くらいまで）\n'
+    + '　■図：くらべ の書き方：1行目は「｜いま｜答申（案）」のような見出し、2行目から「時数｜35時間｜35時間」のように ｜ で区切る（2〜5行。1つ15字くらいまで）\n'
     + '・答えの形（この形をかならず守る）：\n　1行目〜2行目＝要点（短く。60字くらいまで）\n　空行\n　■すぐできること（困りごと・やり方の質問のとき）または ■ポイント（「何が変わる」「何と書いてある」など知りたいことの質問のとき）\n　・で始める短い行を2〜4つ\n　空行\n　■声かけの例\n　「」で始まる行を1〜2つ（合わなければ、この見出しごと書かない）\n　全部で600字くらいまで。■と・と「」以外の記号で飾らない。\n'
     + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
@@ -1448,7 +1512,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki14', m, 3600);
+  c.put('LINEai_tebiki15', m, 3600);
   return m;
 }
 
