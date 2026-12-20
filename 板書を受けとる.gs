@@ -1578,13 +1578,24 @@ function _line_ai_shiryo(t, mae) {
     var toshin = ue('答申案の概要', 1).concat(ue('答申案', 3));
     ks = toshin.concat(ks.filter(function (k) { return toshin.indexOf(k) < 0; })).slice(0, 9);
   }
+  // みんなの学び（全国の先生の知恵）は、国の資料がたくさん強く合っても、合うものを2つまでかならず入れる
+  //   （2026-12-20 伊藤さん「学びの知恵をもっとアカウントが返すようにしたいな」。数が少なく、点の高い国の資料に押し出されていた）
+  var mn = ks.filter(function (k) { return k.s === 'みんなの学び'; }).length;
+  if (mn < 2) {
+    var mk = _bm25((_chishiki_yomu().kake || []).filter(function (k) { return k.s === 'みんなの学び' && ks.indexOf(k) < 0; }),
+      function (k) { return k.t; }, q, function (ten) {
+        var top = ten.length ? ten[0].sc : 0;
+        return ten.filter(function (x) { return x.sc >= top * 0.25; }).slice(0, 2 - mn).map(function (x) { return x.k; });
+      });
+    ks = ks.concat(mk);
+  }
   if (!ks.length) return '資料：この質問に合う資料は見つかりませんでした。';
   return '資料（この質問に合いそうな所。答えはここに書いてあることを根拠にする）：\n' + ks.map(_chishiki_mie).join('\n\n');
 }
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki17');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki18');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1612,6 +1623,7 @@ function _line_ai_tebiki() {
     + '・資料の「評価の参考資料」は国立教育政策研究所の「指導と評価の一体化」のための学習評価に関する参考資料（小学校 特別活動）。評価の質問ではこれを根拠にする。\n'
     + '・資料の「答申案」「答申案の概要」は、中央教育審議会の答申（案）（令和8年12月7日）。次の学習指導要領の方向で、まだ決まったものではない。いまの決まり（学習指導要領・解説）と混ぜず、「答申（案）では…の方向が示されています」と分けて言う。\n'
     + '・資料の「みんなの学び」は、全国の先生がオープンチャットで話し合った工夫をまとめ直したもの。現場の工夫として紹介してよい（学習指導要領の決まりとは分けて言う）。出どころは（みんなの学び「題」）。\n'
+    + '・資料に質問に合う「みんなの学び」があるときは、■声かけの例 の前に「■みんなの学びから」と書き、全国の先生の工夫を・で1〜2つ、具体的に紹介する（それぞれの終わりに（みんなの学び「題」））。合わなければ、この見出しごと書かない。\n'
     + '・出どころは、その文の中身が資料にそのまま書いてあるときだけ、その文の終わりに（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように付ける。自分で考えた工夫や言いかえには付けない。答えの最後に「資料をもとにお伝えしました」のようにまとめて書かない。\n'
     + '・資料が児童会（代表委員会・委員会）の話で、質問が学級会の話のときは、そのまま当てはめない（逆も同じ）。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
@@ -1622,7 +1634,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki17', m, 3600);
+  c.put('LINEai_tebiki18', m, 3600);
   return m;
 }
 
