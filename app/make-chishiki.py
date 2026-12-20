@@ -59,6 +59,54 @@ def kaisetsu(pdf):
     return kake
 
 
+# 足した公の資料（2026-12-20 伊藤さん「いれろ！」）。PDF は手もと（iPhoneアプリ引継ぎ/LINEのAIの資料/）にだけ置く
+#   （名前, ファイル, 元のアドレス, 外すページ（PDFの何枚目・1から））
+SHIRYO_PDF = [
+    ('指導資料', 'shidou_shiryo_sho.pdf', 'https://www.pref.hiroshima.lg.jp/uploaded/attachment/546199.pdf', [66]),   # 66枚目は協力者の名前の一覧
+    ('文科省の事例', 'mext_jirei_12.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_12.pdf', []),
+    ('文科省の事例', 'mext_jirei_14.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_14.pdf', []),
+]
+SHIRYO_OKI = os.path.join(R, 'iPhoneアプリ引継ぎ', 'LINEのAIの資料')
+
+
+def pdf_kake(path, na, hazusu):
+    """公の資料の PDF を、ページ番号つきのかけらにする。見開き（8・9）は「8-9」とする"""
+    import fitz
+    d = fitz.open(path)
+    kake = []
+    for i, pg in enumerate(d):
+        if i + 1 in hazusu:
+            continue
+        gyo = [g.strip() for g in pg.get_text().split('\n') if g.strip()]
+        hashi = gyo[:3] + gyo[-3:]           # ページ番号は、ページのいちばん上か下にある（本文の「1」「3」をまちがえて拾わない）
+        no = [int(re.sub(r'[・\s]', '', g)) for g in hashi if re.fullmatch(r'・?\s*\d{1,3}\s*・?', g)]
+        no = sorted(set(n for n in no if 1 < n < 400))
+        if len(no) >= 2 and no[-1] - no[0] == 1:
+            p = '%d-%d' % (no[0], no[-1])
+        elif no:
+            p = str(no[0])
+        else:
+            p = 'PDF%d枚目' % (i + 1)
+        t = ''.join(g for g in gyo if not re.fullmatch(r'・?\s*\d{1,3}\s*・?', g))
+        t = re.sub(r'\s+', '', t).replace('，', '、').replace('．', '。')
+        if len(t) < 40:
+            continue
+        for k in kizamu(t):
+            kake.append({'s': na, 'p': p, 't': k})
+    return kake
+
+
+def shiryo_tasu():
+    kake = []
+    for na, f, url, hazusu in SHIRYO_PDF:
+        path = os.path.join(SHIRYO_OKI, f)
+        if os.path.exists(path):
+            kake += pdf_kake(path, na, hazusu)
+        else:
+            print('⚠ 資料がありません（入れずに作ります）：', path)
+    return kake
+
+
 def honbun(path):
     d = json.load(open(path, encoding='utf-8'))
     na = {s['id']: s['n'] for s in d.get('secs', [])}
@@ -219,10 +267,10 @@ def cards(uijs):
 
 def main():
     pdf, hon, uijs = sys.argv[1:4]
-    kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + manabi() + douga(uijs)
+    kake = honbun(hon) + kaisetsu(pdf) + shiryo_tasu() + kotoba() + jissen() + manabi() + douga(uijs)
     for i, k in enumerate(kake):
         k['i'] = i
-    out = {'v': 2, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
+    out = {'v': 3, 'moto': {'解説': KAISETSU_URL, '指導資料': SHIRYO_PDF[0][2] + '（国立教育政策研究所「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」）', '文科省の事例': '文部科学省 特別活動 指導事例（実践編）', '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
            'yoryo': yoryo(hon), 'goods_bunrui': [na for na, _ in GOODS_BUNRUI], 'cards': cards(uijs), 'kake': kake}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

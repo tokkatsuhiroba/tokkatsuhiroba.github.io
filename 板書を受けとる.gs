@@ -1261,11 +1261,11 @@ function _chishiki_yomu() {        // 1回の呼び出しの中では、1度だ�
 }
 function _line_chishiki(q) {
   return _bm25(_chishiki_yomu().kake || [], function (k) { return k.t; }, q, function (ten) {
-    var out = [], jisu = 0, kazu = {}, JOGEN = { '解説': 3, 'みんなの学び': 2 };
-    for (var i = 0; i < ten.length && out.length < 6; i++) {
+    var out = [], jisu = 0, kazu = {}, JOGEN = { '解説': 3, '指導資料': 3, '文科省の事例': 2, 'みんなの学び': 2 };
+    for (var i = 0; i < ten.length && out.length < 7; i++) {
       var k = ten[i].k;
       if (JOGEN[k.s] && (kazu[k.s] || 0) >= JOGEN[k.s]) continue;
-      if (jisu + k.t.length > 3800) continue;
+      if (jisu + k.t.length > 4500) continue;
       kazu[k.s] = (kazu[k.s] || 0) + 1;
       out.push(k); jisu += k.t.length;
     }
@@ -1294,8 +1294,10 @@ function _bm25(kake, mojiOf, q, erabu) {
   }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
   return erabu(ten);
 }
+var CHISHIKI_PAGE = { '解説': 1, '指導資料': 1, '文科省の事例': 1 };   // ページで示す資料
 function _chishiki_mie(k) {
-  return '【' + k.s + (k.s === '解説' && k.p ? ' p.' + k.p : k.p ? '「' + k.p + '」' : '') + '】' + k.t;
+  var p = k.p ? (CHISHIKI_PAGE[k.s] ? (/^PDF/.test(k.p) ? ' ' + k.p : ' p.' + k.p) : '「' + k.p + '」') : '';
+  return '【' + k.s + p + '】' + k.t;
 }
 
 /* 答えをカードの形（Flex）にする（2026-12-20 伊藤さん「返答文を読みやすく」）
@@ -1303,12 +1305,12 @@ function _chishiki_mie(k) {
    ・（解説 p.71）のような出どころは、小さい灰色の字 */
 var LINE_AO = '#1F5C3F', LINE_MUTE = '#505C54';
 function _line_kumi_moji(t, size, color, weight) {
-  var parts = String(t).split(/(（(?:解説|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)[^）]*）)/).filter(function (x) { return x; });
+  var parts = String(t).split(/(（(?:解説|指導資料|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)[^）]*）)/).filter(function (x) { return x; });
   var o = { type: 'text', wrap: true, size: size || 'md', color: color || '#202923', lineSpacing: '6px' };
   if (weight) o.weight = weight;
   if (parts.length === 1 && !/^（/.test(parts[0])) { o.text = parts[0]; return o; }
   o.contents = parts.map(function (x) {
-    return /^（(解説|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)/.test(x)
+    return /^（(解説|指導資料|学習指導要領|ひろばの実践|みんなの学び|グッズ|文科省)/.test(x)
       ? { type: 'span', text: x, size: 'xs', color: LINE_MUTE }
       : { type: 'span', text: x };
   });
@@ -1361,7 +1363,7 @@ function _line_ai_seiri(a, mae) {
    （解説 p.N）の前の文の、漢字・カタカナの2字の組が、そのページの資料に半分以上あれば残す。足りなければ出どころを外す。
    「資料をもとにお伝えしました」のような まとめの一文も消す（どこまでが資料か分からなくなるため） */
 function _line_ai_tashikame(a) {
-  var kake = (_chishiki_yomu().kake || []).filter(function (k) { return k.s === '解説'; });
+  var kake = (_chishiki_yomu().kake || []).filter(function (k) { return CHISHIKI_PAGE[k.s]; });
   a = String(a).split('\n').filter(function (g) {
     return !/資料.{0,12}(もと|基|元)に.{0,12}(お伝え|まとめ|お答え)|以上のように示されて/.test(g);
   }).join('\n');
@@ -1370,10 +1372,14 @@ function _line_ai_tashikame(a) {
     if (!(x in dfOf)) dfOf[x] = kake.filter(function (k) { return k.t.indexOf(x) >= 0; }).length;
     return dfOf[x];
   }
-  a = a.replace(/（解説[^）]*）/g, function (m) { return m.replace(/([,，、]\s*)p\.?\s*/g, '$1'); });   // 「p.101, p.93」→「p.101, 93」
-  return a.replace(/([^\n。]*?)\s*（解説\s*p\.?\s*([0-9０-９,，、\s]+)）/g, function (all, bun, pp) {
+  a = a.replace(/（(解説|指導資料|文科省の事例)[^）]*）/g, function (m) { return m.replace(/([,，、]\s*)p\.?\s*/g, '$1'); });   // 「p.101, p.93」→「p.101, 93」
+  return a.replace(/([^\n。]*?)\s*（(解説|指導資料|文科省の事例)\s*(?:p\.?\s*)?([0-9０-９,，、\s\-－PDF枚目]+)）/g, function (all, bun, na, pp) {
     var pages = pp.split(/[,，、\s]+/).filter(Boolean);
-    var moto = kake.filter(function (k) { return pages.indexOf(String(k.p)) >= 0; }).map(function (k) { return k.t; }).join('');
+    var moto = kake.filter(function (k) {
+      if (k.s !== na) return false;
+      var kp = String(k.p), ps = kp.split('-');          // 見開き「42-43」は、42 でも 43 でも合う
+      return pages.some(function (p) { return p === kp || ps.indexOf(p) >= 0 || p.split(/[-－]/).every(function (q) { return ps.indexOf(q) >= 0; }); });
+    }).map(function (k) { return k.t; }).join('');
     if (!moto) return bun;
     var kumi = {}, t = bun.replace(/[^一-龥ァ-ヶー]/g, ' ');
     t.split(/\s+/).forEach(function (w) { for (var i = 0; i < w.length - 1; i++) kumi[w.substr(i, 2)] = 1; });
@@ -1396,7 +1402,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki11');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki12');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1414,6 +1420,7 @@ function _line_ai_tebiki() {
     + '・資料に無いことを聞かれたら「手もとの資料には、○○のくわしい進め方は見当たりません」と1行だけ正直に言う。そのあと「一般的な工夫として」とことわって、その場面に合う具体的な例（活動の名前・手順・時期など）をしっかり出す。ぼんやりした一般論（「主体的に」「見守る」だけ）で終わらせない。数字・決まり・年数・ページを作らない。\n'
     + '・委員会や行事の名前（保健委員会・図書委員会・運動会など）が出たら、その委員会・行事ならではの具体的な活動例を必ず入れる。\n'
     + '・出どころの名前は、資料の【】に書いてある名前（解説・学習指導要領・ひろばの実践・みんなの学び・ことばの意味）をそのまま使い、取りちがえない。\n'
+    + '・資料の「指導資料」は、国立教育政策研究所の「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」。「文科省の事例」は文部科学省の指導事例。どちらも国の資料なので、解説と同じように根拠にしてよい。出どころは（指導資料 p.42-43）のように。\n'
     + '・資料の「みんなの学び」は、全国の先生がオープンチャットで話し合った工夫をまとめ直したもの。現場の工夫として紹介してよい（学習指導要領の決まりとは分けて言う）。出どころは（みんなの学び「題」）。\n'
     + '・出どころは、その文の中身が資料にそのまま書いてあるときだけ、その文の終わりに（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように付ける。自分で考えた工夫や言いかえには付けない。答えの最後に「資料をもとにお伝えしました」のようにまとめて書かない。\n'
     + '・資料が児童会（代表委員会・委員会）の話で、質問が学級会の話のときは、そのまま当てはめない（逆も同じ）。\n'
@@ -1425,7 +1432,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki11', m, 3600);
+  c.put('LINEai_tebiki12', m, 3600);
   return m;
 }
 
@@ -1435,7 +1442,7 @@ function _line_ai_tebiki() {
    ▶実行 のあと、実行ログの写真を Claude に見せると、答え方を直せる */
 var LINE_AI_TAMESHI = [
   ['学級会の議題がなかなか出てこなくて困っています', '4年生です', 'それ、朝の会でどうやって集めればいい？', '議題箱に入れる紙のひな形みたいなのはある？'],
-  ['委員会活動が先生主導になってしまう', '高学年の委員会です。図書委員会', 'じゃあ最初の1回目の委員会で何をすればいい？', '子どもが話し合えなかったら？']
+  ['保健委員会のすすめ方がわからない', '5年生と6年生の委員会です', '1年間でどんな活動をすればいい？', '集会で発表するときのコツは？']
 ];
 function LINEの会話をためす() {
   LINE_AI_TAMESHI.forEach(function (kaiwa, i) {
