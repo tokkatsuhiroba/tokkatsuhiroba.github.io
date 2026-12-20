@@ -964,17 +964,24 @@ function _line(d) {
       // 1対1で「そうだん」と付けていない文は、AI がチャットで答える（相談にはのせない）
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
+        if (t === '関係する資料を見る') { _line_shiryo_miseru(ev.replyToken, src.userId || ''); return; }
         if (_line_menu(ev.replyToken, t)) return;                                          // 下のメニューの6つ（AI を通さない）
         // 本文はそのまま（AI を通さない）。ただし「次の学習指導要領で…」のような、これからの話は AI へ（答申（案）を使う）
         if (/学習指導要領|指導要領/.test(t) && !/次の|次期|改訂|答申|変わ|新しい|これから/.test(t)) { _line_yoryo(ev.replyToken, t); return; }
         if (!soudan.test(t)) {
+          // 答えをいつも最後に（2026-12-20 伊藤さん「質問すると下に下がって、上の答えが読みにくい」）。
+          // 合うグッズ・実践・動画は、答えの下の［関係する資料（数）］を押したときだけ出す
           var kotae = _line_ai(t, src.userId || '');
           var w = _line_ai_wakeru(kotae);
-          var card = _line_cards(t, src.userId || '', w.hon);
-          var msgs = [_line_ai_kado(w.hon)].concat(card ? [card] : []);
-          if (w.tsugi.length) msgs[msgs.length - 1].quickReply = { items: w.tsugi.map(function (q) {
-            return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
-          _line_okuru(ev.replyToken, msgs, w.hon);
+          var erabi = _line_cards_erabu(t, src.userId || '', w.hon);
+          var m = _line_ai_kado(w.hon), botan = [];
+          if (erabi.length) botan.push(['関係する資料（' + erabi.length + '）', '関係する資料を見る']);
+          w.tsugi.forEach(function (q) { botan.push([q, q]); });
+          if (src.userId) CacheService.getScriptCache().put(_line_ai_na(src.userId) + 's',
+            JSON.stringify({ c: erabi.map(function (c) { return c.k + c.id; }), q: w.tsugi }), LINE_AI_KIOKU_BYO);
+          if (botan.length) m.quickReply = { items: botan.map(function (b) {
+            return { type: 'action', action: { type: 'message', label: b[0].slice(0, 20), text: b[1] } }; }) };
+          _line_okuru(ev.replyToken, [m], w.hon);
           return;
         }
         t = t.replace(soudan, '');
@@ -1056,8 +1063,12 @@ function _line_ai(t, uid) {
    知識の束の cards（グッズ＝見本の絵＋PDF／実践＝板書の写真／文科省の動画）から、質問に合うものを5つまで。
    同じ会話で一度送ったものは送らない（30分覚える）。合うものが無ければ送らない */
 function _line_cards(t, uid, kotae) {
+  var erabi = _line_cards_erabu(t, uid, kotae);
+  return erabi.length ? _line_carousel(erabi, 'ひろばのおすすめ：') : null;
+}
+function _line_cards_erabu(t, uid, kotae) {
   var cards = _chishiki_yomu().cards || [];
-  if (!cards.length) return null;
+  if (!cards.length) return [];
   var cache = CacheService.getScriptCache(), na = uid ? _line_ai_na(uid) + 'c' : '', okutta = [], mae = [];
   if (na) { try { okutta = JSON.parse(cache.get(na) || '[]'); } catch (e) { okutta = []; } }
   if (uid) { try { mae = JSON.parse(cache.get(_line_ai_na(uid)) || '[]'); } catch (e) { mae = []; } }
@@ -1082,9 +1093,19 @@ function _line_cards(t, uid, kotae) {
     return [];
   });
   var erabi = out;
-  if (!erabi.length) return null;
-  if (na) cache.put(na, JSON.stringify(okutta.concat(erabi.map(function (c) { return c.k + c.id; })).slice(-40)), LINE_AI_KIOKU_BYO);
-  return _line_carousel(erabi, 'ひろばのおすすめ：');
+  if (na && erabi.length) cache.put(na, JSON.stringify(okutta.concat(erabi.map(function (c) { return c.k + c.id; })).slice(-40)), LINE_AI_KIOKU_BYO);
+  return erabi;
+}
+
+/* ［関係する資料を見る］：さっきの答えで選んだカードを出す。下には、さっきの次の質問のボタンをもう一度 */
+function _line_shiryo_miseru(token, uid) {
+  var o = {};
+  try { o = JSON.parse(CacheService.getScriptCache().get(_line_ai_na(uid) + 's') || '{}'); } catch (e) {}
+  var ids = o.c || [], cards = (_chishiki_yomu().cards || []).filter(function (c) { return ids.indexOf(c.k + c.id) >= 0; });
+  if (!cards.length) { _line_henji(token, '関係する資料は見つかりませんでした。下のメニューの［グッズ・資料］［動画］からも見られます。'); return; }
+  var m = _line_carousel(cards, '関係する資料：');
+  if ((o.q || []).length) m.quickReply = { items: o.q.map(function (q) { return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
+  _line_okuru(token, [m]);
 }
 
 /* カード（グッズ・実践・動画）の束。横にめくる形。12枚まで */
