@@ -1130,10 +1130,16 @@ function _line_menu(token, t) {
     return true;
   }
   if (t === '学習指導要領') { _line_yoryo(token, t); return true; }
-  if (t === 'グッズ・資料') {
-    var g = (_chishiki_yomu().cards || []).filter(function (c) { return c.k === 'goods'; });
-    _line_okuru(token, [{ type: 'text', text: 'すぐ使えるグッズです。［PDF をひらく］で印刷できます。横にめくって見てください。' }]
-      .concat(g.length ? [_line_carousel(g, 'グッズ：')] : []));
+  if (t === 'グッズ・資料') {   // 分け方を選ぶ（分け方は知識の束の goods_bunrui。決まりは make-chishiki.py の GOODS_BUNRUI）
+    var bu = _chishiki_yomu().goods_bunrui || [];
+    _line_henji(token, 'すぐ使える学級会のグッズです。どれを見ますか？', bu.concat(['ぜんぶ見る']).map(function (x) { return [x, 'グッズ：' + x]; }));
+    return true;
+  }
+  if ((m = t.match(/^グッズ：(.+)$/))) {
+    var g = (_chishiki_yomu().cards || []).filter(function (c) { return c.k === 'goods' && (m[1] === 'ぜんぶ見る' || c.b === m[1]); });
+    if (!g.length) return false;
+    _line_okuru(token, [{ type: 'text', text: (m[1] === 'ぜんぶ見る' ? 'グッズ' : m[1]) + 'です。［PDF をひらく］で印刷できます。横にめくって見てください。' }]
+      .concat([_line_carousel(g, 'グッズ：')]));
     return true;
   }
   if (t === '相談') {

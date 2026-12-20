@@ -165,6 +165,22 @@ def fm_yomu(f):
     return dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M)), m.group(2)
 
 
+# グッズの分け方（LINE の［グッズ・資料］で選ぶ。学級会の流れの順）。決まりはここ1か所（2026-12-20 伊藤さん「カテゴリー分けして選べるように」）
+GOODS_BUNRUI = [
+    ('議題を集める', ['yoshii-teian-card', 'yoshii-gidai-rei', 'yoshii-teian-riyu-board']),
+    ('計画委員会・準備', ['yoshii-keikaku-iinkai', 'yoshii-katsudo-sheet', 'yoshii-katsuyaku-note']),
+    ('司会・進行', ['yoshii-daihon-2nen', 'yoshii-daihon-daihyo', 'yoshii-daihon-kanji']),
+    ('話合い・まとめ（先生向け）', ['yoshii-mittsu-no-shiten', 'yoshii-shumatsu-jogen']),
+]
+
+
+def goods_bunrui(gid):
+    for na, ids in GOODS_BUNRUI:
+        if gid in ids:
+            return na
+    return 'そのほか'
+
+
 def cards(uijs):
     """相談の答えといっしょに送るカード（グッズ・実践・動画）"""
     out = []
@@ -177,7 +193,7 @@ def cards(uijs):
         gid = os.path.splitext(os.path.basename(f))[0]
         img = jpg(os.path.join(R, 'src', 'goods', 'mihon', (fm.get('mihon') or gid) + '.webp'), 'line-goods-%s.jpg' % gid)
         d = fm.get('desc') or fm.get('sub') or ''
-        out.append({'k': 'goods', 'id': gid, 't': fm.get('title', ''), 'd': d[:70], 'img': img,
+        out.append({'k': 'goods', 'id': gid, 'b': goods_bunrui(gid), 't': fm.get('title', ''), 'd': d[:70], 'img': img,
                     'url': SITE + 'manabu.html#goods-' + gid, 'pdf': fm.get('pdf', ''),
                     'kw': ' '.join([fm.get('title', ''), d, fm.get('naiyo', ''), fm.get('nen', ''), hon[:300]])})
     for f in sorted(glob.glob(os.path.join(R, 'src', 'jissen', '*.md'))):
@@ -207,7 +223,7 @@ def main():
     for i, k in enumerate(kake):
         k['i'] = i
     out = {'v': 2, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
-           'yoryo': yoryo(hon), 'cards': cards(uijs), 'kake': kake}
+           'yoryo': yoryo(hon), 'goods_bunrui': [na for na, _ in GOODS_BUNRUI], 'cards': cards(uijs), 'kake': kake}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     kazu = {}
