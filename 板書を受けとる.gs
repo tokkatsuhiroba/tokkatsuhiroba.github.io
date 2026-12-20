@@ -921,7 +921,8 @@ function _tsuho(d) {
 /* ══ LINE公式アカウント（2026-12-19）═══════════════════════
    LINE の Webhook URL に、このスクリプトのURLをそのまま入れます。
 
-   ・1対1のトークで送られた文 → 困りごとに1件のせる（名前は付けない）
+   ・1対1のトークで送られた文 → Gemini（無料枠）がチャットの中で答える（→ _line_ai。2026-12-20）
+   ・「そうだん」で始めた文 → 困りごとに1件のせる（名前は付けない）
    ・グループでは「#なやみ」で始まる発言だけ拾う（ほかの会話は読まない）
    ・オープンチャットには公式アカウントを入れられないので、
      管理人が拾いたい発言を、このアカウントに「転送」する
@@ -939,8 +940,9 @@ function _line(d) {
   (d.events || []).forEach(function (ev) {
     try {
       if (ev.type === 'follow') {
-        _line_henji(ev.replyToken, 'みんなの特活ひろばです。\n特活の悩みを、このトークにそのまま送ってください。'
-          + '名前や学校名を消してから、ひろばの「困りごと」にのせます。答えが付いたら、ここでお知らせします。');
+        _line_henji(ev.replyToken, 'みんなの特活ひろばです。\n特活のことを、このトークで気軽に聞いてください。AI がその場で答えます。'
+          + '\n全国の先生にも聞きたいときは、はじめに「そうだん」と付けて送ってください。ひろばの「相談」にのせ、答えが付いたらお知らせします。'
+          + '\n子どもの名前・学校名は書かないでください。');
         return;
       }
       if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
@@ -950,6 +952,12 @@ function _line(d) {
         if (!/^[#＃]なやみ/.test(t)) return;          // グループは「#なやみ」だけ
       }
       t = t.replace(/^[#＃]なやみ\s*/, '');
+      // 1対1で「そうだん」と付けていない文は、AI がチャットで答える（相談にはのせない）
+      var soudan = /^(そうだん|相談)[\s　:：、。]*/;
+      if (src.type === 'user') {
+        if (!soudan.test(t)) { _line_henji(ev.replyToken, _line_ai(t)); return; }
+        t = t.replace(soudan, '');
+      }
       if (t.length < 10) {
         _line_henji(ev.replyToken, 'もう少しくわしく書いてもらえますか？（10字以上）');
         return;
@@ -967,6 +975,85 @@ function _line(d) {
     }
   });
   return _kotae({ ok: true });
+}
+
+/* ══ LINE で聞かれたら AI（Gemini の無料枠）が答える（2026-12-20）═════════
+   ・手がかりは ひろばの実践・グッズ・ニュースの題名と、研究会の日程（app-feed.json）。相談の中身は渡さない
+   ・1日 LINEai_上限 回まで（無料枠をこえないため）。こえたら、ことわりを返す
+   ・カギ（GEMINI_KEY）は「Geminiのカギを入れる」で伊藤さんが入れる。モデルもそのとき自分で選んで GEMINI_MODEL に控える
+   ★無料枠は、送った文が Google の改善に使われることがある。だから子どもの名前・学校名は書かないよう案内する */
+var LINE_AI_JOGEN = 300;
+var LINE_AI_ANNAI = '\n\n全国の先生にも聞きたいときは、はじめに「そうだん」と付けて送ってください。';
+
+function _line_ai(t) {
+  var key = P.getProperty('GEMINI_KEY'), model = P.getProperty('GEMINI_MODEL');
+  if (!key || !model) return 'いまは AI の答えを準備中です。' + LINE_AI_ANNAI;
+  var hi = 'LINEai_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  var n = Number(P.getProperty(hi) || 0);
+  if (n >= LINE_AI_JOGEN) return '今日は AI がたくさん答えたので、ここまでにします。明日また聞いてください。' + LINE_AI_ANNAI;
+  P.setProperty(hi, String(n + 1));
+  try {
+    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify({
+        systemInstruction: { parts: [{ text: _line_ai_tebiki() }] },
+        contents: [{ role: 'user', parts: [{ text: String(t).slice(0, 1000) }] }],
+        generationConfig: { maxOutputTokens: 600, temperature: 0.6 }
+      })
+    });
+    var j = JSON.parse(r.getContentText());
+    var a = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('').trim();
+    if (!a) throw new Error('こたえが空 ' + r.getResponseCode());
+    return a.slice(0, 1800) + LINE_AI_ANNAI;
+  } catch (e) {
+    console.error('LINE AI: ' + e);
+    return 'すみません、いまは答えられませんでした。少したってから、もう一度聞いてください。' + LINE_AI_ANNAI;
+  }
+}
+
+/* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
+function _line_ai_tebiki() {
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki');
+  if (m) return m;
+  var feed = {};
+  try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
+  var SHU = { jissen: '実践', goods: 'グッズ', news: 'ニュース' };
+  var naka = (feed.items || []).filter(function (x) { return SHU[x.shu]; }).slice(0, 40).map(function (x) {
+    return '・' + SHU[x.shu] + '「' + x.title + '」' + (x.desc ? '：' + String(x.desc).slice(0, 60) : '');
+  });
+  var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
+  m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
+    + '・相手は小学校の先生。やさしい日本語で、すぐ使える形（例・手順・声かけ）で答える。長くても350字くらいまで。\n'
+    + '・学習指導要領（平成29年告示）と解説 特別活動編の考え方にそって答える。分からないこと・決まっていないことは、分からないと言う。\n'
+    + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
+    + '・下の「ひろばにあるもの」に合うものがあれば、題名を挙げて紹介してよい（URL は書かない）。\n'
+    + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
+    + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
+  c.put('LINEai_tebiki', m, 3600);
+  return m;
+}
+
+/* Gemini のカギを入れる（2026-12-20）。プロパティが50を超えて、設定の画面からは足せないため。
+   1. https://aistudio.google.com/apikey で「API キーを作成」→ コピー
+   2. 下の '' の間に貼る → 上の関数の選択で「Geminiのカギを入れる」→ ▶実行
+   3. 「入りました」と出たら、貼ったカギを消して '' に戻し、保存（コードにカギを残さない） */
+function Geminiのカギを入れる() {
+  var k = '';
+  k = String(k).trim();
+  if (k.length < 20) throw new Error('カギが貼られていません（\'\' の間に貼ってください）');
+  // 使えるモデルの中から、無料枠の多い「flash-lite」を自分で選ぶ（名前が変わっても困らないように）
+  var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+    { muteHttpExceptions: true, headers: { 'x-goog-api-key': k } });
+  var ms = (JSON.parse(r.getContentText()).models || []).filter(function (x) {
+    return (x.supportedGenerationMethods || []).indexOf('generateContent') >= 0; }).map(function (x) { return x.name.replace(/^models\//, ''); });
+  if (!ms.length) throw new Error('カギが正しくないようです。作り直して、貼り直してください（' + r.getResponseCode() + '）');
+  var lite = ms.filter(function (x) { return /flash-lite/.test(x) && !/preview|exp|tts|image|live|audio/.test(x); });
+  var flash = ms.filter(function (x) { return /flash/.test(x) && !/preview|exp|tts|image|live|audio/.test(x); });
+  var model = (lite.length ? lite : flash.length ? flash : ms).sort().reverse()[0];
+  P.setProperty('GEMINI_KEY', k);
+  P.setProperty('GEMINI_MODEL', model);
+  console.log('入りました（' + model + '）。いま貼ったカギを消して \'\' に戻し、保存してください');
 }
 
 /* LINE の人ごとの「合いことばのハッシュ」。userId そのものは .md に書きません */
