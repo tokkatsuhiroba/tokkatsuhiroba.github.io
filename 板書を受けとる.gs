@@ -1364,6 +1364,7 @@ function _line_ai_tashikame(a) {
     if (!(x in dfOf)) dfOf[x] = kake.filter(function (k) { return k.t.indexOf(x) >= 0; }).length;
     return dfOf[x];
   }
+  a = a.replace(/（解説[^）]*）/g, function (m) { return m.replace(/([,，、]\s*)p\.?\s*/g, '$1'); });   // 「p.101, p.93」→「p.101, 93」
   return a.replace(/([^\n。]*?)\s*（解説\s*p\.?\s*([0-9０-９,，、\s]+)）/g, function (all, bun, pp) {
     var pages = pp.split(/[,，、\s]+/).filter(Boolean);
     var moto = kake.filter(function (k) { return pages.indexOf(String(k.p)) >= 0; }).map(function (k) { return k.t; }).join('');
