@@ -1374,6 +1374,7 @@ function _line_ai_tashikame(a) {
   }
   a = a.replace(/（(解説|指導資料|文科省の事例)[^）]*）/g, function (m) { return m.replace(/([,，、]\s*)p\.?\s*/g, '$1'); });   // 「p.101, p.93」→「p.101, 93」
   return a.replace(/([^\n。]*?)\s*（(解説|指導資料|文科省の事例)\s*(?:p\.?\s*)?([0-9０-９,，、\s\-－PDF枚目]+)）/g, function (all, bun, na, pp) {
+    var tsuke = /PDF/.test(pp) ? bun + '（' + na + '）' : all;   // 紙にページ番号が無い所は「（指導資料）」だけ
     var pages = pp.split(/[,，、\s]+/).filter(Boolean);
     var moto = kake.filter(function (k) {
       if (k.s !== na) return false;
@@ -1388,7 +1389,7 @@ function _line_ai_tashikame(a) {
     var au = ks.filter(function (k) { return moto.indexOf(k) >= 0; });
     // ① 半分より多く（6割）がそのページにある ② その文のめずらしい言葉（解説の12かけら以下）が、そのページに全部ある
     var mezurashii_nai = ks.filter(function (k) { return moto.indexOf(k) < 0 && df(k) <= 12; });
-    return (au.length / ks.length >= 0.6 && !mezurashii_nai.length) ? all : bun;
+    return (au.length / ks.length >= 0.6 && !mezurashii_nai.length) ? tsuke : bun;
   });
 }
 
