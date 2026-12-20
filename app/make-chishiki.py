@@ -11,9 +11,12 @@
 #     ・文部科学省 公式チャンネルの特別活動の動画（アプリの ui.js の DOUGA）
 #     ・みんなの学び（オープンチャットの学びをまとめ直したもの。src/manabi/manabi.json。名前は入っていない）
 #
-#   使い方（Mac で。解説の PDF は手もとにしか無いので、ここで作ってコミットする）
-#     python3 app/make-chishiki.py <解説のPDF> <tokkatsu.json> <アプリの ui.js>
-#   出来上がり： src/downloads/line-chishiki.json（ワークフローが _site/downloads/ に写す）
+#   使い方
+#     Mac（資料の PDF や動画を変えたとき）：python3 app/make-chishiki.py <解説のPDF> <tokkatsu.json> <アプリの ui.js>
+#        → 固定の束 src/chishiki/kotei.json と、出来上がり src/downloads/line-chishiki.json を作る。両方コミットする
+#     組み立てのたび（ワークフロー）：python3 app/make-chishiki.py --ci
+#        → 固定の束＋そのときの ことば・実践・グッズ・みんなの学び で、line-chishiki.json と LINE 用の JPEG を作り直す
+#        （2026-12-20 伊藤さん「自動反映したいな」）
 import json, re, sys, glob, os
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -258,6 +261,13 @@ def cards(uijs):
         out.append({'k': 'jissen', 'id': slug, 't': fm.get('title', ''), 'd': (fm.get('scene', '') + '・' + fm.get('grade', '')).strip('・'),
                     'img': img, 'url': SITE + 'bansho.html#b-' + slug,
                     'kw': ' '.join([fm.get('title', ''), fm.get('scene', ''), fm.get('grade', ''), hon1[:400]])})
+    if uijs:
+        out += douga_cards(uijs)
+    return out
+
+
+def douga_cards(uijs):
+    out = []
     s = open(uijs, encoding='utf-8').read()
     for v, t, g, n in re.findall(r"\['([\w-]{11})', '([^']+)', '([^']+)', (\d+)\]", s):
         out.append({'k': 'douga', 'id': v, 't': t, 'd': '%s・%s分' % (g, n), 'img': 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % v,
@@ -265,19 +275,46 @@ def cards(uijs):
     return out
 
 
-def main():
-    pdf, hon, uijs = sys.argv[1:4]
-    kake = honbun(hon) + kaisetsu(pdf) + shiryo_tasu() + kotoba() + jissen() + manabi() + douga(uijs)
-    for i, k in enumerate(kake):
-        k['i'] = i
-    out = {'v': 3, 'moto': {'解説': KAISETSU_URL, '指導資料': SHIRYO_PDF[0][2] + '（国立教育政策研究所「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」）', '文科省の事例': '文部科学省 特別活動 指導事例（実践編）', '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
-           'yoryo': yoryo(hon), 'goods_bunrui': [na for na, _ in GOODS_BUNRUI], 'cards': cards(uijs), 'kake': kake}
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# 固定の束（変わらない所）。Mac で PDF から作ってコミットする。組み立て（CI）はこれを読むだけ
+KOTEI = os.path.join(R, 'src', 'chishiki', 'kotei.json')
+MOTO = {'解説': KAISETSU_URL,
+        '指導資料': SHIRYO_PDF[0][2] + '（国立教育政策研究所「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」）',
+        '文科省の事例': '文部科学省 特別活動 指導事例（実践編）',
+        '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'}
+
+
+def kotei_tsukuru(pdf, hon, uijs):
+    """Mac で：PDF・学習指導要領のデータ・アプリの動画の表から、固定の束を作る"""
+    k = {'yoryo': yoryo(hon), 'kake': honbun(hon) + kaisetsu(pdf) + shiryo_tasu() + douga(uijs), 'douga_cards': douga_cards(uijs)}
+    os.makedirs(os.path.dirname(KOTEI), exist_ok=True)
+    json.dump(k, open(KOTEI, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(KOTEI, os.path.getsize(KOTEI) // 1024, 'KB')
+
+
+def matomeru(out_path):
+    """固定の束＋そのときの ことば・実践・みんなの学び・グッズ・実践のカード。組み立てのたびに作り直す（PDF は要らない）"""
+    k = json.load(open(KOTEI, encoding='utf-8'))
+    kake = k['kake'] + kotoba() + jissen() + manabi()
+    for i, x in enumerate(kake):
+        x['i'] = i
+    out = {'v': 4, 'moto': MOTO, 'yoryo': k['yoryo'], 'goods_bunrui': [na for na, _ in GOODS_BUNRUI],
+           'cards': cards(None) + k['douga_cards'], 'kake': kake}
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    json.dump(out, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     kazu = {}
-    for k in kake:
-        kazu[k['s']] = kazu.get(k['s'], 0) + 1
-    print(OUT, os.path.getsize(OUT) // 1024, 'KB', kazu)
+    for x in kake:
+        kazu[x['s']] = kazu.get(x['s'], 0) + 1
+    print(out_path, os.path.getsize(out_path) // 1024, 'KB', kazu)
+
+
+def main():
+    a = sys.argv[1:]
+    if a and a[0] == '--ci':                 # 組み立て（GitHub Actions）：python3 app/make-chishiki.py --ci [出す先]
+        matomeru(a[1] if len(a) > 1 else OUT)
+        return
+    pdf, hon, uijs = a[0:3]                  # Mac：python3 app/make-chishiki.py <解説のPDF> <tokkatsu.json> <アプリの ui.js>
+    kotei_tsukuru(pdf, hon, uijs)
+    matomeru(OUT)
 
 
 if __name__ == '__main__':

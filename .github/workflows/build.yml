@@ -237,6 +237,18 @@ jobs:
           sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || echo '⚠ 日本語の字体を入れられませんでした（測るのは続けます）'
           python3 sumaho_haba.py
 
+      # ══ LINE の AI の知識を作り直す（2026-12-20）═════════════════
+      #   固定の束（src/chishiki/kotei.json：学習指導要領・解説・指導資料・文科省の事例・動画）に、
+      #   そのときの ことば・実践・グッズ・みんなの学び を合わせて、src/downloads/line-chishiki.json と
+      #   LINE 用の JPEG（src/downloads/line-*.jpg）を作り直します。下の「公開するものだけを取り出す」が写します。
+      #   ★実践が届いたら、AI もその回の公開から新しい実践を知っています（伊藤さん「自動反映したいな」）。
+      #   ★書き戻しはしません（公開するぶんだけ新しくする）。
+      #   ★ここで失敗しても、サイトの公開は止めません（前の束のまま出ます）。
+      - name: LINE の AI の知識を作り直す
+        run: |
+          python3 -m pip install --quiet pillow || true
+          python3 app/make-chishiki.py --ci || echo '⚠ LINE の AI の知識を作り直せませんでした（前のままで公開します）'
+
       - name: 公開するものだけを取り出す
         run: |
           mkdir -p _site
