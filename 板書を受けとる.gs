@@ -1090,21 +1090,19 @@ function _line_cards(t, uid, kotae) {
 /* カード（グッズ・実践・動画）の束。横にめくる形。12枚まで */
 function _line_carousel(list, mae) {
   var SHU = { goods: 'グッズ', jissen: 'ひろばの実践', douga: '文科省の動画' };
+  // 小さいカード（micro）に、絵・種類・題名・ひとこと・ボタン1つ（2026-12-20「デカすぎる。小さくしてたくさん見れても」）
   var bubbles = list.slice(0, 12).map(function (c) {
-    var pdf = c.k === 'goods' && c.pdf;
-    var b = { type: 'bubble', size: 'kilo',
-      body: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [
-        { type: 'text', text: SHU[c.k], size: 'xs', color: '#1F5C3F', weight: 'bold' },
-        { type: 'text', text: c.t, weight: 'bold', size: 'md', wrap: true, maxLines: 3 },
-        { type: 'text', text: c.d || ' ', size: 'sm', color: '#505C54', wrap: true, maxLines: 3 }] },
-      footer: { type: 'box', layout: 'vertical', spacing: 'sm', contents: [] } };
+    var pdf = c.k === 'goods' && c.pdf, saki = pdf ? c.pdf : c.url;
+    var b = { type: 'bubble', size: 'micro',
+      body: { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '10px', action: { type: 'uri', uri: c.url }, contents: [
+        { type: 'text', text: SHU[c.k], size: 'xxs', color: '#1F5C3F', weight: 'bold' },
+        { type: 'text', text: c.t, weight: 'bold', size: 'xs', wrap: true, maxLines: 2 },
+        { type: 'text', text: (c.d || ' ').replace(/[^。]*（[^）]*）より。?$/, '').trim() || ' ', size: 'xxs', color: '#505C54', wrap: true, maxLines: 2 }] },
+      footer: { type: 'box', layout: 'vertical', paddingAll: '8px', contents: [
+        { type: 'button', style: 'primary', color: '#1F5C3F', height: 'sm',
+          action: { type: 'uri', label: pdf ? 'PDF をひらく' : c.k === 'douga' ? '動画を見る' : 'くわしく', uri: saki } }] } };
     if (c.img) b.hero = { type: 'image', url: c.img, size: 'full', aspectRatio: c.k === 'douga' ? '16:9' : '4:3', aspectMode: 'cover',
-      action: { type: 'uri', uri: pdf ? c.pdf : c.url } };
-    if (pdf) b.footer.contents.push({ type: 'button', style: 'primary', color: '#1F5C3F', height: 'sm', action: { type: 'uri', label: 'PDF をひらく', uri: c.pdf } });
-    var btn = { type: 'button', style: pdf ? 'secondary' : 'primary', height: 'sm',
-      action: { type: 'uri', label: c.k === 'douga' ? '動画を見る' : 'くわしく見る', uri: c.url } };
-    if (!pdf) btn.color = '#1F5C3F';
-    b.footer.contents.push(btn);
+      action: { type: 'uri', uri: saki } };
     return b;
   });
   return { type: 'flex', altText: (mae + list.map(function (c) { return c.t; }).join('／')).slice(0, 300),
@@ -1367,7 +1365,8 @@ function _line_kado_tameshi() {
   var w = _line_ai_wakeru(rei), m = _line_ai_kado(w.hon);
   m.quickReply = { items: w.tsugi.map(function (q) { return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
   var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [m] }) });
+    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [m,
+      _line_carousel((_chishiki_yomu().cards || []).filter(function (c) { return c.k === 'goods' || c.k === 'douga'; }).slice(0, 4), 'ためし：')] }) });
   return _kotae({ ok: r.getResponseCode() === 200, code: r.getResponseCode(), henji: String(r.getContentText()).slice(0, 600) });
 }
 
