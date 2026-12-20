@@ -967,7 +967,7 @@ function _line(d) {
         if (!soudan.test(t)) {
           var kotae = _line_ai(t, src.userId || '');
           var card = _line_cards(t, src.userId || '', kotae);
-          _line_okuru(ev.replyToken, [{ type: 'text', text: kotae }].concat(card ? [card] : []));
+          _line_okuru(ev.replyToken, [_line_ai_kado(kotae)].concat(card ? [card] : []), kotae);
           return;
         }
         t = t.replace(soudan, '');
@@ -1292,6 +1292,54 @@ function _chishiki_mie(k) {
   return '【' + k.s + (k.s === '解説' && k.p ? ' p.' + k.p : k.p ? '「' + k.p + '」' : '') + '】' + k.t;
 }
 
+/* 答えをカードの形（Flex）にする（2026-12-20 伊藤さん「返答文を読みやすく」）
+   ・はじめの段落＝要点（少し大きく）・「■」＝見出し（緑の太字）・「・」＝1行ずつの項目・「」で始まる行＝声かけ（うすい緑の枠）
+   ・（解説 p.71）のような出どころは、小さい灰色の字 */
+var LINE_AO = '#1F5C3F', LINE_MUTE = '#505C54';
+function _line_kumi_moji(t, size, color, weight) {
+  var parts = String(t).split(/(（(?:解説|学習指導要領|ひろばの実践|グッズ|文科省)[^）]*）)/).filter(function (x) { return x; });
+  var o = { type: 'text', wrap: true, size: size || 'md', color: color || '#202923', lineSpacing: '6px' };
+  if (weight) o.weight = weight;
+  if (parts.length === 1 && !/^（/.test(parts[0])) { o.text = parts[0]; return o; }
+  o.contents = parts.map(function (x) {
+    return /^（(解説|学習指導要領|ひろばの実践|グッズ|文科省)/.test(x)
+      ? { type: 'span', text: x, size: 'xs', color: LINE_MUTE }
+      : { type: 'span', text: x };
+  });
+  return o;
+}
+function _line_ai_kado(a) {
+  var gyo = String(a).split('\n').map(function (g) { return g.trim(); }), naka = [], hajime = true, koe = [];
+  function koe_dasu() {
+    if (!koe.length) return;
+    naka.push({ type: 'box', layout: 'vertical', spacing: 'sm', backgroundColor: '#F2F5F2', cornerRadius: 'md', paddingAll: '12px',
+      contents: koe.map(function (k) { return _line_kumi_moji(k, 'md'); }) });
+    koe = [];
+  }
+  gyo.forEach(function (g) {
+    if (!g) { koe_dasu(); return; }
+    if (/^■/.test(g)) {
+      koe_dasu();
+      naka.push({ type: 'separator', margin: 'lg', color: '#D3D8D4' });
+      naka.push({ type: 'text', text: g.replace(/^■\s*/, ''), weight: 'bold', size: 'sm', color: LINE_AO, margin: 'lg' });
+      hajime = false; return;
+    }
+    if (/^「/.test(g)) { koe.push(g); hajime = false; return; }
+    koe_dasu();
+    if (/^[・･\-]/.test(g)) {
+      naka.push({ type: 'box', layout: 'baseline', spacing: 'sm', contents: [
+        { type: 'text', text: '・', flex: 0, size: 'md', color: LINE_AO, weight: 'bold' },
+        (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'md'); x.flex = 1; return x; })()] });
+      hajime = false; return;
+    }
+    naka.push(_line_kumi_moji(g, hajime ? 'lg' : 'md', null, hajime ? 'bold' : null));
+  });
+  koe_dasu();
+  if (!naka.length) naka.push({ type: 'text', text: String(a) || ' ', wrap: true });
+  return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380),
+    contents: { type: 'bubble', size: 'mega', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '18px', contents: naka } } };
+}
+
 /* 答えを整える（2026-12-20 ためし口で見つけた）
    ・LINE では ** や # がそのまま見えるので消す
    ・「ひろばのおすすめ」は、この会話ですでに出したアドレスを消す。全部消えたら節ごと消す */
@@ -1341,7 +1389,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki7');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki8');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1353,7 +1401,7 @@ function _line_ai_tebiki() {
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、たくさん役に立つ情報を、すぐ使える形で答える。\n'
-    + '・答えの形：はじめに要点を1〜2行。次に「すぐできること」を2〜4つ（・で始める短い行）。合えば「声かけの例」を1〜2つ（「」で）。最後に、資料の出どころ。全部で600字くらいまで。\n'
+    + '・答えの形（この形をかならず守る）：\n　1行目〜2行目＝要点（短く）\n　空行\n　■すぐできること\n　・で始める短い行を2〜4つ\n　空行\n　■声かけの例\n　「」で始まる行を1〜2つ（合わなければ、この見出しごと書かない）\n　全部で600字くらいまで。■と・と「」以外の記号で飾らない。\n'
     + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
     + '・資料に無いことを聞かれたら「手もとの資料（学習指導要領・解説・ひろばの実践）には見当たりません」と正直に言う。そのうえで、一般的な工夫を言うときは「一般的な工夫として」とことわる。数字・決まり・年数・ページを作らない。\n'
@@ -1367,7 +1415,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki7', m, 3600);
+  c.put('LINEai_tebiki8', m, 3600);
   return m;
 }
 
@@ -1461,9 +1509,14 @@ function _line_bot() {
   return b;
 }
 
-function _line_okuru(token, messages) {
+function _line_okuru(token, messages, moji) {
   if (!token) return;
-  _line_api('reply', { replyToken: token, messages: messages.slice(0, 5) });
+  var r = _line_api('reply', { replyToken: token, messages: messages.slice(0, 5) });
+  // カードの形が LINE にはねられたとき（400）は、答えを文だけで送りなおす（何も届かないのがいちばん困る）
+  if (moji && r && r.getResponseCode && r.getResponseCode() === 400) {
+    console.error('LINE カードがはねられた: ' + String(r.getContentText()).slice(0, 300));
+    _line_api('reply', { replyToken: token, messages: [{ type: 'text', text: String(moji).slice(0, 4900) }] });
+  }
 }
 
 function _line_henji(token, text, botan) {
@@ -1485,7 +1538,7 @@ function _line_shiraseru(toi) {
 }
 
 function _line_api(kind, body) {
-  UrlFetchApp.fetch('https://api.line.me/v2/bot/message/' + kind, {
+  return UrlFetchApp.fetch('https://api.line.me/v2/bot/message/' + kind, {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') },
     payload: JSON.stringify(body)
