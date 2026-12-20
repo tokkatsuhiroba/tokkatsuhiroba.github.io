@@ -42,7 +42,7 @@ def kaisetsu(pdf):
     import fitz
     d = fitz.open(pdf)
     kake = []
-    for p in d:
+    for pi, p in enumerate(d):
         gyo = [g.strip() for g in p.get_text().split('\n')]
         gyo = [g for g in gyo if g]
         if not gyo:
@@ -58,7 +58,7 @@ def kaisetsu(pdf):
         if len(t) < 40:
             continue
         for k in kizamu(t):
-            kake.append({'s': '解説', 'p': no, 't': k})
+            kake.append({'s': '解説', 'p': no, 't': k, 'f': 'kaisetsu', 'pg': pi + 1})
     return kake
 
 
@@ -84,7 +84,7 @@ SHIRYO_PDF = [
 SHIRYO_OKI = os.path.join(R, 'iPhoneアプリ引継ぎ', 'LINEのAIの資料')
 
 
-def pdf_kake(path, na, hazusu, erabu=None):
+def pdf_kake(path, na, hazusu, erabu=None, fkey=''):
     """公の資料の PDF を、ページ番号つきのかけらにする。見開き（8・9）は「8-9」とする。erabu(何枚目-1, 字) で使うページを選べる"""
     import fitz
     d = fitz.open(path)
@@ -110,7 +110,10 @@ def pdf_kake(path, na, hazusu, erabu=None):
         if len(t) < 40:
             continue
         for k in kizamu(t):
-            kake.append({'s': na, 'p': p, 't': k})
+            x = {'s': na, 'p': p, 't': k, 'pg': i + 1}
+            if fkey:
+                x['f'] = fkey
+            kake.append(x)
     return kake
 
 
@@ -119,7 +122,7 @@ def shiryo_tasu():
     for na, f, url, hazusu, erabu in SHIRYO_PDF:
         path = os.path.join(R, f) if os.sep in f else os.path.join(SHIRYO_OKI, f)
         if os.path.exists(path):
-            kake += pdf_kake(path, na, hazusu, erabu)
+            kake += pdf_kake(path, na, hazusu, erabu, os.path.splitext(os.path.basename(f))[0] if url.startswith('http') else '')
         else:
             print('⚠ 資料がありません（入れずに作ります）：', path)
     return kake
@@ -304,6 +307,14 @@ MOTO = {'解説': KAISETSU_URL,
         '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'}
 
 
+def files():
+    f = {'kaisetsu': KAISETSU_URL}
+    for na, fn, url, _, _ in SHIRYO_PDF:
+        if url.startswith('http'):
+            f[os.path.splitext(os.path.basename(fn))[0]] = url
+    return f
+
+
 def kotei_tsukuru(pdf, hon, uijs):
     """Mac で：PDF・学習指導要領のデータ・アプリの動画の表から、固定の束を作る"""
     k = {'yoryo': yoryo(hon), 'kake': honbun(hon) + kaisetsu(pdf) + shiryo_tasu() + douga(uijs), 'douga_cards': douga_cards(uijs)}
@@ -318,7 +329,7 @@ def matomeru(out_path):
     kake = k['kake'] + kotoba() + jissen() + manabi()
     for i, x in enumerate(kake):
         x['i'] = i
-    out = {'v': 4, 'moto': MOTO, 'yoryo': k['yoryo'], 'goods_bunrui': [na for na, _ in GOODS_BUNRUI],
+    out = {'v': 5, 'moto': MOTO, 'files': files(), 'yoryo': k['yoryo'], 'goods_bunrui': [na for na, _ in GOODS_BUNRUI],
            'cards': cards(None) + k['douga_cards'], 'kake': kake}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     json.dump(out, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

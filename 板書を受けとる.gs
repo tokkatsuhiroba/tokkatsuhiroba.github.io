@@ -1408,6 +1408,37 @@ function _line_ai_wakeru(a) {
   return { hon: hon.join('\n').trim(), tsugi: tsugi };
 }
 
+/* 行の中に、グッズ・実践・動画の題名があればそのカード */
+function _line_namae_card(g) {
+  var cards = _chishiki_yomu().cards || [];
+  for (var i = 0; i < cards.length; i++) {
+    var t = String(cards[i].t), hon = t.replace(/[（(][^）)]*[）)]$/, '');
+    if (g.indexOf(t) >= 0 || (hon.length >= 5 && g.indexOf(hon) >= 0)) return cards[i];
+  }
+  return null;
+}
+/* 答えに出てくる出どころ → [見出し, 開くアドレス]（4つまで） */
+var LINE_SITE = 'https://tokkatsuhiroba.github.io/';
+function _line_demoto(a) {
+  var d = _chishiki_yomu(), files = d.files || {}, kake = d.kake || [], out = [], mita = {};
+  function ireru(na, uri) { if (uri && !mita[na] && out.length < 4) { mita[na] = 1; out.push([na, uri]); } }
+  (String(a).match(/（[^（）]+）/g) || []).forEach(function (m) {
+    var x = m.slice(1, -1).trim(), mm;
+    if ((mm = x.match(/^(解説|指導資料|文科省の事例|評価の参考資料)\s*(?:p\.?\s*([0-9\-]+))?/))) {
+      var p = mm[2] || '', k = kake.filter(function (k) { return k.s === mm[1] && k.f && (!p || String(k.p) === p || String(k.p).split('-').indexOf(p) >= 0); })[0]
+        || kake.filter(function (k) { return k.s === mm[1] && k.f; })[0];
+      if (k && files[k.f]) ireru(mm[1] + (p ? ' p.' + p : ''), files[k.f] + (p && k.pg ? '#page=' + k.pg : ''));
+      return;
+    }
+    if (/^答申案/.test(x)) { ireru('答申（案）を読む', LINE_SITE + 'toshin-an.html'); return; }
+    if (/^学習指導要領/.test(x)) { ireru('学習指導要領と解説', LINE_SITE + 'shiru.html#monka'); return; }
+    if (/^みんなの学び/.test(x)) { ireru('みんなの学び', LINE_SITE + 'manabi.html'); return; }
+    var c = _line_namae_card(x);
+    if (c && /^(ひろばの実践|グッズ|文科省の動画)/.test(x)) ireru((c.k === 'goods' ? 'グッズ：' : c.k === 'douga' ? '動画：' : '実践：') + c.t, (c.k === 'goods' && c.pdf) ? c.pdf : c.url);
+  });
+  return out;
+}
+
 function _line_ai_kado(a) {
   var gyo = String(a).split('\n').map(function (g) { return g.trim(); }), naka = [], hajime = true, koe = [];
   function koe_dasu() {
@@ -1440,17 +1471,27 @@ function _line_ai_kado(a) {
     if (/^「/.test(g)) { koe.push(g); hajime = false; return; }
     koe_dasu();
     if (/^[・･\-]/.test(g)) {
-      naka.push({ type: 'box', layout: 'baseline', spacing: 'sm', contents: [
+      var row = { type: 'box', layout: 'baseline', spacing: 'sm', contents: [
         { type: 'text', text: '・', flex: 0, size: 'sm', color: LINE_AO, weight: 'bold' },
-        (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'sm'); x.flex = 1; return x; })()] });
+        (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'sm'); x.flex = 1; return x; })()] };
+      var c = _line_namae_card(g);
+      if (c) {   // グッズ・実践・動画の名前が出た行は押すと開く（2026-12-20「タップ押すと資料出る」）
+        row.action = { type: 'uri', uri: (c.k === 'goods' && c.pdf) ? c.pdf : c.url };
+        row.contents.push({ type: 'text', text: 'ひらく', flex: 0, size: 'xs', color: LINE_AO, weight: 'bold', decoration: 'underline' });
+      }
+      naka.push(row);
       hajime = false; return;
     }
     naka.push(_line_kumi_moji(g, 'sm', null, hajime ? 'bold' : null));   // 要点も本文と同じ大きさ（太字だけ）。字は sm（2026-12-20「まだフォントでかい」）
   });
   koe_dasu(); zu_dasu();
   if (!naka.length) naka.push({ type: 'text', text: String(a) || ' ', wrap: true });
-  return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380),
-    contents: { type: 'bubble', size: 'giga', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px', contents: naka } } };
+  var bubble = { type: 'bubble', size: 'giga', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px', contents: naka } };
+  var de = _line_demoto(String(a));
+  if (de.length) bubble.footer = { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', backgroundColor: '#F2F5F2', contents:
+    [{ type: 'text', text: '出どころ（押すと開きます）', size: 'xs', color: LINE_MUTE, weight: 'bold' }].concat(de.map(function (d) {
+      return { type: 'button', style: 'link', height: 'sm', color: LINE_AO, action: { type: 'uri', label: d[0].slice(0, 40), uri: d[1] } }; })) };
+  return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380), contents: bubble };
 }
 
 /* 答えを整える（2026-12-20 ためし口で見つけた）
@@ -1472,29 +1513,38 @@ function _line_ai_tashikame(a) {
   a = String(a).split('\n').filter(function (g) {
     return !/資料.{0,12}(もと|基|元)に.{0,12}(お伝え|まとめ|お答え)|以上のように示されて/.test(g);
   }).join('\n');
+  // 「（指導資料 PDF29枚目、解説 p.71）」→「（指導資料 PDF29枚目）（解説 p.71）」にしてから1つずつ確かめる
+  a = a.replace(/（([^（）]+)）/g, function (m, naka) {
+    var bs = naka.split(/[、,，]\s*(?=(?:解説|指導資料|文科省の事例|評価の参考資料|答申案|学習指導要領|ひろばの実践|みんなの学び|グッズ))/);
+    return bs.length > 1 ? bs.map(function (x) { return '（' + x.trim() + '）'; }).join('') : m;
+  });
   var dfOf = {};
   function df(x) {                 // その2字が、解説のいくつのかけらに出てくるか（めずらしい言葉ほど少ない）
     if (!(x in dfOf)) dfOf[x] = kake.filter(function (k) { return k.t.indexOf(x) >= 0; }).length;
     return dfOf[x];
   }
   a = a.replace(/（(解説|指導資料|文科省の事例|評価の参考資料|答申案の概要|答申案)[^）]*）/g, function (m) { return m.replace(/([,，、]\s*)p\.?\s*/g, '$1'); });   // 「p.101, p.93」→「p.101, 93」
-  return a.replace(/([^\n。]*?)\s*（(解説|指導資料|文科省の事例|評価の参考資料|答申案の概要|答申案)\s*(?:p\.?\s*)?([0-9０-９,，、\s\-－PDF枚目]+)）/g, function (all, bun, na, pp) {
-    var tsuke = /PDF/.test(pp) ? bun + '（' + na + '）' : all;   // 紙にページ番号が無い所は「（指導資料）」だけ
+  var L = '解説|指導資料|文科省の事例|評価の参考資料|答申案の概要|答申案';
+  return a.replace(new RegExp('\\s*（(' + L + ')\\s*(?:p\\.?\\s*)?([0-9０-９,，、\\s\\-－PDF枚目]+)）', 'g'), function (all, na, pp, off, str) {
+    // その出どころの前の文（行のはじめか「。」のあとから。ほかの出どころのかっこは外す）で確かめる
+    var hajime = Math.max(str.lastIndexOf('。', off - 1), str.lastIndexOf('\n', off - 1)) + 1;
+    var bun = str.slice(hajime, off).replace(/（[^）]*）/g, '');
+    var tsuke = /PDF/.test(pp) ? '（' + na + '）' : all.trim();   // 紙にページ番号が無い所は「（指導資料）」だけ
     var pages = pp.split(/[,，、\s]+/).filter(Boolean);
     var moto = kake.filter(function (k) {
       if (k.s !== na) return false;
       var kp = String(k.p), ps = kp.split('-');          // 見開き「42-43」は、42 でも 43 でも合う
       return pages.some(function (p) { return p === kp || ps.indexOf(p) >= 0 || p.split(/[-－]/).every(function (q) { return ps.indexOf(q) >= 0; }); });
     }).map(function (k) { return k.t; }).join('');
-    if (!moto) return bun;
+    if (!moto) return '';
     var kumi = {}, t = bun.replace(/[^一-龥ァ-ヶー]/g, ' ');
     t.split(/\s+/).forEach(function (w) { for (var i = 0; i < w.length - 1; i++) kumi[w.substr(i, 2)] = 1; });
     var ks = Object.keys(kumi);
-    if (!ks.length) return bun;
+    if (!ks.length) return '';
     var au = ks.filter(function (k) { return moto.indexOf(k) >= 0; });
-    // ① 半分より多く（6割）がそのページにある ② その文のめずらしい言葉（解説の12かけら以下）が、そのページに全部ある
-    var mezurashii_nai = ks.filter(function (k) { return moto.indexOf(k) < 0 && df(k) <= 12; });
-    return (au.length / ks.length >= 0.6 && !mezurashii_nai.length) ? tsuke : bun;
+    // ① 6割がそのページにある ② その文のめずらしい言葉（12かけら以下）が、そのページに全部ある
+    var mezurashii_nai = ks.filter(function (k) { return moto.indexOf(k) < 0 && df(k) <= Math.max(12, Math.round(kake.length * 20 / 1000)); });   // めずらしさの線は資料の量に合わせる
+    return (au.length / ks.length >= 0.6 && !mezurashii_nai.length) ? tsuke : '';
   });
 }
 
