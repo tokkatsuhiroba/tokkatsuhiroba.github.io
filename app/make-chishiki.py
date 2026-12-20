@@ -69,6 +69,20 @@ def honbun(path):
     return kake
 
 
+def yoryo(path):
+    """LINE で本文をそのまま出すための、区切りごとの本文（目標・学級活動 …）。AI を通さない"""
+    d = json.load(open(path, encoding='utf-8'))
+    out = []
+    for sec in d.get('secs', []):
+        gyo = []
+        for i in (d.get('now') or {}).get(sec['id'], []):
+            n, h, t = i.get('n') or '', i.get('h') or '', i.get('t') or ''
+            sita = '　' * int(i.get('lv') or 0)
+            gyo.append(sita + n + ('　' + h if h else '') + ('　' + t if t else ''))
+        out.append({'id': sec['id'], 'n': sec['n'], 't': '\n'.join(gyo)})
+    return out
+
+
 def kotoba():
     s = open(os.path.join(R, 'src', 'kotoba.md'), encoding='utf-8').read()
     kake = []
@@ -113,7 +127,8 @@ def main():
     kake = honbun(hon) + kaisetsu(pdf) + kotoba() + jissen() + douga(uijs)
     for i, k in enumerate(kake):
         k['i'] = i
-    out = {'v': 1, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '学習指導要領コード 82V12（文部科学省）'}, 'kake': kake}
+    out = {'v': 2, 'moto': {'解説': KAISETSU_URL, '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'},
+           'yoryo': yoryo(hon), 'kake': kake}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     kazu = {}

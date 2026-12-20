@@ -959,6 +959,7 @@ function _line(d) {
       // 1対1で「そうだん」と付けていない文は、AI がチャットで答える（相談にはのせない）
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
+        if (/学習指導要領|指導要領/.test(t)) { _line_yoryo(ev.replyToken, t); return; }   // 本文はそのまま（AI を通さない）
         if (!soudan.test(t)) { _line_henji(ev.replyToken, _line_ai(t, src.userId || '')); return; }
         t = t.replace(soudan, '');
       }
@@ -1033,6 +1034,35 @@ function _line_ai(t, uid) {
     console.error('LINE AI: ' + e);
     return 'すみません、いまは答えられませんでした。少したってから、もう一度聞いてください。' + LINE_AI_ANNAI;
   }
+}
+
+/* ══ 学習指導要領の本文をそのまま出す（2026-12-20 伊藤さん「学習指導要領もすぐ出たり教えてくれたり」）═════
+   「学習指導要領」だけ → 6つのボタン。「学習指導要領 学級活動」や「学習指導要領で委員会は？」→ その所の本文を、AI を通さずそのまま。
+   本文は知識の束（line-chishiki.json の yoryo。国の学習指導要領コード 82V12）から */
+var YORYO_DOKO = [
+  ['学級活動', /学級活動|学級会|係活動|当番|話合い|合意形成|キャリア|学級/],
+  ['児童会活動', /児童会|委員会|代表委員|縦割り|たてわり|異年齢/],
+  ['クラブ活動', /クラブ/],
+  ['学校行事', /学校行事|行事|運動会|遠足|儀式|式/],
+  ['指導計画の作成と内容の取扱い', /指導計画|取扱い|取り扱い|時数|配慮|全体計画/],
+  ['目標', /目標|ねらい|全体|特別活動とは/]
+];
+var YORYO_BOTAN = [['目標', '学習指導要領 目標'], ['学級活動', '学習指導要領 学級活動'], ['児童会活動', '学習指導要領 児童会活動'],
+  ['クラブ活動', '学習指導要領 クラブ活動'], ['学校行事', '学習指導要領 学校行事'], ['指導計画と内容の取扱い', '学習指導要領 指導計画']];
+function _line_yoryo(token, t) {
+  var d = {};
+  try { d = JSON.parse(UrlFetchApp.fetch(CHISHIKI_URL, { muteHttpExceptions: true }).getContentText()); } catch (e) {}
+  var yo = d.yoryo || [], q = String(t).replace(/学習指導要領|指導要領/g, '');
+  var doko = '';
+  for (var i = 0; i < YORYO_DOKO.length && !doko; i++) if (YORYO_DOKO[i][1].test(q)) doko = YORYO_DOKO[i][0];
+  var y = yo.filter(function (x) { return x.n === doko; })[0];
+  if (!y) {
+    _line_henji(token, '小学校学習指導要領（平成29年告示）第6章 特別活動です。\nどこを見ますか？下のボタンから選んでください。', YORYO_BOTAN);
+    return;
+  }
+  _line_henji(token, '小学校学習指導要領（平成29年告示）第6章 特別活動\n■ ' + y.n + '\n\n' + y.t
+    + '\n\n（文部科学省 学習指導要領コード 82V12 より）\nくわしく知りたいことは、そのまま質問してください。',
+    YORYO_BOTAN.filter(function (b) { return y.n.indexOf(b[0].slice(0, 4)) !== 0; }));
 }
 
 /* ══ 特活の知識の束から、質問に合う所だけを選ぶ（2026-12-20）════════════════
@@ -1227,9 +1257,14 @@ function _line_bot() {
   return b;
 }
 
-function _line_henji(token, text) {
+function _line_henji(token, text, botan) {
   if (!token) return;
-  _line_api('reply', { replyToken: token, messages: [{ type: 'text', text: text }] });
+  var m = { type: 'text', text: text };
+  if (botan && botan.length) {
+    m.quickReply = { items: botan.slice(0, 13).map(function (b) {
+      return { type: 'action', action: { type: 'message', label: b[0].slice(0, 20), text: b[1] } }; }) };
+  }
+  _line_api('reply', { replyToken: token, messages: [m] });
 }
 
 /* 答えが付いたことを、困りごとを LINE で送った人に知らせる（月200通の無料ぶんを使う） */
