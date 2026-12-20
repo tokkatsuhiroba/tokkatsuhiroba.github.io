@@ -907,7 +907,10 @@ function _tsuho(d) {
   var t = String(d.t || '').slice(0, 120);
   if (!id) return _kotae({ ok: false, riyu: 'どの投稿かが分かりません' });
   if (!_kazoeru()) return _kotae({ ok: false, riyu: '今日はもう受けとれません' });
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+  // 宛先は _mail()。匿名で開かれた受け口では Session の宛先が空になるため（2026-12-20）
+  var mail = _mail();
+  if (!mail) return _kotae({ ok: false, riyu: '管理人のメールが決まっていません' });
+  MailApp.sendEmail(mail,
     '【特活ひろば】通報が届きました：' + id,
     'アプリから通報がありました。24時間以内を目安に確かめてください。\n\n'
     + '投稿：' + id + '\nページ：' + p + '\n中身のはじめ：' + t + '\n\n'
