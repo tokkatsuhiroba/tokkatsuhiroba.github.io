@@ -1095,7 +1095,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki4');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki5');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1113,11 +1113,12 @@ function _line_ai_tebiki() {
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
     + '・これは LINE の会話。前のやりとりを受けて答える（「それ」「さっきの」が何を指すかを前から読みとる）。同じ説明をくり返さない。\n'
     + '・質問がばくぜんとしているときは、決めつけずに「何年生ですか」「どの場面ですか」など1つだけ聞き返してよい。\n'
+    + '・学年が分かったら、その学年（低・中・高学年）に合わせて答えを変える。資料に学年ごとの違いがあれば、それを使う。\n'
     + '・まず答えそのものを書く（ページへ案内するだけで終わらない）。\n'
-    + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。アドレスは下にあるものだけを使い、作らない。\n'
+    + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。この会話ですでにすすめたものは、もうくり返さない。アドレスは下にあるものだけを使い、作らない。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki4', m, 3600);
+  c.put('LINEai_tebiki5', m, 3600);
   return m;
 }
 
