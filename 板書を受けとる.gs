@@ -969,8 +969,12 @@ function _line(d) {
         if (/学習指導要領|指導要領/.test(t) && !/次の|次期|改訂|答申|変わ|新しい|これから/.test(t)) { _line_yoryo(ev.replyToken, t); return; }
         if (!soudan.test(t)) {
           var kotae = _line_ai(t, src.userId || '');
-          var card = _line_cards(t, src.userId || '', kotae);
-          _line_okuru(ev.replyToken, [_line_ai_kado(kotae)].concat(card ? [card] : []), kotae);
+          var w = _line_ai_wakeru(kotae);
+          var card = _line_cards(t, src.userId || '', w.hon);
+          var msgs = [_line_ai_kado(w.hon)].concat(card ? [card] : []);
+          if (w.tsugi.length) msgs[msgs.length - 1].quickReply = { items: w.tsugi.map(function (q) {
+            return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
+          _line_okuru(ev.replyToken, msgs, w.hon);
           return;
         }
         t = t.replace(soudan, '');
@@ -1037,7 +1041,7 @@ function _line_ai(t, uid) {
     if (!a) throw new Error('こたえが空 ' + r.getResponseCode());
     a = _line_ai_tashikame(_line_ai_seiri(a, mae)).slice(0, 1800);
     if (na) {
-      mae.push({ r: 'user', t: String(t).slice(0, 1000) }, { r: 'model', t: a });
+      mae.push({ r: 'user', t: String(t).slice(0, 1000) }, { r: 'model', t: _line_ai_wakeru(a).hon });
       cache.put(na, JSON.stringify(mae.slice(-LINE_AI_KIOKU)), LINE_AI_KIOKU_BYO);
     }
     // 「そうだん」の案内は、会話のはじめの1回だけ（毎回つくと会話らしくない）
@@ -1359,10 +1363,29 @@ function _line_kado_tameshi() {
   var rei = '学級会は、子どもが議題を出し、話し合って決め、実践するまでの流れです（解説 p.71）。\n\n'
     + '■図：ながれ\n①議題を集める\n②計画委員会で準備\n③学級会で話し合う\n④決めたことを実践\n⑤ふり返る\n\n'
     + '■図：くらべ\n｜いま｜答申（案）\n時数｜35時間｜35時間\n大事にすること｜合意形成｜合意形成と意思決定\n\n'
-    + '■すぐできること\n・議題箱を置く（指導資料 p.12-13）\n・朝の会で1分聞く\n\n■声かけの例\n「どんなことを話し合いたい？」';
+    + '■すぐできること\n・議題箱を置く（指導資料 p.12-13）\n・朝の会で1分聞く\n\n■声かけの例\n「どんなことを話し合いたい？」\n\n■つぎに\n・①をくわしく\n・低学年ではどうする？';
+  var w = _line_ai_wakeru(rei), m = _line_ai_kado(w.hon);
+  m.quickReply = { items: w.tsugi.map(function (q) { return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
   var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [_line_ai_kado(rei)] }) });
+    headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [m] }) });
   return _kotae({ ok: r.getResponseCode() === 200, code: r.getResponseCode(), henji: String(r.getContentText()).slice(0, 600) });
+}
+
+/* 答えの終わりの「■つぎに」を分ける（2026-12-20 伊藤さん「段階的にどんどん深く・広く」）
+   → { hon: カードにする本文, tsugi: ['①つかむをくわしく', …] }。tsugi は LINE の下のボタンにする */
+function _line_ai_wakeru(a) {
+  var gyo = String(a).split('\n'), hon = [], tsugi = [], naka = false;
+  gyo.forEach(function (g) {
+    var t = g.trim();
+    if (/^■\s*つぎに/.test(t)) { naka = true; return; }
+    if (naka) {
+      if (/^■/.test(t)) { naka = false; hon.push(g); return; }
+      if (/^[・･\-]/.test(t)) { var q = t.replace(/^[・･\-]\s*/, '').trim(); if (q && tsugi.length < 4) tsugi.push(q); }
+      return;
+    }
+    hon.push(g);
+  });
+  return { hon: hon.join('\n').trim(), tsugi: tsugi };
 }
 
 function _line_ai_kado(a) {
@@ -1477,7 +1500,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki15');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki16');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1489,6 +1512,8 @@ function _line_ai_tebiki() {
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、たくさん役に立つ情報を、すぐ使える形で答える。\n'
+    + '・会話は段階的に：はじめの質問には全体像を短く答える（要点・図・すぐできること2〜3つ）。くわしい説明は、先生が次の質問を選んだら答える。\n'
+    + '・答えのいちばん最後に「■つぎに」と書き、次に聞くとよい質問を・で3つ（20字以内）。深くする質問（例：①をくわしく・つまずいたときは？・低学年では？・評価は？）と、広くする質問（関係する活動・その前後のこと）をまぜる。この会話で答えたことはくり返さない。\n'
     + '・図：進め方・流れ・1年の見通しの答えには「■図：ながれ」を、ちがい・何が変わるの答えには「■図：くらべ」を、要点のすぐあとに1つだけ入れる。合わなければ入れない。\n'
     + '　■図：ながれ の書き方：次の行から ①…②…③… を1行ずつ（3〜6つ。1つ20字くらいまで）\n'
     + '　■図：くらべ の書き方：1行目は「｜いま｜答申（案）」のような見出し、2行目から「時数｜35時間｜35時間」のように ｜ で区切る（2〜5行。1つ15字くらいまで）\n'
@@ -1512,7 +1537,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki15', m, 3600);
+  c.put('LINEai_tebiki16', m, 3600);
   return m;
 }
 
