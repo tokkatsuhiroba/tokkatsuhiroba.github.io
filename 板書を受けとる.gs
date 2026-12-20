@@ -962,7 +962,7 @@ function _line(d) {
         if (/学習指導要領|指導要領/.test(t)) { _line_yoryo(ev.replyToken, t); return; }   // 本文はそのまま（AI を通さない）
         if (!soudan.test(t)) {
           var kotae = _line_ai(t, src.userId || '');
-          var card = _line_cards(t, src.userId || '');
+          var card = _line_cards(t, src.userId || '', kotae);
           _line_okuru(ev.replyToken, [{ type: 'text', text: kotae }].concat(card ? [card] : []));
           return;
         }
@@ -1044,24 +1044,32 @@ function _line_ai(t, uid) {
 /* ══ 相談の答えといっしょに送るカード（2026-12-20 伊藤さん「たくさん情報を教えてくれるBOTに」「写真とか資料とか」）══
    知識の束の cards（グッズ＝見本の絵＋PDF／実践＝板書の写真／文科省の動画）から、質問に合うものを5つまで。
    同じ会話で一度送ったものは送らない（30分覚える）。合うものが無ければ送らない */
-function _line_cards(t, uid) {
+function _line_cards(t, uid, kotae) {
   var cards = _chishiki_yomu().cards || [];
   if (!cards.length) return null;
   var cache = CacheService.getScriptCache(), na = uid ? _line_ai_na(uid) + 'c' : '', okutta = [], mae = [];
   if (na) { try { okutta = JSON.parse(cache.get(na) || '[]'); } catch (e) { okutta = []; } }
   if (uid) { try { mae = JSON.parse(cache.get(_line_ai_na(uid)) || '[]'); } catch (e) { mae = []; } }
   var maeq = mae.filter(function (x) { return x.r === 'user'; }).slice(-2, -1).map(function (x) { return x.t; }).join(' ');
-  var erabi = _bm25(cards, function (c) { return c.kw || c.t; }, String(t) + ' ' + maeq, function (ten) {
-    if (!ten.length) return [];
-    var top = ten[0].sc, kazu = {}, out = [];
-    ten.forEach(function (x) {
-      var c = x.k;
-      if (out.length >= 5 || x.sc < top * 0.4 || okutta.indexOf(c.k + c.id) >= 0) return;
-      if ((kazu[c.k] || 0) >= 2) return;              // 同じ種類は2つまで（グッズ・実践・動画をまぜる）
-      kazu[c.k] = (kazu[c.k] || 0) + 1; out.push(c);
-    });
-    return out;
+  // ① AI の答えに題名が出たもの（いちばん確か）② 質問に強く合うもの（会話の後半で弱く合うものが付いたため、しきいを上げた）
+  var kazu = {}, out = [];
+  function ireru(c) {
+    if (out.length >= 5 || okutta.indexOf(c.k + c.id) >= 0 || out.indexOf(c) >= 0) return;
+    if ((kazu[c.k] || 0) >= 2) return;              // 同じ種類は2つまで（グッズ・実践・動画をまぜる）
+    kazu[c.k] = (kazu[c.k] || 0) + 1; out.push(c);
+  }
+  var kt = String(kotae || '');
+  cards.forEach(function (c) {
+    var hon = String(c.t).replace(/[（(][^）)]*[）)]$/, '');
+    if (kt && (kt.indexOf(c.t) >= 0 || (hon.length >= 5 && kt.indexOf(hon) >= 0))) ireru(c);
   });
+  _bm25(cards, function (c) { return c.kw || c.t; }, String(t) + ' ' + maeq, function (ten) {
+    if (!ten.length) return [];
+    var top = ten[0].sc;
+    ten.forEach(function (x) { if (x.sc >= top * 0.6 && x.sc >= 2) ireru(x.k); });
+    return [];
+  });
+  var erabi = out;
   if (!erabi.length) return null;
   if (na) cache.put(na, JSON.stringify(okutta.concat(erabi.map(function (c) { return c.k + c.id; })).slice(-40)), LINE_AI_KIOKU_BYO);
   var SHU = { goods: 'グッズ', jissen: 'ひろばの実践', douga: '文科省の動画' };
@@ -1178,17 +1186,10 @@ function _chishiki_mie(k) {
    ・「ひろばのおすすめ」は、この会話ですでに出したアドレスを消す。全部消えたら節ごと消す */
 function _line_ai_seiri(a, mae) {
   a = String(a).replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
-  var i = a.search(/ひろばのおすすめ/);
-  if (i < 0) return a.trim();
-  var mae_u = (mae || []).filter(function (x) { return x.r === 'model'; }).map(function (x) { return x.t; }).join('\n');
-  var hon = a.slice(0, i).trim(), gyo = a.slice(i).split('\n').slice(1), nokoru = [], ue = [];
-  gyo.forEach(function (g) {
-    var u = (g.match(/https?:\/\/\S+/) || [])[0];
-    if (!u) { if (g.trim()) ue.push(g); return; }
-    if (mae_u.indexOf(u) < 0) nokoru = nokoru.concat(ue, [g]);
-    ue = [];
-  });
-  return nokoru.length ? hon + '\n\nひろばのおすすめ：\n' + nokoru.join('\n') : hon;
+  // 本文の「ひろばのおすすめ」は消す（2026-12-20 カードで送るようにしたので、本文に並べると二重になる）
+  var i = a.search(/\n?.*ひろばのおすすめ/);
+  if (i >= 0) a = a.slice(0, i);
+  return a.trim();
 }
 
 /* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
@@ -1201,7 +1202,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki6');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki7');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1217,16 +1218,17 @@ function _line_ai_tebiki() {
     + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
     + '・資料に無いことを聞かれたら「手もとの資料（学習指導要領・解説・ひろばの実践）には見当たりません」と正直に言う。そのうえで、一般的な工夫を言うときは「一般的な工夫として」とことわる。数字・決まり・年数・ページを作らない。\n'
-    + '・資料を使ったところには、（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように出どころを短く付ける。\n'
+    + '・出どころは、その文の中身が資料にそのまま書いてあるときだけ、その文の終わりに（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように付ける。自分で考えた工夫や言いかえには付けない。答えの最後に「資料をもとにお伝えしました」のようにまとめて書かない。\n'
+    + '・資料が児童会（代表委員会・委員会）の話で、質問が学級会の話のときは、そのまま当てはめない（逆も同じ）。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
     + '・これは LINE の会話。前のやりとりを受けて答える（「それ」「さっきの」が何を指すかを前から読みとる）。同じ説明をくり返さない。\n'
     + '・質問がばくぜんとしているときは、決めつけずに「何年生ですか」「どの場面ですか」など1つだけ聞き返してよい。\n'
     + '・学年が分かったら、その学年（低・中・高学年）に合わせて答えを変える。資料に学年ごとの違いがあれば、それを使う。\n'
     + '・まず答えそのものを書く（ページへ案内するだけで終わらない）。\n'
-    + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。この会話ですでにすすめたものは、もうくり返さない。アドレスは下にあるものだけを使い、作らない。\n'
+    + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki6', m, 3600);
+  c.put('LINEai_tebiki7', m, 3600);
   return m;
 }
 
@@ -1258,7 +1260,7 @@ function _line_tameshi_kuchi() {
   LINE_AI_TAMESHI.forEach(function (kaiwa, i) {
     var uid = 'tameshi-' + i + '-' + Date.now();
     kaiwa.forEach(function (q) {
-      var a = _line_ai(q, uid), c = _line_cards(q, uid);
+      var a = _line_ai(q, uid), c = _line_cards(q, uid, a);
       log.push({ k: i + 1, q: q, a: a, c: c ? c.contents.contents.map(function (b) { return b.body.contents[0].text + '「' + b.body.contents[1].text + '」'; }) : [] });
     });
   });
