@@ -206,6 +206,7 @@ function doPost(e) {
     if (d.kind === 'line-menu') return _line_menu_tsukuru();
     // 答えのカード（図つき）を LINE が受けつけるかだけを確かめる（送らない・AI も使わない。2026-12-20）
     if (d.kind === 'line-kado-tameshi') return _line_kado_tameshi();
+    if (d.kind === 'line-kanri-annai') return _line_kanri_annai();
 
     // LINE公式アカウント（2026-12-19）。LINE から届いた悩みを困りごとにします（→ _line）
     if (d.events && d.destination) return _line(d);
@@ -952,7 +953,12 @@ function _line(d) {
           + '特活のことを、このトークで気軽に聞いてください。学習指導要領・解説・ひろばの実践をもとに、その場で答えます。\n'
           + '下のメニューから、学習指導要領・グッズ・研究会の日程・動画も見られます。\n'
           + '答えは AI が作るので、まちがうこともあります。大事なことは、学習指導要領・解説で確かめてください。\n'
-          + '子どもの名前・学校名は書かないでください。');
+          + '子どもの名前・学校名は書かないでください。\n'
+          + '何年生の担任ですか？えらぶと、その学年に合わせて答えます。', _line_gakunen_botan());
+        return;
+      }
+      if (ev.type === 'postback') {          // 答えの下の［役に立った］［ちがう］
+        if ((ev.source || {}).type === 'user') _line_koe(ev.replyToken, ev.source.userId || '', (ev.postback || {}).data);
         return;
       }
       if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text') return;
@@ -966,6 +972,7 @@ function _line(d) {
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
         if (t === '関係する資料を見る') { _line_shiryo_miseru(ev.replyToken, src.userId || ''); return; }
+        if (_line_tsuyoku(ev.replyToken, src.userId || '', t)) return;                     // 学年・ひとこと・計画や台本づくり
         if (_line_menu(ev.replyToken, t)) return;                                          // 下のメニューの6つ（AI を通さない）
         // 本文はそのまま（AI を通さない）。ただし「次の学習指導要領で…」のような、これからの話は AI へ（答申（案）を使う）
         if (/学習指導要領|指導要領/.test(t) && !/次の|次期|改訂|答申|変わ|新しい|これから/.test(t)) { _line_yoryo(ev.replyToken, t); return; }
@@ -975,9 +982,10 @@ function _line(d) {
           var kotae = _line_ai(t, src.userId || '');
           var w = _line_ai_wakeru(kotae);
           var erabi = _line_cards_erabu(t, src.userId || '', w.hon);
-          var m = _line_ai_kado(w.hon), botan = [];
+          var m = _line_ai_kado(w.hon, _line_koe_hikae(t, w.hon)), botan = [];
           if (erabi.length) botan.push(['関係する資料（' + erabi.length + '）', '関係する資料を見る']);
           w.tsugi.forEach(function (q) { botan.push([q, q]); });
+          if (src.userId && !_line_gakunen(src.userId)) botan.push(['学年をおしえる', '学年をおしえる']);
           if (src.userId) CacheService.getScriptCache().put(_line_ai_na(src.userId) + 's',
             JSON.stringify({ c: erabi.map(function (c) { return c.k + c.id; }), q: w.tsugi }), LINE_AI_KIOKU_BYO);
           if (botan.length) m.quickReply = { items: botan.map(function (b) {
@@ -1041,7 +1049,7 @@ function _line_ai(t, uid) {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { 'x-goog-api-key': key },
       payload: JSON.stringify({
-        systemInstruction: { parts: [{ text: _line_ai_tebiki() + '\n\n' + _line_ai_shiryo(t, mae) }] },
+        systemInstruction: { parts: [{ text: _line_ai_tebiki() + _line_gakunen_bun(uid) + '\n\n' + _line_ai_shiryo(t, mae) }] },
         contents: contents,
         generationConfig: { maxOutputTokens: 1100, temperature: 0.3 }
       })
@@ -1060,6 +1068,336 @@ function _line_ai(t, uid) {
     console.error('LINE AI: ' + e);
     return 'すみません、いまは答えられませんでした。少したってから、もう一度聞いてください。' + LINE_AI_ANNAI;
   }
+}
+
+/* ══ LINE の AI を強くする5つ（2026-12-20 伊藤さん「１から５までやって」）═══════════
+   1 答えの下の［役に立った］［ちがう］（postback。押しても会話に字は出ない）。
+     「ちがう」は質問と答えを lng_<id> に控え、管理人に直す画面のリンクつきメール（1日10通まで）
+   2 確かめた答え lqa_<id>（管理人が「使う」にしたものだけ）。似た質問のとき AI にいちばん先に渡す。
+     管理の画面は ?kind=kanri-line&key=合いことば（下書き＝サイトの downloads/line-qa-shitagaki.json・「ちがう」の声・確かめた答え）
+   3 短い質問の言いかえ（資料をさがすときだけ。AI に渡す質問はそのまま）
+   4 学年を覚える（lg_＋ハッシュ。LINE の番号そのものは残さない）
+   5 学級会の計画・司会の台本を作る道具（長おしで写せる文で返す）
+   どれも新しい Google の許可は要らない（スクリプト プロパティ・キャッシュ・メール・HtmlService だけ） */
+var LINE_KOE_MAX = 60, LINE_KOE_MAIL = 10, LINE_JOTAI_BYO = 600;
+var LINE_QA_SHITAGAKI = 'https://tokkatsuhiroba.github.io/downloads/line-qa-shitagaki.json';
+function _line_hash(s) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'hiroba:' + s, Utilities.Charset.UTF_8);
+  return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('').slice(0, 24);
+}
+// その人がいま何をしているか（ひとこと待ち・議題待ちなど）。10分だけ覚える
+function _line_jotai(uid, v) {
+  if (!uid) return null;
+  var c = CacheService.getScriptCache(), k = 'LINEj_' + _line_hash(uid);
+  if (v === undefined) { try { return JSON.parse(c.get(k) || 'null'); } catch (e) { return null; } }
+  if (v === null) c.remove(k); else c.put(k, JSON.stringify(v), LINE_JOTAI_BYO);
+  return v;
+}
+
+/* ── 1 役に立った・ちがう ── */
+function _line_koe_hikae(q, a) {
+  var id = Utilities.getUuid().replace(/-/g, '').toLowerCase().slice(0, 12);
+  CacheService.getScriptCache().put('LINEkoe_' + id, JSON.stringify({ q: String(q).slice(0, 500), a: String(a).slice(0, 1200) }), 21600);
+  return id;
+}
+function _line_koe(token, uid, data) {
+  var m = String(data || '').match(/^koe=(ok|ng)&i=([0-9a-z]{4,20})$/);
+  if (!m) return;
+  if (m[1] === 'ok') { _line_henji(token, 'ありがとうございます。'); return; }
+  var key = 'lng_' + m[2];
+  if (!P.getProperty(key)) {
+    var moto = null;
+    try { moto = JSON.parse(CacheService.getScriptCache().get('LINEkoe_' + m[2]) || 'null'); } catch (e) {}
+    if (!moto) { _line_henji(token, 'ありがとうございます。少し前の答えなので、控えられませんでした。'); return; }
+    P.setProperty(key, JSON.stringify({ q: moto.q, a: moto.a, d: Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm'), k: '' }));
+    _line_koe_herasu();
+    _line_koe_mail(moto);
+  }
+  _line_jotai(uid, { m: 'koe-kouho', i: m[2] });
+  _line_henji(token, '教えてくれて、ありがとうございます。管理人が確かめて、正しい答えに直します。\nどこがちがうか、ひとこと書いてもらえると助かります。',
+    [['ひとこと書く', 'ひとこと書く']]);
+}
+function _line_koe_herasu() {         // 声は新しい LINE_KOE_MAX 件まで（入れ物があふれないように）
+  var all = P.getProperties(), ks = Object.keys(all).filter(function (k) { return k.slice(0, 4) === 'lng_'; });
+  if (ks.length <= LINE_KOE_MAX) return;
+  ks.sort(function (a, b) { return String((JSON.parse(all[a]) || {}).d).localeCompare(String((JSON.parse(all[b]) || {}).d)); });
+  ks.slice(0, ks.length - LINE_KOE_MAX).forEach(function (k) { P.deleteProperty(k); });
+}
+function _line_koe_mail(moto) {
+  var hi = 'LINEkoe_m_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'), n = Number(P.getProperty(hi) || 0);
+  var mail = _mail();
+  if (!mail || n >= LINE_KOE_MAIL) return;
+  P.setProperty(hi, String(n + 1));
+  MailApp.sendEmail(mail, '【みんなの特活ひろば】LINE の答えに「ちがう」が1件',
+    'LINE の AI の答えに「ちがう」が押されました。\n\n■質問\n' + moto.q + '\n\n■AI の答え\n' + moto.a
+    + '\n\n直す画面（正しい答えを書くと、次からその答えを使います）：\n' + _webapp() + '?kind=kanri-line&key=' + encodeURIComponent(_kanri_key()));
+}
+function _line_koe_kaku(uid, i, t) {
+  var key = 'lng_' + i, x = null;
+  try { x = JSON.parse(P.getProperty(key) || 'null'); } catch (e) {}
+  if (x) { x.k = (x.k ? x.k + ' ／ ' : '') + String(t).slice(0, 300); P.setProperty(key, JSON.stringify(x)); }
+  _line_jotai(uid, null);
+}
+
+/* ── 2 確かめた答え ── */
+function _line_tashika() {
+  var c = CacheService.getScriptCache(), m = c.get('LINEqa');
+  if (m) { try { return JSON.parse(m); } catch (e) {} }
+  var all = P.getProperties(), out = [];
+  Object.keys(all).forEach(function (k) {
+    if (k.slice(0, 4) !== 'lqa_') return;
+    try { var x = JSON.parse(all[k]); x.id = k.slice(4); out.push(x); } catch (e) {}
+  });
+  c.put('LINEqa', JSON.stringify(out), 600);
+  return out;
+}
+// 質問と確かめた答えの質問が、どちらから見ても半分以上同じ言葉なら「同じこと」とみなす
+function _line_tashika_erabu(t) {
+  var list = _line_tashika();
+  if (!list.length) return [];
+  function kasanari(a, b) {
+    var ka = _chishiki_kumi(a), zen = 0, au = 0;
+    Object.keys(ka).forEach(function (k) { zen += ka[k]; if (String(b).indexOf(k) >= 0) au += ka[k]; });
+    return zen ? au / zen : 0;
+  }
+  return list.map(function (x) { return { x: x, sc: Math.min(kasanari(t, x.q), kasanari(x.q, t)) }; })
+    .filter(function (y) { return y.sc >= 0.5; })
+    .sort(function (a, b) { return b.sc - a.sc; }).slice(0, 2).map(function (y) { return y.x; });
+}
+function _kanri_line_yoi(key) { return String(key || '') === _kanri_key(); }
+function kanriLine_yomu(key) {
+  if (!_kanri_line_yoi(key)) return { ok: false, riyu: '合いことばがちがいます' };
+  var all = P.getProperties(), tashika = [], koe = [], kimeta = {};
+  Object.keys(all).forEach(function (k) {
+    var he = k.slice(0, 4);
+    if (he === 'lqs_') { kimeta[k.slice(4)] = 1; return; }
+    if (he !== 'lqa_' && he !== 'lng_') return;
+    try { var x = JSON.parse(all[k]); x.id = k.slice(4); (he === 'lqa_' ? tashika : koe).push(x); } catch (e) {}
+  });
+  var sh = [];
+  try { sh = JSON.parse(UrlFetchApp.fetch(LINE_QA_SHITAGAKI, { muteHttpExceptions: true }).getContentText()).items || []; } catch (e) { sh = []; }
+  sh = sh.filter(function (x) { return x && x.id && !kimeta[x.id]; });
+  koe.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+  return { ok: true, tashika: tashika, koe: koe, shitagaki: sh };
+}
+function kanriLine_kaku(key, o) {
+  if (!_kanri_line_yoi(key)) return { ok: false, riyu: '合いことばがちがいます' };
+  o = o || {};
+  var id = String(o.id || '');
+  if (!/^[0-9a-z_]{1,40}$/i.test(id)) return { ok: false, riyu: '行き先がありません' };
+  var q = String(o.q || '').trim().slice(0, 200), a = String(o.a || '').trim().slice(0, 1500);
+  var hi = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  if (o.op === 'tsukau') {
+    if (!q || !a) return { ok: false, riyu: '質問と答えを書いてください' };
+    var na = o.from === 'shitagaki' ? 's' + id : o.from === 'koe' ? 'k' + id : id;
+    P.setProperty('lqa_' + na, JSON.stringify({ q: q, a: a, d: hi }));
+    if (o.from === 'shitagaki') P.setProperty('lqs_' + id, '1');
+    if (o.from === 'koe') P.deleteProperty('lng_' + id);
+  } else if (o.op === 'yameru') {
+    P.deleteProperty('lqa_' + id);
+  } else if (o.op === 'tsukawanai') {
+    if (o.from === 'shitagaki') P.setProperty('lqs_' + id, '0');
+    if (o.from === 'koe') P.deleteProperty('lng_' + id);
+  } else return { ok: false, riyu: 'できないことです' };
+  CacheService.getScriptCache().remove('LINEqa');
+  return { ok: true };
+}
+function _kanri_line_gamen(e) {
+  var key = String((e.parameter || {}).key || '');
+  if (!_kanri_line_yoi(key)) return _html('合いことばがちがいます');
+  var h = '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>LINE の AI の答えを直す</title><style>'
+    + 'body{margin:0;background:#fff;color:#202923;font:16px/1.7 -apple-system,"Hiragino Sans",sans-serif}'
+    + '.kl-ue{padding:12px 16px;border-bottom:1px solid #D3D8D4}.kl-ue h1{font-size:20px;margin:0}.kl-ue p{margin:4px 0 0;font-size:14px;color:#505C54}'
+    + '.kl-tabs{display:flex;gap:8px;padding:8px 16px}.kl-tabs button{min-height:44px;padding:0 16px;border:1px solid #1F5C3F;border-radius:22px;background:#fff;color:#1F5C3F;font:600 15px sans-serif}'
+    + '.kl-tabs button[aria-pressed=true]{background:#1F5C3F;color:#fff}'
+    + '.kl-list{height:calc(100vh - 150px);overflow:auto;padding:0 16px 16px}'
+    + '.kl-item{border:1px solid #D3D8D4;border-radius:12px;padding:12px;margin:10px 0}'
+    + '.kl-item label{display:block;font-size:14px;font-weight:700;color:#1F5C3F;margin-top:6px}'
+    + '.kl-item input,.kl-item textarea{width:100%;box-sizing:border-box;font:16px/1.6 sans-serif;padding:8px;border:1px solid #9AA59E;border-radius:8px}'
+    + '.kl-item textarea{min-height:150px}.kl-hi{font-size:14px;color:#505C54}'
+    + '.kl-btn{display:flex;gap:8px;margin-top:8px}.kl-btn button{min-height:44px;padding:0 16px;border-radius:8px;font:700 15px sans-serif;border:1px solid #1F5C3F;background:#fff;color:#1F5C3F}'
+    + '.kl-btn button.kl-tsuyoi{background:#1F5C3F;color:#fff}.kl-msg{padding:0 16px;color:#8A2B1F;font-weight:700;min-height:1.7em}'
+    + '</style></head><body>'
+    + '<div class="kl-ue"><h1>LINE の AI の答えを直す</h1><p>ここで「使う」にした答えは、似た質問が来たとき、LINE の AI がいちばん大事な根拠にします。</p></div>'
+    + '<div class="kl-tabs" id="tabs"></div><div class="kl-msg" id="msg" role="status"></div><div class="kl-list" id="list">読みこみ中…</div>'
+    + '<script>var KEY=' + JSON.stringify(key).replace(/</g, '\\u003c') + ';'
+    + 'var D=null,TAB="koe";var NA={koe:"「ちがう」の声",shitagaki:"下書き",tashika:"確かめた答え"};'
+    + 'var SETSU={koe:"AI の答えを正しく直してから［この答えで使う］を押します。",shitagaki:"中身を確かめて、よければ［使う］。直してから使ってもよいです。",tashika:"いま使っている答えです。"};'
+    + 'function es(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}'
+    + 'function msg(t){document.getElementById("msg").textContent=t||"";}'
+    + 'function yomu(){google.script.run.withSuccessHandler(function(d){if(!d.ok){msg(d.riyu);return;}D=d;kaku();}).withFailureHandler(function(e){msg("読めませんでした："+e.message);}).kanriLine_yomu(KEY);}'
+    + 'function kaku(){var t=document.getElementById("tabs");t.innerHTML=["koe","shitagaki","tashika"].map(function(k){return "<button type=button data-t="+k+" aria-pressed="+(k===TAB)+">"+NA[k]+"（"+D[k].length+"）</button>";}).join("");'
+    + 't.querySelectorAll("button").forEach(function(b){b.onclick=function(){TAB=b.dataset.t;kaku();};});'
+    + 'var L=D[TAB],B={koe:[["tsukau","この答えで使う",1],["tsukawanai","消す"]],shitagaki:[["tsukau","使う",1],["tsukawanai","使わない"]],tashika:[["tsukau","直して保存",1],["yameru","使うのをやめる"]]}[TAB];'
+    + 'document.getElementById("list").innerHTML="<p class=kl-hi>"+SETSU[TAB]+"</p>"+(L.length?L.map(function(x,i){return "<div class=kl-item data-i="+i+"><label>質問<input class=kl-q value=\\""+es(x.q)+"\\"></label><label>答え<textarea class=kl-a>"+es(x.a)+"</textarea></label>"'
+    + '+(x.k?"<p class=kl-hi>先生のひとこと："+es(x.k)+"</p>":"")+(x.d?"<p class=kl-hi>"+es(x.d)+"</p>":"")'
+    + '+"<div class=kl-btn>"+B.map(function(b){return "<button type=button data-op="+b[0]+(b[2]?" class=kl-tsuyoi":"")+">"+b[1]+"</button>";}).join("")+"</div></div>";}).join(""):"<p>ありません。</p>");'
+    + 'document.querySelectorAll(".kl-item button").forEach(function(b){b.onclick=function(){var it=b.closest(".kl-item"),x=L[+it.dataset.i];b.disabled=true;msg("保存中…");'
+    + 'google.script.run.withSuccessHandler(function(r){if(!r.ok){msg(r.riyu);b.disabled=false;return;}msg("保存しました");yomu();}).withFailureHandler(function(e){msg("保存できませんでした："+e.message);b.disabled=false;})'
+    + '.kanriLine_kaku(KEY,{op:b.dataset.op,from:TAB,id:x.id,q:it.querySelector(".kl-q").value,a:it.querySelector(".kl-a").value});};});}'
+    + 'yomu();<\/script></body></html>';
+  return HtmlService.createHtmlOutput(h).setTitle('LINE の AI の答えを直す').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+// ためしに管理人へ、直す画面のリンクをメールで送る（doPost kind:'line-kanri-annai'）
+function _line_kanri_annai() {
+  var mail = _mail();
+  if (!mail) return _kotae({ ok: false });
+  MailApp.sendEmail(mail, '【みんなの特活ひろば】LINE の AI の答えを直す画面',
+    'LINE の AI の「確かめた答え」を作る画面です。下書き30問を見て、よければ［使う］を押してください。\n'
+    + '「ちがう」が押された答えも、ここで直せます。\n\n' + _webapp() + '?kind=kanri-line&key=' + encodeURIComponent(_kanri_key())
+    + '\n\n※このリンクは管理人だけのものです。ほかの人に送らないでください。');
+  return _kotae({ ok: true });
+}
+
+/* ── 3 短い質問の言いかえ（資料をさがすときだけ）── */
+var TOKKATSU_IIKAE = [
+  [/議題/, '学級会 議題 議題箱 集め方 提案'],
+  [/司会/, '学級会 司会 司会グループ 計画委員会 進め方'],
+  [/係/, '係活動 当番活動 ちがい 活発'],
+  [/当番/, '当番活動 係活動 ちがい'],
+  [/委員会/, '委員会活動 児童会活動 常時活動 計画'],
+  [/クラブ/, 'クラブ活動 計画 運営 発表'],
+  [/集会/, '集会活動 児童会集会 学級集会 計画'],
+  [/行事/, '学校行事 儀式的行事 文化的行事 体育的行事 集団宿泊的行事 奉仕的行事'],
+  [/振り?返/, '振り返り 評価 実践 次に生かす'],
+  [/評価/, '評価 観点 評価規準 学習評価'],
+  [/合意|まとま/, '合意形成 話合い 折り合い 比べ合う まとめる'],
+  [/キャリア/, '学級活動(3) キャリア・パスポート キャリア形成'],
+  [/縦割り|異年齢/, '異年齢集団 縦割り 児童会活動'],
+  [/学級目標/, '学級目標 学級活動(1) 学級生活'],
+  [/時数|時間数/, '授業時数 年間'],
+  [/年間/, '年間指導計画 全体計画'],
+  [/特活|特別活動/, '特別活動 目標 人間関係形成 社会参画 自己実現']
+];
+function _line_iikae(t) {
+  t = String(t || '');
+  if (t.replace(/[\s？?。、！!]/g, '').length > 15) return t;
+  var tasu = [];
+  TOKKATSU_IIKAE.forEach(function (k) { if (k[0].test(t)) tasu.push(k[1]); });
+  return tasu.length ? t + ' ' + tasu.join(' ') : t;
+}
+
+/* ── 4 学年を覚える ── */
+function _line_gakunen(uid, v) {
+  if (!uid) return '';
+  var k = 'lg_' + _line_hash(uid);
+  if (v === undefined) return P.getProperty(k) || '';
+  P.setProperty(k, v);
+  return v;
+}
+function _line_gakunen_na(v) {
+  if (!/^[1-6]$/.test(v)) return '';
+  return v + '年（' + (v <= '2' ? '低' : v <= '4' ? '中' : '高') + '学年）';
+}
+function _line_gakunen_botan() {
+  return ['1', '2', '3', '4', '5', '6'].map(function (n) { return [n + '年', '学年：' + n + '年']; }).concat([['そのほか', '学年：そのほか']]);
+}
+function _line_gakunen_bun(uid) {
+  var na = _line_gakunen_na(_line_gakunen(uid));
+  return na ? '\n・この先生は ' + na + ' の担任。質問に学年が書いていなければ、' + na.replace(/^.*（|）$/g, '') + 'に合わせて答える（ほかの学年のことを聞かれたら、その学年で答える）。' : '';
+}
+
+/* ── 5 学級会の計画・司会の台本を作る ── */
+function _line_dougu_shurui(t) {
+  t = String(t);
+  if (/作り方|つくり方|どう(やって)?(作|つく)/.test(t)) return '';
+  if (/台本/.test(t) && /(作|つく)/.test(t)) return 'daihon';
+  if (/計画/.test(t) && /(作|つく)/.test(t) && /学級会|話合い|話し合い|議題|「/.test(t) && !/年間|全体計画|指導計画/.test(t)) return 'keikaku';
+  return '';
+}
+function _line_dougu_gidai(t) {
+  var m = String(t).match(/「([^」]{2,40})」/) || String(t).match(/議題[はが：:]\s*([^。\n]{2,40}?)(で|の(計画|台本))?$/);
+  return m ? m[1].trim() : '';
+}
+function _line_dougu_kiku(token, uid, shu) {
+  _line_jotai(uid, { m: shu });
+  var rei = ({ '1': 'みんなでなかよくあそぶ会をしよう', '2': 'みんなでなかよくあそぶ会をしよう', '3': '2学期がんばったね会をしよう', '4': '2学期がんばったね会をしよう' })[_line_gakunen(uid)] || '学級のきまりを見直そう';
+  _line_henji(token, (shu === 'keikaku' ? '学級会の計画' : '司会の台本') + 'を作ります。議題は何ですか？そのまま送ってください。',
+    [[rei.slice(0, 20), rei], ['お楽しみ会をしよう', 'お楽しみ会をしよう'], ['学級の歌をつくろう', '学級の歌をつくろう']]);
+}
+function _line_dougu(token, uid, shu, gidai) {
+  var a = _line_dougu_tsukuru(shu, gidai, uid);
+  _line_jotai(uid, { m: 'owari', gidai: gidai });
+  var botan = shu === 'keikaku' ? [['同じ議題で司会の台本', '同じ議題で司会の台本を作る']] : [['同じ議題で計画', '同じ議題で学級会の計画を作る']];
+  botan.push(['ほかの議題で作る', shu === 'keikaku' ? '学級会の計画を作る' : '司会の台本を作る']);
+  _line_henji(token, String(a).slice(0, 4600) + '\n\n' + LINE_AI_CHUI, botan);
+}
+var LINE_DOUGU_TEBIKI = {
+  keikaku: '次の議題で、学級会の計画（話合いの計画）の例を作る。先生がそのまま写して、子どもと仕上げる下書き。\n'
+    + '形（この順に。見出しは【】）：\n【議題】\n【提案理由】子どもが書いた言葉で2〜3文\n【話合いのめあて】\n'
+    + '【話し合うこと】①…②…（決めることを2つ。「何をするか」「どのように（工夫）」など）\n'
+    + '【決まっていること】日時・場所・時間など（分からなければ「（学級で決める）」）\n【役割】司会・黒板記録・ノート記録・提案者\n'
+    + '【準備】計画委員会（司会グループ）がすること\n【先生の助言のポイント】・で2〜3つ\n',
+  daihon: '次の議題で、学級会の司会の台本の例を作る。司会の子どもが読む言葉。\n'
+    + '形：見出しは【】で、学級会の流れの順に【はじめの言葉】【司会グループの紹介】【議題の確認】【提案理由の説明】【決まっていることの確認】'
+    + '【話合い（話し合うこと①）】【話合い（話し合うこと②）】【決まったことの発表】【振り返り】【先生の話】【おわりの言葉】。\n'
+    + 'それぞれ 司会：「…」 の行で書く。黒板記録・ノート記録がすることは（黒板記録：…）のように1行で。\n'
+    + '話合いでは、意見を出す→比べ合う→まとめる（合意形成）の順の言葉と、意見が分かれたときの言葉（理由を聞く・よいところを合わせる）を入れる。\n'
+};
+function _line_dougu_tsukuru(shu, gidai, uid) {
+  var sys = 'あなたは小学校の特別活動にくわしい先生。' + LINE_DOUGU_TEBIKI[shu]
+    + '・ことばは特活の言い方にする（司会・黒板記録・ノート記録・提案者。「書記」とは言わない）。\n'
+    + '・下の「資料」に書いてある学級会の進め方に合わせる。資料に無い決まり・数字を作らない。子どもの名前は出さない。\n'
+    + '・** や # や表は使わない。全部で1200字くらいまで。' + _line_gakunen_bun(uid) + '\n\n'
+    + _line_ai_shiryo('学級会 ' + gidai + (shu === 'daihon' ? ' 司会 進め方 台本 話合い 合意形成 振り返り' : ' 計画 提案理由 話し合うこと めあて 計画委員会'), []);
+  var a = _line_gemini(sys, '議題：' + gidai, 1500);
+  if (!a) return 'すみません、いまは作れませんでした。少したってから、もう一度ためしてください。';
+  return _line_ai_tashikame(_line_ai_seiri(a, []));
+}
+// AI に1回たずねる（1日の上限は _line_ai と同じ数え方）。だめなら ''
+function _line_gemini(sys, user, maxTok) {
+  var key = P.getProperty('GEMINI_KEY'), model = P.getProperty('GEMINI_MODEL');
+  if (!key || !model) return '';
+  var hi = 'LINEai_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'), n = Number(P.getProperty(hi) || 0);
+  if (n >= LINE_AI_JOGEN) return '';
+  P.setProperty(hi, String(n + 1));
+  try {
+    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: String(user).slice(0, 500) }] }],
+        generationConfig: { maxOutputTokens: maxTok || 1100, temperature: 0.3 } })
+    });
+    var j = JSON.parse(r.getContentText());
+    return ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('').trim();
+  } catch (e) { console.error('LINE AI: ' + e); return ''; }
+}
+
+/* 1対1の文のうち、AI にたずねる前に、ここで受けもつもの（学年・ひとこと・道具）。受けもったら true */
+function _line_tsuyoku(token, uid, t) {
+  var jo = _line_jotai(uid);
+  if (t === 'ひとこと書く' && jo && jo.m === 'koe-kouho') {
+    _line_jotai(uid, { m: 'koe', i: jo.i });
+    _line_henji(token, 'どこがちがうか、そのまま送ってください。');
+    return true;
+  }
+  if (jo && jo.m === 'koe') {
+    _line_koe_kaku(uid, jo.i, t);
+    _line_henji(token, 'ありがとうございます。管理人に伝えました。');
+    return true;
+  }
+  var mg = t.match(/^学年[：:]\s*([1-6]年|そのほか)$/);
+  if (mg) {
+    var v = mg[1] === 'そのほか' ? 'hoka' : mg[1].charAt(0);
+    _line_gakunen(uid, v);
+    _line_henji(token, v === 'hoka' ? 'わかりました。学年を決めずに答えます。'
+      : _line_gakunen_na(v) + 'に合わせて答えます。かえるときは「学年をかえる」と送ってください。');
+    return true;
+  }
+  if (t === '学年をかえる' || t === '学年をおしえる') {
+    _line_henji(token, '何年生の担任ですか？えらぶと、その学年に合わせて答えます。', _line_gakunen_botan());
+    return true;
+  }
+  var shu = _line_dougu_shurui(t);
+  if (shu) {
+    var gidai = /同じ議題/.test(t) && jo && jo.gidai ? jo.gidai : _line_dougu_gidai(t);
+    if (gidai) _line_dougu(token, uid, shu, gidai); else _line_dougu_kiku(token, uid, shu);
+    return true;
+  }
+  if (jo && (jo.m === 'keikaku' || jo.m === 'daihon') && LINE_MENU.indexOf(t) < 0) {
+    _line_dougu(token, uid, jo.m, t.slice(0, 60));
+    return true;
+  }
+  return false;
 }
 
 /* ══ 相談の答えといっしょに送るカード（2026-12-20 伊藤さん「たくさん情報を教えてくれるBOTに」「写真とか資料とか」）══
@@ -1155,7 +1493,8 @@ function _line_menu(token, t) {
   if (t === 'AIに聞く') {
     _line_henji(token, '特活のことを、何でも聞いてください。学習指導要領・解説・ひろばの実践をもとに答えます。\n' + LINE_AI_CHUI + '\n例えば…',
       [['学級会の議題が出ない', '学級会の議題が出てこなくて困っています'], ['係活動を活発にしたい', '係活動を活発にしたい'],
-       ['委員会が先生主導になる', '委員会活動が先生主導になってしまう'], ['話合いがまとまらない', '学級会の話合いがまとまらない']]);
+       ['委員会が先生主導になる', '委員会活動が先生主導になってしまう'], ['話合いがまとまらない', '学級会の話合いがまとまらない'],
+       ['学級会の計画を作る', '学級会の計画を作る'], ['司会の台本を作る', '司会の台本を作る']]);
     return true;
   }
   if (t === '学習指導要領') { _line_yoryo(token, t); return true; }
@@ -1386,7 +1725,7 @@ function _line_kado_tameshi() {
     + '■図：ながれ\n①議題を集める\n②計画委員会で準備\n③学級会で話し合う\n④決めたことを実践\n⑤ふり返る\n\n'
     + '■図：くらべ\n｜いま｜答申（案）\n時数｜35時間｜35時間\n大事にすること｜合意形成｜合意形成と意思決定\n\n'
     + '■すぐできること\n・議題箱を置く（指導資料 p.12-13）\n・朝の会で1分聞く\n\n■声かけの例\n「どんなことを話し合いたい？」\n\n■つぎに\n・①をくわしく\n・低学年ではどうする？';
-  var w = _line_ai_wakeru(rei), m = _line_ai_kado(w.hon);
+  var w = _line_ai_wakeru(rei), m = _line_ai_kado(w.hon, 'tameshi01');
   m.quickReply = { items: w.tsugi.map(function (q) { return { type: 'action', action: { type: 'message', label: q.slice(0, 20), text: q } }; }) };
   var r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + P.getProperty('LINE_TOKEN') }, payload: JSON.stringify({ messages: [m,
@@ -1442,7 +1781,7 @@ function _line_demoto(a) {
   return out;
 }
 
-function _line_ai_kado(a) {
+function _line_ai_kado(a, koeId) {
   var gyo = String(a).split('\n').map(function (g) { return g.trim(); }), naka = [], hajime = true, koe = [];
   function koe_dasu() {
     if (!koe.length) return;
@@ -1494,7 +1833,10 @@ function _line_ai_kado(a) {
   if (de.length) shita = [{ type: 'text', text: '出どころ（押すと開きます）', size: 'xs', color: LINE_MUTE, weight: 'bold' }].concat(de.map(function (d) {
       return { type: 'button', style: 'link', height: 'sm', color: LINE_AO, action: { type: 'uri', label: d[0].slice(0, 40), uri: d[1] } }; }));
   // 注意書きは、どの答えにも必ず下に出す（2026-12-20 伊藤さん「正解ではないという注意書きも入れたいね」）
-  shita.push({ type: 'text', text: LINE_AI_CHUI, size: 'xs', color: LINE_MUTE, wrap: true, margin: de.length ? 'md' : 'none' });
+  if (koeId) shita.push({ type: 'box', layout: 'horizontal', spacing: 'sm', margin: de.length ? 'md' : 'none', contents: [
+    { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: '役に立った', data: 'koe=ok&i=' + koeId } },
+    { type: 'button', style: 'secondary', height: 'sm', action: { type: 'postback', label: 'ちがう', data: 'koe=ng&i=' + koeId } }] });
+  shita.push({ type: 'text', text: LINE_AI_CHUI, size: 'xs', color: LINE_MUTE, wrap: true, margin: shita.length ? 'md' : 'none' });
   bubble.footer = { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', backgroundColor: '#F2F5F2', contents: shita };
   return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380), contents: bubble };
 }
@@ -1565,7 +1907,7 @@ function _line_ai_tashikame(a) {
 /* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
 function _line_ai_shiryo(t, mae) {
   var maeq = (mae || []).filter(function (x) { return x.r === 'user'; }).slice(-1).map(function (x) { return x.t; }).join(' ');
-  var q = String(t) + ' ' + maeq;
+  var q = _line_iikae(t) + ' ' + maeq;
   var ks = _line_chishiki(q);
   // これからの話（次の学習指導要領・改訂・答申）には、答申（案）の概要1つと本文3つをかならず入れる
   //   （2026-12-20 ためし口：ほかの資料が強く合って、答申（案）が1つも選ばれなかった）
@@ -1589,13 +1931,14 @@ function _line_ai_shiryo(t, mae) {
       });
     ks = ks.concat(mk);
   }
-  if (!ks.length) return '資料：この質問に合う資料は見つかりませんでした。';
-  return '資料（この質問に合いそうな所。答えはここに書いてあることを根拠にする）：\n' + ks.map(_chishiki_mie).join('\n\n');
+  var tq = _line_tashika_erabu(t).map(function (x) { return '【ひろばで確かめた答え】質問：' + x.q + '\n答え：' + x.a; });
+  if (!ks.length && !tq.length) return '資料：この質問に合う資料は見つかりませんでした。';
+  return '資料（この質問に合いそうな所。答えはここに書いてあることを根拠にする）：\n' + tq.concat(ks.map(_chishiki_mie)).join('\n\n');
 }
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki18');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki19');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1622,6 +1965,7 @@ function _line_ai_tebiki() {
     + '・資料の「指導資料」は、国立教育政策研究所の「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」。「文科省の事例」は文部科学省の指導事例。どちらも国の資料なので、解説と同じように根拠にしてよい。出どころは（指導資料 p.42-43）のように。\n'
     + '・資料の「評価の参考資料」は国立教育政策研究所の「指導と評価の一体化」のための学習評価に関する参考資料（小学校 特別活動）。評価の質問ではこれを根拠にする。\n'
     + '・資料の「答申案」「答申案の概要」は、中央教育審議会の答申（案）（令和8年12月7日）。次の学習指導要領の方向で、まだ決まったものではない。いまの決まり（学習指導要領・解説）と混ぜず、「答申（案）では…の方向が示されています」と分けて言う。\n'
+    + '・資料の【ひろばで確かめた答え】は、管理人の先生が確かめた答え。質問がこれと同じことなら、これをいちばんの根拠にして、中身を変えずに答える（言い方は会話に合わせてよい）。これと食いちがうことは言わない。\n'
     + '・資料の「みんなの学び」は、全国の先生がオープンチャットで話し合った工夫をまとめ直したもの。現場の工夫として紹介してよい（学習指導要領の決まりとは分けて言う）。出どころは（みんなの学び「題」）。\n'
     + '・資料に質問に合う「みんなの学び」があるときは、■声かけの例 の前に「■みんなの学びから」と書き、全国の先生の工夫を・で1〜2つ、具体的に紹介する（それぞれの終わりに（みんなの学び「題」））。合わなければ、この見出しごと書かない。\n'
     + '・出どころは、その文の中身が資料にそのまま書いてあるときだけ、その文の終わりに（解説 p.71）（学習指導要領）（ひろばの実践「題名」）のように付ける。自分で考えた工夫や言いかえには付けない。答えの最後に「資料をもとにお伝えしました」のようにまとめて書かない。\n'
@@ -1634,7 +1978,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki18', m, 3600);
+  c.put('LINEai_tebiki19', m, 3600);
   return m;
 }
 
@@ -1916,6 +2260,7 @@ function _noseru(slug, n) {
    ★ 公開ページからは消えますが、**GitHub の履歴には残ります**。
      履歴ごと消すには、手もとで git の作り直しが要ります。 */
 function doGet(e) {
+  if (e.parameter && e.parameter.kind === 'kanri-line') return _kanri_line_gamen(e);   // LINE の AI の答えを直す画面
   var slug = (e.parameter.v || '').trim();
   var key  = String(e.parameter.k || '').trim();
   /* 2026-09-24：kotae と todoita を足しました。
