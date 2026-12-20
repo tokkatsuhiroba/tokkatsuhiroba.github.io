@@ -977,6 +977,21 @@ function _line_nushi(uid) {
   return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
 }
 
+/* LINE のトークンを入れる（2026-12-20）。プロパティが50を超えて、設定の画面からは足せないため。
+   1. 下の '' の間に、LINE Developers でコピーしたトークンを貼る
+   2. 上の関数の選択で「LINEのトークンを入れる」をえらんで ▶実行
+   3. 「入りました」と出たら、貼ったトークンを消して '' に戻し、保存（コードにトークンを残さない） */
+function LINEのトークンを入れる() {
+  var t = '';
+  t = String(t).trim();
+  if (t.length < 100) throw new Error('トークンが貼られていません（\'\' の間に貼ってください）');
+  P.setProperty('LINE_TOKEN', t);
+  P.deleteProperty('LINE_BOT');
+  var b = _line_bot();
+  if (!b) throw new Error('トークンが正しくないようです。LINE Developers で発行し直して、貼り直してください');
+  console.log('入りました。いま貼ったトークンを消して \'\' に戻し、保存してください');
+}
+
 function _line_bot() {
   var b = P.getProperty('LINE_BOT');
   if (b) return b;
