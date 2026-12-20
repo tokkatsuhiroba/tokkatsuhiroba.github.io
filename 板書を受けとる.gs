@@ -1028,7 +1028,7 @@ function _line_ai(t, uid) {
     var j = JSON.parse(r.getContentText());
     var a = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('').trim();
     if (!a) throw new Error('こたえが空 ' + r.getResponseCode());
-    a = _line_ai_seiri(a, mae).slice(0, 1800);
+    a = _line_ai_tashikame(_line_ai_seiri(a, mae)).slice(0, 1800);
     if (na) {
       mae.push({ r: 'user', t: String(t).slice(0, 1000) }, { r: 'model', t: a });
       cache.put(na, JSON.stringify(mae.slice(-LINE_AI_KIOKU)), LINE_AI_KIOKU_BYO);
@@ -1063,7 +1063,8 @@ function _line_cards(t, uid, kotae) {
     var hon = String(c.t).replace(/[（(][^）)]*[）)]$/, '');
     if (kt && (kt.indexOf(c.t) >= 0 || (hon.length >= 5 && kt.indexOf(hon) >= 0))) ireru(c);
   });
-  _bm25(cards, function (c) { return c.kw || c.t; }, String(t) + ' ' + maeq, function (ten) {
+  var cq = (String(t) + ' ' + maeq).replace(/[0-9０-９一二三四五六]\s*年生?/g, ' ');
+  _bm25(cards, function (c) { return c.kw || c.t; }, cq, function (ten) {
     if (!ten.length) return [];
     var top = ten[0].sc;
     ten.forEach(function (x) { if (x.sc >= top * 0.6 && x.sc >= 2) ireru(x.k); });
@@ -1190,6 +1191,34 @@ function _line_ai_seiri(a, mae) {
   var i = a.search(/\n?.*ひろばのおすすめ/);
   if (i >= 0) a = a.slice(0, i);
   return a.trim();
+}
+
+/* 出どころを確かめる（2026-12-20 伊藤さん「間違っていることは教えない」。ためし口で、書いていない文にも（解説 p.96）が付いた）
+   （解説 p.N）の前の文の、漢字・カタカナの2字の組が、そのページの資料に半分以上あれば残す。足りなければ出どころを外す。
+   「資料をもとにお伝えしました」のような まとめの一文も消す（どこまでが資料か分からなくなるため） */
+function _line_ai_tashikame(a) {
+  var kake = (_chishiki_yomu().kake || []).filter(function (k) { return k.s === '解説'; });
+  a = String(a).split('\n').filter(function (g) {
+    return !/資料.{0,12}(もと|基|元)に.{0,12}(お伝え|まとめ|お答え)|以上のように示されて/.test(g);
+  }).join('\n');
+  var dfOf = {};
+  function df(x) {                 // その2字が、解説のいくつのかけらに出てくるか（めずらしい言葉ほど少ない）
+    if (!(x in dfOf)) dfOf[x] = kake.filter(function (k) { return k.t.indexOf(x) >= 0; }).length;
+    return dfOf[x];
+  }
+  return a.replace(/([^\n。]*?)\s*（解説\s*p\.?\s*([0-9０-９,，、\s]+)）/g, function (all, bun, pp) {
+    var pages = pp.split(/[,，、\s]+/).filter(Boolean);
+    var moto = kake.filter(function (k) { return pages.indexOf(String(k.p)) >= 0; }).map(function (k) { return k.t; }).join('');
+    if (!moto) return bun;
+    var kumi = {}, t = bun.replace(/[^一-龥ァ-ヶー]/g, ' ');
+    t.split(/\s+/).forEach(function (w) { for (var i = 0; i < w.length - 1; i++) kumi[w.substr(i, 2)] = 1; });
+    var ks = Object.keys(kumi);
+    if (!ks.length) return bun;
+    var au = ks.filter(function (k) { return moto.indexOf(k) >= 0; });
+    // ① 半分より多く（6割）がそのページにある ② その文のめずらしい言葉（解説の12かけら以下）が、そのページに全部ある
+    var mezurashii_nai = ks.filter(function (k) { return moto.indexOf(k) < 0 && df(k) <= 12; });
+    return (au.length / ks.length >= 0.6 && !mezurashii_nai.length) ? all : bun;
+  });
 }
 
 /* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
