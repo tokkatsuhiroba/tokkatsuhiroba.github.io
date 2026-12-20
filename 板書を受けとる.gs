@@ -1022,7 +1022,7 @@ function _line_ai(t, uid) {
     var j = JSON.parse(r.getContentText());
     var a = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('').trim();
     if (!a) throw new Error('こたえが空 ' + r.getResponseCode());
-    a = a.slice(0, 1800);
+    a = _line_ai_seiri(a, mae).slice(0, 1800);
     if (na) {
       mae.push({ r: 'user', t: String(t).slice(0, 1000) }, { r: 'model', t: a });
       cache.put(na, JSON.stringify(mae.slice(-LINE_AI_KIOKU)), LINE_AI_KIOKU_BYO);
@@ -1083,6 +1083,24 @@ function _line_chishiki(q) {
 }
 function _chishiki_mie(k) {
   return '【' + k.s + (k.s === '解説' && k.p ? ' p.' + k.p : k.p ? '「' + k.p + '」' : '') + '】' + k.t;
+}
+
+/* 答えを整える（2026-12-20 ためし口で見つけた）
+   ・LINE では ** や # がそのまま見えるので消す
+   ・「ひろばのおすすめ」は、この会話ですでに出したアドレスを消す。全部消えたら節ごと消す */
+function _line_ai_seiri(a, mae) {
+  a = String(a).replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
+  var i = a.search(/ひろばのおすすめ/);
+  if (i < 0) return a.trim();
+  var mae_u = (mae || []).filter(function (x) { return x.r === 'model'; }).map(function (x) { return x.t; }).join('\n');
+  var hon = a.slice(0, i).trim(), gyo = a.slice(i).split('\n').slice(1), nokoru = [], ue = [];
+  gyo.forEach(function (g) {
+    var u = (g.match(/https?:\/\/\S+/) || [])[0];
+    if (!u) { if (g.trim()) ue.push(g); return; }
+    if (mae_u.indexOf(u) < 0) nokoru = nokoru.concat(ue, [g]);
+    ue = [];
+  });
+  return nokoru.length ? hon + '\n\nひろばのおすすめ：\n' + nokoru.join('\n') : hon;
 }
 
 /* この質問のための資料（前の自分の質問もいっしょに使って選ぶ。「それを低学年向けに」に答えるため） */
