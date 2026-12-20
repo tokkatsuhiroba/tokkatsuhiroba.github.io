@@ -955,7 +955,7 @@ function _line(d) {
       // 1対1で「そうだん」と付けていない文は、AI がチャットで答える（相談にはのせない）
       var soudan = /^(そうだん|相談)[\s　:：、。]*/;
       if (src.type === 'user') {
-        if (!soudan.test(t)) { _line_henji(ev.replyToken, _line_ai(t)); return; }
+        if (!soudan.test(t)) { _line_henji(ev.replyToken, _line_ai(t, src.userId || '')); return; }
         t = t.replace(soudan, '');
       }
       if (t.length < 10) {
@@ -985,27 +985,46 @@ function _line(d) {
 var LINE_AI_JOGEN = 300;
 var LINE_AI_ANNAI = '\n\n全国の先生にも聞きたいときは、はじめに「そうだん」と付けて送ってください。';
 
-function _line_ai(t) {
+/* 会話のつながり（2026-12-20 伊藤さん「会話のつながり性が弱い」）。
+   同じ人の前のやりとりを 30分だけ・6つまで CacheService に覚えて、AI に渡す。
+   覚えるときの名前は、LINE の利用者の番号をそのまま使わず、ハッシュにする。シートや GitHub には残さない */
+var LINE_AI_KIOKU = 6, LINE_AI_KIOKU_BYO = 1800;
+function _line_ai_na(uid) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'kaiwa:' + uid, Utilities.Charset.UTF_8);
+  return 'LINEai_k_' + b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('').slice(0, 40);
+}
+
+function _line_ai(t, uid) {
   var key = P.getProperty('GEMINI_KEY'), model = P.getProperty('GEMINI_MODEL');
   if (!key || !model) return 'いまは AI の答えを準備中です。' + LINE_AI_ANNAI;
   var hi = 'LINEai_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
   var n = Number(P.getProperty(hi) || 0);
   if (n >= LINE_AI_JOGEN) return '今日は AI がたくさん答えたので、ここまでにします。明日また聞いてください。' + LINE_AI_ANNAI;
   P.setProperty(hi, String(n + 1));
+  var cache = CacheService.getScriptCache(), na = uid ? _line_ai_na(uid) : '', mae = [];
+  if (na) { try { mae = JSON.parse(cache.get(na) || '[]'); } catch (e) { mae = []; } }
+  var contents = mae.map(function (x) { return { role: x.r, parts: [{ text: x.t }] }; });
+  contents.push({ role: 'user', parts: [{ text: String(t).slice(0, 1000) }] });
   try {
     var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { 'x-goog-api-key': key },
       payload: JSON.stringify({
         systemInstruction: { parts: [{ text: _line_ai_tebiki() }] },
-        contents: [{ role: 'user', parts: [{ text: String(t).slice(0, 1000) }] }],
+        contents: contents,
         generationConfig: { maxOutputTokens: 600, temperature: 0.6 }
       })
     });
     var j = JSON.parse(r.getContentText());
     var a = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('').trim();
     if (!a) throw new Error('こたえが空 ' + r.getResponseCode());
-    return a.slice(0, 1800) + LINE_AI_ANNAI;
+    a = a.slice(0, 1800);
+    if (na) {
+      mae.push({ r: 'user', t: String(t).slice(0, 1000) }, { r: 'model', t: a });
+      cache.put(na, JSON.stringify(mae.slice(-LINE_AI_KIOKU)), LINE_AI_KIOKU_BYO);
+    }
+    // 「そうだん」の案内は、会話のはじめの1回だけ（毎回つくと会話らしくない）
+    return mae.length > 2 ? a : a + LINE_AI_ANNAI;
   } catch (e) {
     console.error('LINE AI: ' + e);
     return 'すみません、いまは答えられませんでした。少したってから、もう一度聞いてください。' + LINE_AI_ANNAI;
@@ -1014,7 +1033,7 @@ function _line_ai(t) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki2');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki3');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1028,12 +1047,33 @@ function _line_ai_tebiki() {
     + '・相手は小学校の先生。やさしい日本語で、すぐ使える形（例・手順・声かけ）で答える。長くても350字くらいまで。\n'
     + '・学習指導要領（平成29年告示）と解説 特別活動編の考え方にそって答える。分からないこと・決まっていないことは、分からないと言う。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
+    + '・これは LINE の会話。前のやりとりを受けて答える（「それ」「さっきの」が何を指すかを前から読みとる）。同じ説明をくり返さない。\n'
+    + '・質問がばくぜんとしているときは、決めつけずに「何年生ですか」「どの場面ですか」など1つだけ聞き返してよい。\n'
     + '・まず答えそのものを書く（ページへ案内するだけで終わらない）。\n'
     + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。アドレスは下にあるものだけを使い、作らない。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki2', m, 3600);
+  c.put('LINEai_tebiki3', m, 3600);
   return m;
+}
+
+/* LINE の会話をためす（2026-12-20 伊藤さん「シミュレーションして会話になるように」）。
+   先生が LINE で聞きそうな続きの会話を、本物の AI に流して、下の「実行ログ」に出す。
+   LINE には何も送らない・サイトにも何ものせない。1回で AI を8回使う（1日の上限 300 の内）。
+   ▶実行 のあと、実行ログの写真を Claude に見せると、答え方を直せる */
+var LINE_AI_TAMESHI = [
+  ['学級会の議題がなかなか出てこなくて困っています', '4年生です', 'それ、朝の会でどうやって集めればいい？', '議題箱に入れる紙のひな形みたいなのはある？'],
+  ['委員会活動が先生主導になってしまう', '高学年の委員会です。図書委員会', 'じゃあ最初の1回目の委員会で何をすればいい？', '子どもが話し合えなかったら？']
+];
+function LINEの会話をためす() {
+  LINE_AI_TAMESHI.forEach(function (kaiwa, i) {
+    var uid = 'tameshi-' + i + '-' + Date.now();
+    console.log('━━ 会話 ' + (i + 1) + ' ━━');
+    kaiwa.forEach(function (q) {
+      console.log('先生：' + q);
+      console.log('AI：' + _line_ai(q, uid));
+    });
+  });
 }
 
 /* Gemini のカギを入れる（2026-12-20）。プロパティが50を超えて、設定の画面からは足せないため。
