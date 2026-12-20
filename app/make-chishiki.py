@@ -64,23 +64,38 @@ def kaisetsu(pdf):
 
 # 足した公の資料（2026-12-20 伊藤さん「いれろ！」）。PDF は手もと（iPhoneアプリ引継ぎ/LINEのAIの資料/）にだけ置く
 #   （名前, ファイル, 元のアドレス, 外すページ（PDFの何枚目・1から））
+TOSHIN = os.path.join('中教審20261207_答申案', 'benkyo')
+
+
+def toshin_erabu(i, t):
+    # 答申（案）は全教科で405ページあるので、はじめの40ページ（全体の考え方）と、特別活動にかかわるページだけ
+    return i < 40 or bool(re.search(r'特別活動|学級活動|児童会|生徒会|クラブ活動|学校行事|特活', t))
+
+
 SHIRYO_PDF = [
-    ('指導資料', 'shidou_shiryo_sho.pdf', 'https://www.pref.hiroshima.lg.jp/uploaded/attachment/546199.pdf', [66]),   # 66枚目は協力者の名前の一覧
-    ('文科省の事例', 'mext_jirei_12.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_12.pdf', []),
-    ('文科省の事例', 'mext_jirei_14.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_14.pdf', []),
+    ('指導資料', 'shidou_shiryo_sho.pdf', 'https://www.pref.hiroshima.lg.jp/uploaded/attachment/546199.pdf', [66], None),   # 66枚目は協力者の名前の一覧
+    ('文科省の事例', 'mext_jirei_12.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_12.pdf', [], None),
+    ('文科省の事例', 'mext_jirei_14.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_14.pdf', [], None),
+    # 2026-12-20 伊藤さん「いれてー！」
+    ('評価の参考資料', 'hyoka_sankou_sho_tokkatsu.pdf', 'https://www.nier.go.jp/kaihatsu/pdf/hyouka/r020326_pri_tokubetsuk.pdf', [106, 107], None),   # 106枚目は協力者の名前
+    ('答申案の概要', os.path.join(TOSHIN, 'gaiyo.pdf'), '中央教育審議会 答申（案）概要（令和8年12月7日）', [], None),
+    ('答申案', os.path.join(TOSHIN, 'honbun.pdf'), '中央教育審議会「次期学習指導要領等の在り方及びその実現を支える方策等について（答申(案)）」（令和8年12月7日）', [], toshin_erabu),
 ]
 SHIRYO_OKI = os.path.join(R, 'iPhoneアプリ引継ぎ', 'LINEのAIの資料')
 
 
-def pdf_kake(path, na, hazusu):
-    """公の資料の PDF を、ページ番号つきのかけらにする。見開き（8・9）は「8-9」とする"""
+def pdf_kake(path, na, hazusu, erabu=None):
+    """公の資料の PDF を、ページ番号つきのかけらにする。見開き（8・9）は「8-9」とする。erabu(何枚目-1, 字) で使うページを選べる"""
     import fitz
     d = fitz.open(path)
     kake = []
     for i, pg in enumerate(d):
         if i + 1 in hazusu:
             continue
-        gyo = [g.strip() for g in pg.get_text().split('\n') if g.strip()]
+        raw = pg.get_text()
+        if erabu and not erabu(i, raw):
+            continue
+        gyo = [g.strip() for g in raw.split('\n') if g.strip()]
         hashi = gyo[:3] + gyo[-3:]           # ページ番号は、ページのいちばん上か下にある（本文の「1」「3」をまちがえて拾わない）
         no = [int(re.sub(r'[・\s]', '', g)) for g in hashi if re.fullmatch(r'・?\s*\d{1,3}\s*・?', g)]
         no = sorted(set(n for n in no if 1 < n < 400))
@@ -101,10 +116,10 @@ def pdf_kake(path, na, hazusu):
 
 def shiryo_tasu():
     kake = []
-    for na, f, url, hazusu in SHIRYO_PDF:
-        path = os.path.join(SHIRYO_OKI, f)
+    for na, f, url, hazusu, erabu in SHIRYO_PDF:
+        path = os.path.join(R, f) if os.sep in f else os.path.join(SHIRYO_OKI, f)
         if os.path.exists(path):
-            kake += pdf_kake(path, na, hazusu)
+            kake += pdf_kake(path, na, hazusu, erabu)
         else:
             print('⚠ 資料がありません（入れずに作ります）：', path)
     return kake
@@ -280,6 +295,8 @@ KOTEI = os.path.join(R, 'src', 'chishiki', 'kotei.json')
 MOTO = {'解説': KAISETSU_URL,
         '指導資料': SHIRYO_PDF[0][2] + '（国立教育政策研究所「みんなで、よりよい学級・学校生活をつくる特別活動 小学校編」）',
         '文科省の事例': '文部科学省 特別活動 指導事例（実践編）',
+        '評価の参考資料': SHIRYO_PDF[3][2] + '（国立教育政策研究所「指導と評価の一体化」のための学習評価に関する参考資料 小学校 特別活動）',
+        '答申案': SHIRYO_PDF[5][2],
         '学習指導要領': '小学校学習指導要領（平成29年告示）第6章 特別活動（学習指導要領コード 82V12・文部科学省）'}
 
 
