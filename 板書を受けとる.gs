@@ -951,6 +951,7 @@ function _line(d) {
         _line_henji(ev.replyToken, 'みんなの特活ひろばです。友だちになってくれて、ありがとうございます。\n'
           + '特活のことを、このトークで気軽に聞いてください。学習指導要領・解説・ひろばの実践をもとに、その場で答えます。\n'
           + '下のメニューから、学習指導要領・グッズ・研究会の日程・動画も見られます。\n'
+          + '答えは AI が作るので、まちがうこともあります。大事なことは、学習指導要領・解説で確かめてください。\n'
           + '子どもの名前・学校名は書かないでください。');
         return;
       }
@@ -1011,6 +1012,8 @@ function _line(d) {
    ・カギ（GEMINI_KEY）は「Geminiのカギを入れる」で伊藤さんが入れる。モデルもそのとき自分で選んで GEMINI_MODEL に控える
    ★無料枠は、送った文が Google の改善に使われることがある。だから子どもの名前・学校名は書かないよう案内する */
 var LINE_AI_JOGEN = 300;
+// AI の答えの注意書き。文を変えるときはここだけ直す（答えの下・「AIに聞く」・友だちになったとき）
+var LINE_AI_CHUI = 'AI の答えです。正解とはかぎらず、まちがうこともあります。大事なことは、学習指導要領・解説で確かめてください。';
 var LINE_AI_ANNAI = '';   // 「そうだんと付けて」の案内は外した（2026-12-20 伊藤さん。相談はリッチメニューから）
 
 /* 会話のつながり（2026-12-20 伊藤さん「会話のつながり性が弱い」）。
@@ -1150,7 +1153,7 @@ var LINE_DOUGA = [['学級活動(1)', /学級活動\(1\)/], ['学級活動(2)(3)
 function _line_menu(token, t) {
   var m;
   if (t === 'AIに聞く') {
-    _line_henji(token, '特活のことを、何でも聞いてください。学習指導要領・解説・ひろばの実践をもとに答えます。\n例えば…',
+    _line_henji(token, '特活のことを、何でも聞いてください。学習指導要領・解説・ひろばの実践をもとに答えます。\n' + LINE_AI_CHUI + '\n例えば…',
       [['学級会の議題が出ない', '学級会の議題が出てこなくて困っています'], ['係活動を活発にしたい', '係活動を活発にしたい'],
        ['委員会が先生主導になる', '委員会活動が先生主導になってしまう'], ['話合いがまとまらない', '学級会の話合いがまとまらない']]);
     return true;
@@ -1487,10 +1490,12 @@ function _line_ai_kado(a) {
   koe_dasu(); zu_dasu();
   if (!naka.length) naka.push({ type: 'text', text: String(a) || ' ', wrap: true });
   var bubble = { type: 'bubble', size: 'giga', body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px', contents: naka } };
-  var de = _line_demoto(String(a));
-  if (de.length) bubble.footer = { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', backgroundColor: '#F2F5F2', contents:
-    [{ type: 'text', text: '出どころ（押すと開きます）', size: 'xs', color: LINE_MUTE, weight: 'bold' }].concat(de.map(function (d) {
-      return { type: 'button', style: 'link', height: 'sm', color: LINE_AO, action: { type: 'uri', label: d[0].slice(0, 40), uri: d[1] } }; })) };
+  var de = _line_demoto(String(a)), shita = [];
+  if (de.length) shita = [{ type: 'text', text: '出どころ（押すと開きます）', size: 'xs', color: LINE_MUTE, weight: 'bold' }].concat(de.map(function (d) {
+      return { type: 'button', style: 'link', height: 'sm', color: LINE_AO, action: { type: 'uri', label: d[0].slice(0, 40), uri: d[1] } }; }));
+  // 注意書きは、どの答えにも必ず下に出す（2026-12-20 伊藤さん「正解ではないという注意書きも入れたいね」）
+  shita.push({ type: 'text', text: LINE_AI_CHUI, size: 'xs', color: LINE_MUTE, wrap: true, margin: de.length ? 'md' : 'none' });
+  bubble.footer = { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', backgroundColor: '#F2F5F2', contents: shita };
   return { type: 'flex', altText: String(a).replace(/\s+/g, ' ').slice(0, 380), contents: bubble };
 }
 
