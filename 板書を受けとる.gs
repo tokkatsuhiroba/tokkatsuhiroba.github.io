@@ -1014,23 +1014,25 @@ function _line_ai(t) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki2');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
   var SHU = { jissen: '実践', goods: 'グッズ', news: 'ニュース' };
   var naka = (feed.items || []).filter(function (x) { return SHU[x.shu]; }).slice(0, 40).map(function (x) {
-    return '・' + SHU[x.shu] + '「' + x.title + '」' + (x.desc ? '：' + String(x.desc).slice(0, 60) : '');
+    var u = /^https?:/.test(x.url || '') ? x.url : 'https://tokkatsuhiroba.github.io/' + String(x.url || '');
+    return '・' + SHU[x.shu] + '「' + x.title + '」' + (x.desc ? '：' + String(x.desc).slice(0, 60) : '') + '　' + u;
   });
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、すぐ使える形（例・手順・声かけ）で答える。長くても350字くらいまで。\n'
     + '・学習指導要領（平成29年告示）と解説 特別活動編の考え方にそって答える。分からないこと・決まっていないことは、分からないと言う。\n'
     + '・子どもの名前・学校名などが書かれていても、くり返さない。\n'
-    + '・下の「ひろばにあるもの」に合うものがあれば、題名を挙げて紹介してよい（URL は書かない）。\n'
+    + '・まず答えそのものを書く（ページへ案内するだけで終わらない）。\n'
+    + '・答えの終わりに、下の「ひろばにあるもの」で本当に合うものがあれば、「ひろばのおすすめ」として1〜2件だけ、題名とアドレスを1行ずつ添える。合うものが無ければ添えない。アドレスは下にあるものだけを使い、作らない。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki', m, 3600);
+  c.put('LINEai_tebiki2', m, 3600);
   return m;
 }
 
