@@ -1341,7 +1341,7 @@ function _line_ai_kado(a) {
         (function () { var x = _line_kumi_moji(g.replace(/^[・･\-]\s*/, ''), 'md'); x.flex = 1; return x; })()] });
       hajime = false; return;
     }
-    naka.push(_line_kumi_moji(g, hajime ? 'lg' : 'md', null, hajime ? 'bold' : null));
+    naka.push(_line_kumi_moji(g, 'md', null, hajime ? 'bold' : null));   // 要点も本文と同じ大きさ（太字だけ。2026-12-20「フォントでかくね」）
   });
   koe_dasu();
   if (!naka.length) naka.push({ type: 'text', text: String(a) || ' ', wrap: true });
@@ -1416,7 +1416,7 @@ function _line_ai_shiryo(t, mae) {
 
 /* AI への手びき（ひろばの中身の題名つき）。1時間とっておく */
 function _line_ai_tebiki() {
-  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki13');
+  var c = CacheService.getScriptCache(), m = c.get('LINEai_tebiki14');
   if (m) return m;
   var feed = {};
   try { feed = JSON.parse(UrlFetchApp.fetch('https://tokkatsuhiroba.github.io/app-feed.json', { muteHttpExceptions: true }).getContentText()); } catch (e) {}
@@ -1428,7 +1428,7 @@ function _line_ai_tebiki() {
   var nt = (feed.nittei || []).slice(0, 10).map(function (e) { return '・' + (e.day || e.date || '') + '　' + e.title; });
   m = 'あなたは「みんなの特活ひろば」の LINE で答える、小学校の特別活動（学級活動・児童会活動・クラブ活動・学校行事）にくわしい先輩の先生です。\n'
     + '・相手は小学校の先生。やさしい日本語で、たくさん役に立つ情報を、すぐ使える形で答える。\n'
-    + '・答えの形（この形をかならず守る）：\n　1行目〜2行目＝要点（短く）\n　空行\n　■すぐできること\n　・で始める短い行を2〜4つ\n　空行\n　■声かけの例\n　「」で始まる行を1〜2つ（合わなければ、この見出しごと書かない）\n　全部で600字くらいまで。■と・と「」以外の記号で飾らない。\n'
+    + '・答えの形（この形をかならず守る）：\n　1行目〜2行目＝要点（短く。60字くらいまで）\n　空行\n　■すぐできること（困りごと・やり方の質問のとき）または ■ポイント（「何が変わる」「何と書いてある」など知りたいことの質問のとき）\n　・で始める短い行を2〜4つ\n　空行\n　■声かけの例\n　「」で始まる行を1〜2つ（合わなければ、この見出しごと書かない）\n　全部で600字くらいまで。■と・と「」以外の記号で飾らない。\n'
     + '・答えのあとに、合うグッズ・実践・動画のカードが自動で付くので、本文でアドレスを並べなくてよい。\n'
     + '・いちばん大事な決まり：間違ったことを教えない。答えは、下の「資料」に書いてあることを根拠にする。資料に無いことを、資料に書いてあるかのように言わない。\n'
     + '・資料に無いことを聞かれたら「手もとの資料には、○○のくわしい進め方は見当たりません」と1行だけ正直に言う。そのあと「一般的な工夫として」とことわって、その場面に合う具体的な例（活動の名前・手順・時期など）をしっかり出す。ぼんやりした一般論（「主体的に」「見守る」だけ）で終わらせない。数字・決まり・年数・ページを作らない。\n'
@@ -1448,7 +1448,7 @@ function _line_ai_tebiki() {
     + '・下の「ひろばにあるもの」で本当に合うものがあれば、本文の中で題名だけを挙げて紹介してよい（アドレスは書かない。カードで自動で付く）。\n'
     + '・表やマークダウンの記号（# や **）は使わない。LINE で読みやすいように、短い行で。\n\n'
     + 'ひろばにあるもの：\n' + naka.join('\n') + '\n\n研究会の日程：\n' + nt.join('\n');
-  c.put('LINEai_tebiki13', m, 3600);
+  c.put('LINEai_tebiki14', m, 3600);
   return m;
 }
 
