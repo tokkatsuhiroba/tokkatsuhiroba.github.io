@@ -36,6 +36,11 @@ CHIHO = [
     ('九州・沖縄', '福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'),
 ]
 KEN = [(k, c) for c, ks in CHIHO for k in ks.split()]
+# 県の名前を書かずに市だけ書く人がいる（政令市など）
+SHI = [(s, k) for k, ss in [('北海道', '札幌'), ('宮城', '仙台'), ('埼玉', 'さいたま 川口 川越'), ('千葉', '船橋 柏 松戸'),
+       ('神奈川', '横浜 川崎 相模原 横須賀'), ('静岡', '浜松'), ('愛知', '名古屋 豊田 岡崎'), ('大阪', '堺 東大阪'),
+       ('兵庫', '神戸 姫路 尼崎 西宮'), ('福岡', '北九州'), ('東京', '八王子 町田 世田谷 練馬 江東 港区')]
+       for s in ss.split()]
 
 
 def kyou():
@@ -48,6 +53,9 @@ def ken_yomu(s):
     for k, c in KEN:
         if s.startswith(k):
             return k, c
+    for shi, k in SHI:          # 「横浜市」のように市だけで書いた答え
+        if s.startswith(shi):
+            return k, dict(KEN)[k]
     for k, c in KEN:            # 「江東区（東京）」のような書き方
         if k in s:
             return k, c
@@ -202,7 +210,7 @@ def kaku(shirabe, yomu=YOMU, ogp=OGP, mihon=False):
           .replace('/*DAI*/', dai.replace('"', '&quot;')).replace('/*SETSU*/', setsu.replace('"', '&quot;'))
           .replace('/*E*/', e)
           .replace('<!--MIHON-->', '<p class="ms-mihon">見本です。数はすべて、にせの数です。</p>' if mihon else '')
-          .replace('/*SHIRABE*/[]', json.dumps([dict((x, s[x]) for x in ('id', 'dai', 'mijika', 'toi', 'shimekiri', 'tani', 'toshin', 'yarikata', 'kekka') if x in s) for s in deru], ensure_ascii=False)))
+          .replace('/*SHIRABE*/[]', json.dumps([dict((x, s[x]) for x in ('id', 'dai', 'mijika', 'toi', 'shimekiri', 'tani', 'toshin', 'yarikata', 'yarikata_saki', 'kekka') if x in s) for s in deru], ensure_ascii=False)))
     if mihon:
         t = t.replace('https://tokkatsuhiroba.github.io//*E*/', e).replace('https://tokkatsuhiroba.github.io/' + e, e)
     io.open(yomu, 'w', encoding='utf-8', newline='\n').write(t)

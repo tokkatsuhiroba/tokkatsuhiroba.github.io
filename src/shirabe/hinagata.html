@@ -139,7 +139,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
       var a = el('a', 'ms-a', '答申（案）を原文で読む'); a.href = 'toshin-an.html'; c.appendChild(a);
       N.appendChild(c);
     }
-    if (s.yarikata) { c = card('少ない回数でも工夫しているやり方（これから）'); c.className += ' ms-kore'; var p = el('p', null, s.yarikata); p.style.margin = '0'; c.appendChild(p); N.appendChild(c); }
+    if (s.yarikata) { c = card('少ない回数でも工夫しているやり方'); c.className += ' ms-kore'; var p = el('p', null, s.yarikata); p.style.margin = '0 0 8px'; c.appendChild(p); if (s.yarikata_saki) { var ya = el('a', 'ms-a', 'みんなの学びで読む'); ya.href = s.yarikata_saki; c.appendChild(ya); } N.appendChild(c); }
     c = card('LINE に貼る');
     var p2 = el('p', null, 'このリンクを貼ると、LINE の中にこの日のグラフが出ます。'); p2.style.margin = '0 0 8px'; c.appendChild(p2);
     var row = el('div', 'ms-line'), btn = el('button', 'ms-a', 'リンクをコピー'), out = el('output');

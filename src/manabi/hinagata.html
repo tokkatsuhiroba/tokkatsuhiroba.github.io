@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みんなの学び｜みんなの特活ひろば（仮）</title>
+<meta name="description" content="/*SETSU*/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="みんなの特活ひろば（仮）">
+<meta property="og:url" content="https://tokkatsuhiroba.github.io/manabi.html">
+<meta property="og:title" content="みんなの学び｜みんなの特活ひろば（仮）">
+<meta property="og:description" content="/*SETSU*/">
+<meta property="og:image" content="https://tokkatsuhiroba.github.io/ogp-hiroba2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/*OBI_CSS*/
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-hon); font-size: 16px; line-height: 1.7; }
+.obi, .obi * , .ms-wrap, .ms-wrap * { box-sizing: border-box; }
+.ms-wrap { max-width: 1000px; margin: 0 auto; padding: 18px var(--pad) 48px; }
+.ms-title { font-family: var(--f-maru); font-weight: 900; font-size: 26px; letter-spacing: .04em; margin: 0; }
+.ms-sub { color: var(--mute); font-size: 15px; margin: 2px 0 14px; }
+.ms-mihon { border: 2px dashed var(--shu); color: #8a3214; background: #fff; border-radius: 12px; padding: 8px 14px; font-size: 14px; margin-bottom: 14px; }
+.ms-list { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ms-list button { min-height: 48px; font: inherit; font-family: var(--f-maru); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 18px; cursor: pointer; text-align: left; }
+.ms-list button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ms-tsugi { align-self: center; color: var(--mute); font-size: 15px; }
+.ms-list small { font-family: var(--f-hon); font-weight: 400; font-size: 14px; margin-left: 8px; }
+.ms-card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+.ms-h { font-family: var(--f-maru); font-weight: 900; font-size: 20px; margin: 0 0 4px; }
+.ms-q { color: var(--mute); font-size: 15px; margin: 0 0 12px; }
+.ms-kazu { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ms-kazu div { background: var(--men-ki); border-radius: 12px; padding: 8px 14px; min-width: 140px; }
+.ms-kazu span { display: block; font-size: 14px; color: var(--mute); }
+.ms-kazu b { font-family: var(--f-maru); font-size: 24px; }
+.ms-bou { display: grid; grid-template-columns: 6.5em 1fr max-content; gap: 6px 10px; align-items: center; font-size: 15px; }
+.ms-bou .ms-bar { height: 26px; background: var(--kon); border-radius: 0 6px 6px 0; min-width: 2px; }
+.ms-bou .ms-bar.ms-top { background: var(--accent); }
+.ms-bou .ms-n { font-family: var(--f-maru); font-weight: 700; }
+.ms-chu { font-size: 14px; color: var(--mute); margin: 10px 0 0; }
+.ms-chiho { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.ms-chiho div { border: 1.5px solid #d9d4c7; border-radius: 10px; padding: 6px 10px; font-size: 15px; display: flex; justify-content: space-between; }
+.ms-chizu { display: grid; grid-template-columns: repeat(13, 1fr); grid-auto-rows: 1fr; gap: 3px; max-width: 560px; margin: 4px auto 10px; }
+.ms-ken { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1.5px solid #8a877c; border-radius: 5px; font-size: 12px; line-height: 1; background: #fff; color: var(--ink); }
+.ms-d1 { background: #d6e6f2; border-color: #3A6EA5; }
+.ms-d2 { background: #7fa7cf; border-color: #2c5a88; }
+.ms-d3 { background: #2c5a88; border-color: #1c3d5e; color: #fff; }
+.ms-hanrei { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; justify-content: center; margin-bottom: 6px; }
+.ms-hanrei span { display: inline-flex; align-items: center; gap: 6px; }
+.ms-hanrei i { width: 20px; height: 20px; }
+.ms-kenlist { margin: 2px 0; font-size: 15px; }
+@media (max-width: 600px) { .ms-ken { font-size: 10px; border-radius: 3px; } .ms-chizu { gap: 2px; } }
+.mn-bar { background: var(--bg); padding: 8px 0 10px; border-bottom: 1.5px solid #d9d4c7; margin-bottom: 12px; }
+.mn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mn-chips button { min-height: 44px; font: inherit; font-family: var(--f-maru); font-weight: 700; font-size: 14px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 14px; cursor: pointer; }
+.mn-chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.mn-chips2 button { border-width: 1.5px; font-size: 14px; }
+.mn-chips2 { margin-top: 6px; }
+.mn-chips { align-items: center; }
+.mn-chips-mi { font-size: 14px; color: var(--mute); width: 2.5em; }
+.mn-kensaku { margin-top: 8px; width: 100%; max-width: 420px; min-height: 44px; font: inherit; font-size: 16px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-sizing: border-box; }
+.mn-h { font-family: var(--f-maru); font-weight: 900; font-size: 20px; margin: 22px 0 8px; scroll-margin-top: 80px; }
+.mn-card { background: #fff; border: 2px solid var(--ink); border-radius: 14px; margin-bottom: 10px; }
+.mn-card summary { list-style: none; cursor: pointer; padding: 12px 16px; min-height: 44px; }
+.mn-card summary::-webkit-details-marker { display: none; }
+.mn-dai { font-family: var(--f-maru); font-weight: 700; font-size: 17px; display: block; }
+.mn-tag { display: inline-block; font-size: 14px; border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; margin-right: 6px; }
+.mn-tag.mn-qa { background: var(--men-ki); }
+.mn-mijika { display: block; font-size: 15px; color: #3d3c38; margin-top: 4px; }
+.mn-moto { font-size: 14px; color: var(--mute); }
+.mn-hiraku { font-family: var(--f-maru); font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--ink); float: right; margin-left: 8px; }
+.mn-card[open] .mn-hiraku .mn-k1, .mn-hiraku .mn-k2 { display: none; }
+.mn-card[open] .mn-hiraku .mn-k2 { display: inline; }
+.mn-naka { padding: 0 16px 14px; border-top: 1.5px dashed #d9d4c7; }
+.mn-toi { background: var(--men-ki); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; font-size: 15px; }
+.mn-naka ul { margin: 8px 0 4px 1.2em; padding: 0; font-size: 15px; line-height: 1.8; }
+.mn-nashi { color: var(--mute); }
+/* UD フォントで（2026-12-20 依頼）。帯の外はぜんぶ BIZ UDPゴシック */
+.ms-wrap, .ms-wrap * { font-family: "BIZ UDPGothic", var(--f-hon) !important; }
+.ms-title, .mn-h, .mn-dai, .mn-zu-dai { font-weight: 700; }
+.mn-kuwa { font-size: 16px; line-height: 1.9; margin: 10px 0 4px; }
+.mn-lb { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 12px; }
+.mn-zu { margin: 12px 0 6px; padding: 12px; background: var(--bg); border: 1.5px solid #d9d4c7; border-radius: 12px; }
+.mn-zu-dai { font-size: 15px; margin: 0 0 8px; }
+.mn-zu-kata { font-size: 14px; color: var(--mute); font-weight: 400; margin-left: 6px; }
+.mn-koma { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 15px; line-height: 1.5; }
+.mn-nagare { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.mn-nagare .mn-koma { flex: 1 1 120px; display: flex; gap: 6px; }
+.mn-ban { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.mn-ya { align-self: center; font-size: 18px; font-weight: 700; color: var(--ink); }
+.mn-kurabe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mn-kurabe .mn-col { border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+.mn-kurabe .mn-col b { display: block; padding: 6px 10px; border-bottom: 2px solid var(--ink); font-size: 15px; }
+.mn-kurabe .mn-col:first-child b { background: var(--men-sora); }
+.mn-kurabe .mn-col:last-child b { background: var(--men-ki); }
+.mn-kurabe ul { margin: 6px 0 8px 1.3em !important; font-size: 15px !important; }
+.mn-wa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mn-wa .mn-koma { flex: 1 1 110px; border-radius: 999px; text-align: center; }
+.mn-modoru { flex-basis: 100%; font-size: 14px; text-align: center; border-top: 2px dashed var(--ink); padding-top: 4px; margin-top: 2px; }
+.mn-eda { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.mn-eda-naka { background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 700; }
+.mn-eda-sen { width: 2px; height: 14px; background: var(--ink); }
+.mn-eda-ko { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; width: 100%; border-top: 2px solid var(--ink); padding-top: 10px; }
+@media (max-width: 600px) {
+  .mn-nagare { flex-direction: column; } .mn-nagare .mn-koma { flex: none; } .mn-ya { transform: rotate(90deg); align-self: center; }
+  .mn-kurabe { grid-template-columns: 1fr; }
+}
+.ms-toshin blockquote { margin: 8px 0; padding: 8px 14px; background: var(--men-midori); border-radius: 10px; font-size: 15px; }
+.ms-toshin cite { display: block; font-style: normal; font-size: 14px; color: var(--mute); }
+.ms-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-family: var(--f-maru); font-weight: 700; font-size: 15px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; cursor: pointer; }
+.ms-a:hover { background: var(--men-ki); }
+.ms-kore { border-style: dashed; }
+.ms-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ms-line output { font-size: 14px; color: var(--accent); }
+@media (max-width: 600px) { .ms-title { font-size: 22px; } .ms-bou { grid-template-columns: 5em 1fr max-content; } }
+</style>
+</head>
+<body>
+<!--OBI-->
+<div class="ms-wrap">
+  <h1 class="ms-title">みんなの学び</h1>
+  <p class="ms-sub">オープンチャット「みんなの特活ひろば（仮）」で先生たちが教えあったことを、内容ごとに整理しました。名前・学校名は出していません。（<span id="mn-kikan"></span>）</p>
+  <!--MIHON-->
+  <div class="mn-bar">
+    <div class="mn-chips" id="mn-bun" role="group" aria-label="内容で分ける"></div>
+    <div class="mn-chips mn-chips2" id="mn-kata" role="group" aria-label="形でしぼる"></div>
+    <input class="mn-kensaku" id="mn-q" type="search" placeholder="ことばでさがす（例：議題・板書・司会）" aria-label="ことばでさがす">
+  </div>
+  <div id="mn-list"></div>
+  <p class="ms-chu">まとめはサイトの係が要点をまとめ直したものです。くわしくはオープンチャットで聞いてみてください。</p>
+</div>
+<script>
+(function () {
+  var D = /*MANABI*/[];
+  var BUN = ['学級会・話し合い', '学級活動(2)(3)・キャリア', '児童会・委員会', 'クラブ活動', '学校行事', '学級経営・集団づくり', '評価・指導計画', '学習指導要領・答申', '研究・授業づくり', '板書・ICT・道具'];
+  var KATA = ['実践の紹介', '質問と答え', '考え方', '資料・本の紹介', '研究会の学び'];
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function hi(s) { var m = String(s).match(/^(\d+)-(\d+)-(\d+)/); return m ? (+m[2]) + '月' + (+m[3]) + '日' : ''; }
+  var ima = { bun: '', kata: '' };
+  var hs = D.map(function (x) { return x.hi; }).sort();
+  if (hs.length) $('mn-kikan').textContent = hi(hs[0]) + '〜' + hi(hs[hs.length - 1]) + 'のトークから';
+  function chips(box, list, key) {
+    box.appendChild(el('span', 'mn-chips-mi', key === 'bun' ? '内容' : '形'));
+    [''].concat(list).forEach(function (v) {
+      var f = key === 'bun' ? 'bunrui' : 'katachi';
+      if (v && !D.some(function (x) { return x[f] === v; })) return;
+      var b = el('button', null, v || 'すべて'); b.type = 'button'; b.dataset.v = v;
+      b.onclick = function () { ima[key] = v; kaku(); if (key === 'bun') { var h = $('mn-list').querySelector('.mn-h'); if (h) h.scrollIntoView({ block: 'start' }); } };
+      box.appendChild(b);
+    });
+  }
+  var hq = decodeURIComponent(location.hash.slice(1)); if (BUN.indexOf(hq) >= 0) ima.bun = hq;
+  chips($('mn-bun'), BUN, 'bun'); chips($('mn-kata'), KATA, 'kata');
+  $('mn-q').oninput = kaku;
+  function zu(z) {
+    var w = el('div', 'mn-zu'); w.setAttribute('role', 'img');
+    var nm = { nagare: '流れ', kurabe: 'くらべ', wa: 'くり返す', eda: 'つながり' }[z.kata] || '';
+    var h = el('p', 'mn-zu-dai', z.dai || ''); h.appendChild(el('span', 'mn-zu-kata', '（図：' + nm + '）')); w.appendChild(h);
+    var ji = [];
+    if (z.kata === 'nagare' || z.kata === 'wa') {
+      var r = el('div', z.kata === 'nagare' ? 'mn-nagare' : 'mn-wa');
+      (z.koma || []).forEach(function (k, i) {
+        if (i) r.appendChild(el('span', 'mn-ya', '→'));
+        var b = el('div', 'mn-koma');
+        if (z.kata === 'nagare') b.appendChild(el('span', 'mn-ban', String(i + 1)));
+        b.appendChild(el('span', null, k)); r.appendChild(b); ji.push((i + 1) + '. ' + k);
+      });
+      if (z.kata === 'wa') r.appendChild(el('div', 'mn-modoru', 'さいごまで行ったら、はじめにもどって くり返す'));
+      w.appendChild(r);
+    } else if (z.kata === 'kurabe') {
+      var g = el('div', 'mn-kurabe');
+      [z.hidari, z.migi].forEach(function (c) {
+        if (!c) return;
+        var col = el('div', 'mn-col'); col.appendChild(el('b', null, c.na));
+        var u = el('ul'); (c.ko || []).forEach(function (k) { u.appendChild(el('li', null, k)); }); col.appendChild(u); g.appendChild(col);
+        ji.push(c.na + '：' + (c.ko || []).join('、'));
+      });
+      w.appendChild(g);
+    } else if (z.kata === 'eda') {
+      var e = el('div', 'mn-eda'); e.appendChild(el('div', 'mn-eda-naka', z.naka || '')); e.appendChild(el('div', 'mn-eda-sen'));
+      var ko = el('div', 'mn-eda-ko'); (z.koma || []).forEach(function (k) { ko.appendChild(el('div', 'mn-koma', k)); }); e.appendChild(ko); w.appendChild(e);
+      ji.push((z.naka || '') + '：' + (z.koma || []).join('、'));
+    }
+    w.setAttribute('aria-label', (z.dai || '図') + '。' + ji.join('。'));
+    return w;
+  }
+  function card(x) {
+    var d = el('details', 'mn-card'), s = el('summary');
+    var hk = el('span', 'mn-hiraku'); hk.appendChild(el('span', 'mn-k1', 'くわしく')); hk.appendChild(el('span', 'mn-k2', 'とじる')); s.appendChild(hk);
+    s.appendChild(el('span', 'mn-tag' + (x.katachi === '質問と答え' ? ' mn-qa' : ''), x.katachi));
+    s.appendChild(el('span', 'mn-dai', x.dai));
+    s.appendChild(el('span', 'mn-mijika', x.matome));
+    d.appendChild(s);
+    var n = el('div', 'mn-naka');
+    if (x.toi) n.appendChild(el('p', 'mn-toi', '質問：' + x.toi));
+    if (x.kuwashiku) n.appendChild(el('p', 'mn-kuwa', x.kuwashiku));
+    if (x.zu) n.appendChild(zu(x.zu));
+    if (x.pointo && x.pointo.length) n.appendChild(el('div', 'mn-lb', 'まねできるところ'));
+    if (x.pointo && x.pointo.length) { var u = el('ul'); x.pointo.forEach(function (p) { u.appendChild(el('li', null, p)); }); n.appendChild(u); }
+    n.appendChild(el('div', 'mn-moto', (x.dare || 'グループの先生') + '・' + hi(x.hi)));
+    d.appendChild(n);
+    return d;
+  }
+  function kaku() {
+    [].forEach.call($('mn-bun').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ima.bun)); });
+    [].forEach.call($('mn-kata').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ima.kata)); });
+    var q = $('mn-q').value.trim(), L = $('mn-list'); L.innerHTML = '';
+    var aru = 0;
+    BUN.forEach(function (bn) {
+      if (ima.bun && ima.bun !== bn) return;
+      var xs = D.filter(function (x) {
+        return x.bunrui === bn && (!ima.kata || x.katachi === ima.kata) &&
+          (!q || (x.dai + x.matome + (x.kuwashiku || '') + (x.toi || '') + (x.pointo || []).join('')).indexOf(q) >= 0);
+      }).sort(function (a, b) { return a.hi < b.hi ? 1 : -1; });
+      if (!xs.length) return;
+      aru += xs.length;
+      L.appendChild(el('h2', 'mn-h', bn));
+      xs.forEach(function (x) { L.appendChild(card(x)); });
+    });
+    if (!aru) L.appendChild(el('p', 'mn-nashi', 'あてはまる学びはありません。しぼりを「すべて」にもどしてみてください。'));
+  }
+  kaku();
+})();
+</script>
+</body>
+</html>
