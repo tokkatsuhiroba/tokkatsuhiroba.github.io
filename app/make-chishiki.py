@@ -1,6 +1,6 @@
 # LINE の AI に読ませる「特活の知識の束」を作る（2026-12-20）
 #
-#   伊藤さん「特活の学習をめっちゃさせたい」「間違っていることは教えないものにしたい」
+#   管理人「特活の学習をめっちゃさせたい」「間違っていることは教えないものにしたい」
 #   → AI を作り変えるのではなく、答えるたびに、この束から質問に合う所だけを読ませる（受け口の _line_chishiki）。
 #
 #   入れるもの（どれも公開されているもの）
@@ -16,7 +16,7 @@
 #        → 固定の束 src/chishiki/kotei.json と、出来上がり src/downloads/line-chishiki.json を作る。両方コミットする
 #     組み立てのたび（ワークフロー）：python3 app/make-chishiki.py --ci
 #        → 固定の束＋そのときの ことば・実践・グッズ・みんなの学び で、line-chishiki.json と LINE 用の JPEG を作り直す
-#        （2026-12-20 伊藤さん「自動反映したいな」）
+#        （2026-12-20 管理人「自動反映したいな」）
 import json, re, sys, glob, os
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,13 +62,13 @@ def kaisetsu(pdf):
     return kake
 
 
-# 足した公の資料（2026-12-20 伊藤さん「いれろ！」）。PDF は手もと（iPhoneアプリ引継ぎ/LINEのAIの資料/）にだけ置く
+# 足した公の資料（2026-12-20 管理人「いれろ！」）。PDF は手もと（iPhoneアプリ引継ぎ/LINEのAIの資料/）にだけ置く
 #   （名前, ファイル, 元のアドレス, 外すページ（PDFの何枚目・1から））
-TOSHIN = os.path.join('中教審20261207_答申案', 'benkyo')
+TOSHIN = os.path.join('中教審20261224_答申', 'benkyo')   # 2026-12-24 の正式な答申（中教審第266号）
 
 
 def toshin_erabu(i, t):
-    # 答申（案）は全教科で405ページあるので、はじめの40ページ（全体の考え方）と、特別活動にかかわるページだけ
+    # 答申は全教科で405ページあるので、はじめの40ページ（全体の考え方）と、特別活動にかかわるページだけ
     return i < 40 or bool(re.search(r'特別活動|学級活動|児童会|生徒会|クラブ活動|学校行事|特活', t))
 
 
@@ -76,10 +76,11 @@ SHIRYO_PDF = [
     ('指導資料', 'shidou_shiryo_sho.pdf', 'https://www.pref.hiroshima.lg.jp/uploaded/attachment/546199.pdf', [66], None),   # 66枚目は協力者の名前の一覧
     ('文科省の事例', 'mext_jirei_12.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_12.pdf', [], None),
     ('文科省の事例', 'mext_jirei_14.pdf', 'https://www.mext.go.jp/content/220922-mxt-kyoiku01-000025143_14.pdf', [], None),
-    # 2026-12-20 伊藤さん「いれてー！」
+    # 2026-12-20 管理人「いれてー！」
     ('評価の参考資料', 'hyoka_sankou_sho_tokkatsu.pdf', 'https://www.nier.go.jp/kaihatsu/pdf/hyouka/r020326_pri_tokubetsuk.pdf', [106, 107], None),   # 106枚目は協力者の名前
-    ('答申案の概要', os.path.join(TOSHIN, 'gaiyo.pdf'), '中央教育審議会 答申（案）概要（令和8年12月7日）', [], None),
-    ('答申案', os.path.join(TOSHIN, 'honbun.pdf'), '中央教育審議会「次期学習指導要領等の在り方及びその実現を支える方策等について（答申(案)）」（令和8年12月7日）', [], toshin_erabu),
+    # ★名前「答申案」「答申案の概要」は、受け口（板書を受けとる.gs）が合言葉に使っている。中身は正式な答申。名前を変えるときは受け口と同時に
+    ('答申案の概要', os.path.join(TOSHIN, 'gaiyo.pdf'), '中央教育審議会 答申 概要（令和8年12月24日・中教審第266号）', [], None),
+    ('答申案', os.path.join(TOSHIN, 'honbun.pdf'), '中央教育審議会「次期学習指導要領等の在り方及びその実現を支える方策等について（答申）」（令和8年12月24日・中教審第266号）', [], toshin_erabu),
 ]
 SHIRYO_OKI = os.path.join(R, 'iPhoneアプリ引継ぎ', 'LINEのAIの資料')
 
@@ -186,7 +187,7 @@ def jissen():
 
 def manabi():
     """みんなの学び（オープンチャットで先生たちが話したことを、内容ごとにまとめ直したもの。src/manabi/manabi.json）
-    2026-12-20 伊藤さん「これ使っていいよ」。名前・学校名は manabi.py の検問で入っていない。"""
+    2026-12-20 管理人「これ使っていいよ」。名前・学校名は manabi.py の検問で入っていない。"""
     p = os.path.join(R, 'src', 'manabi', 'manabi.json')
     if not os.path.exists(p):
         return []
@@ -238,7 +239,7 @@ def fm_yomu(f):
     return dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M)), m.group(2)
 
 
-# グッズの分け方（LINE の［グッズ・資料］で選ぶ。学級会の流れの順）。決まりはここ1か所（2026-12-20 伊藤さん「カテゴリー分けして選べるように」）
+# グッズの分け方（LINE の［グッズ・資料］で選ぶ。学級会の流れの順）。決まりはここ1か所（2026-12-20 管理人「カテゴリー分けして選べるように」）
 GOODS_BUNRUI = [
     ('議題を集める', ['yoshii-teian-card', 'yoshii-gidai-rei', 'yoshii-teian-riyu-board']),
     ('計画委員会・準備', ['yoshii-keikaku-iinkai', 'yoshii-katsudo-sheet', 'yoshii-katsuyaku-note']),

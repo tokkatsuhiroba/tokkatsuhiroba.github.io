@@ -134,9 +134,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     c.appendChild(el('p', 'ms-chu', '学校が分からないように、都道府県は「1〜2校」「3〜9校」「10校〜」のはばだけを出しています。2校までの地方も「1〜2校」と出します。'));
     N.appendChild(c);
     if (s.toshin && s.toshin.length) {
-      c = card('答申（案）では'); c.className += ' ms-toshin';
+      c = card('答申では'); c.className += ' ms-toshin';
       s.toshin.forEach(function (x) { var q = el('blockquote', null, '「' + x.q + '」'); q.appendChild(el('cite', null, x.p)); c.appendChild(q); });
-      var a = el('a', 'ms-a', '答申（案）を原文で読む'); a.href = 'toshin-an.html'; c.appendChild(a);
+      var a = el('a', 'ms-a', '答申を原文で読む'); a.href = 'toshin-an.html'; c.appendChild(a);
       N.appendChild(c);
     }
     if (s.yarikata) { c = card('少ない回数でも工夫しているやり方'); c.className += ' ms-kore'; var p = el('p', null, s.yarikata); p.style.margin = '0 0 8px'; c.appendChild(p); if (s.yarikata_saki) { var ya = el('a', 'ms-a', 'みんなの学びで読む'); ya.href = s.yarikata_saki; c.appendChild(ya); } N.appendChild(c); }
