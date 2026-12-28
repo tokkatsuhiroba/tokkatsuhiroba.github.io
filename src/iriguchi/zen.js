@@ -1,0 +1,55 @@
+(function(){
+var D=__ZEN__,$=function(i){return document.getElementById(i)},V=$('zv'),G=$('zg'),T=[].slice.call(document.querySelectorAll('.zt-tab button'));
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;for(var i=2;i<arguments.length;i++){var x=arguments[i];if(x==null)continue;e.appendChild(typeof x==='string'?document.createTextNode(x):x)}return e}
+function ico(k){var d=document.createElement('div');d.innerHTML=D.ico[k];return d.firstElementChild}
+function osu(c,f){var b=el.apply(null,['button',c].concat([].slice.call(arguments,2)));b.type='button';b.onclick=f;return b}
+function soto(c,h){var a=el.apply(null,['a',c].concat([].slice.call(arguments,2)));a.href=h;if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener noreferrer'}return a}
+function ko(t,v){return function(){iku({t:t,v:v})}}
+function chip(na,ima,f,yoko){var d=el('div','zv-chip'+(yoko?' zv-chip--yoko':''));na.forEach(function(n){var b=osu('',function(){f(n)},n);b.setAttribute('aria-pressed',n===ima);d.appendChild(b)});return d}
+function ue(t,c){var d=el('div','zv-ue',el('h1','',t));if(c)d.appendChild(c);return d}
+function modoru(t){var m=osu('ir-modoru',function(){history.state&&history.state.z?history.back():iku({t:ima.t})});m.setAttribute('aria-label','もどる');var h=el('h1','',t);h.style.flex='1';h.tabIndex=-1;h.style.outline='none';var d=el('div','zv-ue',m,h);d.style.flexWrap='nowrap';return d}
+function e(src,alt){var i=el('img');i.onload=function(){if(i.naturalWidth>i.naturalHeight*1.7&&i.closest('.zv-ka'))i.style.objectFit='contain'};i.loading='lazy';i.decoding='async';i.src=src;i.alt=alt;return i}
+function gyo(f,t,s,hi){var a=[f?'button':'div','zv-g'];if(hi)a.push(el('time','',hi));a.push(el('span','',t,s?el('small','',s):null));var b=el.apply(null,a);if(f){b.type='button';b.onclick=f}return b}
+var era={dogu:'すべて',jissen:'すべて',manabi:D.bun[0]};
+function kago(t,na,l,cls){var c=era[t],k=el('div','zv-kago '+(cls||''));
+ l.forEach(function(r,i){if(c!=='すべて'&&r.g!==c)return;k.appendChild(osu('zv-ka',ko(t,r.id),el('i','',r.e.length?e(r.e[0],''):ico('bansho')),el('b','',r.t),el('span','',r.s)))});
+ return[ue(na,chip(D.chip[t],c,function(n){era[t]=n;kaku()},1)),k]}
+function shosai(r,saki){var L=el('div','zv-j');if(r.o)L.appendChild(el('p','zv-oshi',r.o));if(r.d)L.appendChild(el('p','',r.d));L.appendChild(soto('ir-saki',r.h,saki));
+ var s=el('div','zv-s'+(r.e.length?'':' zv-s--1'));if(r.e.length){var g=el('div','zv-e');r.e.forEach(function(x){g.appendChild(e(x,r.t))});s.appendChild(g)}s.appendChild(L);return[modoru(r.t),s]}
+function sagasu(l,i){return l.filter(function(r){return r.id===i})[0]}
+var W={
+dogu:function(v){return v?shosai(sagasu(D.dogu,v),'ダウンロードへ'):kago('dogu','明日使える道具',D.dogu)},
+jissen:function(v){return v?shosai(sagasu(D.jissen,v),'実践のページで見る'):kago('jissen','ほかの学級の実践',D.jissen,'zv-kago--5')},
+soudan:function(v){if(v){var r=sagasu(D.soudan,v),k=el('div','zv-j',el('p','zv-toi',r.d));r.k.forEach(function(x){var q=el('div','zv-kotae',el('p','',x.d));if(x.e)q.appendChild(e(x.e,'届いた写真')).style.cssText='max-width:100%;margin-top:8px';k.appendChild(q)});if(!r.k.length)k.appendChild(el('p','','まだ答えが届いていません。'));k.appendChild(soto('ir-saki',r.h,'答えを書く'));return[modoru(r.t),el('div','zv-s zv-s--1',k)]}
+ var a=soto('',D.kiku,ico('komari'),'お悩みを書く'),b=soto('',D.line,ico('hanashi'),'LINEで聞く'),l=el('div','zv-l');D.soudan.forEach(function(r){l.appendChild(gyo(ko('soudan',r.id),r.t,r.s))});
+ return[ue('ほかの先生に聞く'),el('div','zv-kiku',a,b),ue('みんなのお悩み'),l]},
+manabu:function(v){if(!v){var k=el('div','zv-6');D.manabu.forEach(function(r){var x=r.h?soto('',r.h,ico(r.i),el('b','',r.t),el('span','',r.s)):osu('',ko('manabu',r.id),ico(r.i),el('b','',r.t),el('span','',r.s));x.style.background=r.iro;k.appendChild(x)});return[ue('じっくり学ぶ'),k]}
+ var l=el('div','zv-l');
+ if(v==='manabi'){D.manabi.forEach(function(m,i){if(m.b===era.manabi)l.appendChild(gyo(ko('manabu',String(i)),m.t))});return[modoru('みんなの学び'),el('div','zv-ue',chip(D.bun,era.manabi,function(n){era.manabi=n;kaku()},1)),l]}
+ if(D.list[v]){D.list[v].l.forEach(function(r){l.appendChild(r.h?soto('zv-g',r.h,r.hi?el('time','',r.hi):null,el('span','',r.t,r.s?el('small','',r.s):null)):gyo(null,r.t,r.s,r.hi))});return[modoru(D.list[v].t),l]}
+ var m=D.manabi[+v],s=el('div','zv-s'+(m.z?'':' zv-s--1')),j=el('div','zv-j'),u=el('ul','zv-ten');m.p.forEach(function(x){u.appendChild(el('li','',x))});if(m.p.length)j.appendChild(u);m.k.split(/(?<=。)(?![」』）])/).reduce(function(a,s){var n=a.length-1;if(n<0||a[n].length>85)a.push(s);else a[n]+=s;return a},[]).forEach(function(s){j.appendChild(el('p','zh-k',s))});if(m.sa)j.appendChild(el('p','zh-sa','LINEのトークで元の話をさがすとき\n'+hiduke(m.hi)+'・「'+m.sa+'」'));j.appendChild(line('ir-saki zh-hanasu'));
+ if(m.z){var z=window.irZu(m.z);z.style.setProperty('--ir-iro','#FBF2D8');s.appendChild(z)}s.appendChild(j);return[modoru(m.t),s]}
+};
+function hiduke(h){var p=h.split('-');return +p[1]+'月'+ +p[2]+'日'}
+function line(c){return soto(c,D.line,ico('hanashi'),'LINEで話す')}
+/* 押したものに合わせて、LINEで出た話を下に出す（ks＝その活動のボタン・k＝押したボタン・m＝答えのもとの話） */
+var BU=['学級会・話し合い','児童会・委員会','クラブ活動','児童会・委員会'];
+window.irHanashi=function(ks,k,m,ba){var h=$('zh'),l=[];(k?[k]:ks).forEach(function(x){(D.hana[x]||[]).forEach(function(i){if(i!==m&&l.indexOf(i)<0)l.push(i)})});
+ if(!k)l.sort(function(a,b){return D.manabi[b].hi<D.manabi[a].hi?-1:1});
+ h.textContent='';var u=el('div','zv-ue',el('h2','','LINEで出た話'));
+ u.appendChild(osu('zh-hoka',function(){era.manabi=BU[ba];iku({t:'manabu',v:'manabi'})},'ほかの話も見る'));u.appendChild(line('zh-line'));h.appendChild(u);
+ var g=el('div','zh-l');
+ if(m!=null){var r=D.manabi[m];g.appendChild(osu('zh-f zh-f--o',ko('manabu',String(m)),el('time','',hiduke(r.hi)),el('span','',r.m),el('i','','くわしく')))}
+ l.slice(0,m!=null?2:3).forEach(function(i){var r=D.manabi[i];g.appendChild(osu('zh-f',ko('manabu',String(i)),el('time','',hiduke(r.hi)),el('b','',r.t)))});h.appendChild(g)};
+var ima={t:'gakkyu'};
+function kaku(){var g=ima.t==='gakkyu';G.hidden=!g;V.hidden=g;T.forEach(function(b){if(b.dataset.t===ima.t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ V.textContent='';if(!g)W[ima.t](ima.v).forEach(function(x){V.appendChild(x)})}
+function iku(s){s.z=1;history.pushState(s,'',s.t==='gakkyu'?location.pathname+location.search:'#v='+s.t+(s.v?'/'+s.v:''));ima=s;kaku();if(s.t==='gakkyu')window.irIe();scrollTo({top:0,behavior:'instant'})}
+window.mieru=function(h){var p=decodeURIComponent(h.slice(3)).split('/');iku({t:p[0],v:p[1]||undefined})};
+T.forEach(function(b){b.onclick=function(){iku({t:b.dataset.t})}});$('zt-na').onclick=function(){iku({t:'gakkyu'})};
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#v="]');if(a){ev.preventDefault();window.mieru(a.getAttribute('href'))}});
+window.addEventListener('popstate',function(ev){var s=ev.state;ima=s&&s.t?s:{t:'gakkyu'};kaku();if(s&&s.t==='gakkyu')window.irIe();scrollTo({top:0,behavior:'instant'})});
+/* 送られてきたリンク（#v=dogu/…）と、ほかのページからもどったとき */
+var hj=/^#v=(\w+)(?:\/([^\/]+))?$/.exec(location.hash);if(hj&&W[hj[1]]){ima={t:hj[1],v:hj[2]&&decodeURIComponent(hj[2])};try{history.replaceState(ima,'')}catch(e){}}
+try{kaku()}catch(e){ima={t:'gakkyu'};kaku()}window.irIe();
+})();

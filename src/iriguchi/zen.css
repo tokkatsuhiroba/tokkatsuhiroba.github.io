@@ -1,0 +1,105 @@
+/* 全体の見本（頭に zt- を付ける） */
+body{padding-bottom:0}
+.zt{position:sticky;top:0;z-index:40;background:#B4E8F4;border-bottom:2px solid var(--ink);color:var(--ink)}
+.zt *,.zv *{box-sizing:border-box}
+.zt-uchi{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;align-items:center;gap:12px}
+.zt-na{border:0;background:none;padding:0;min-height:44px;color:var(--ink);font:900 24px/1.2 var(--f-maru);white-space:nowrap;cursor:pointer}
+.zt-na small{font-size:14px}
+.zt .ue-migi{margin:0;width:auto}.zt .moji-b{width:44px;height:44px}
+.zt .moji .moji-tana{inset-inline-start:0;inset-inline-end:auto}
+.zt-okuru{display:inline-flex;align-items:center;min-height:46px;padding:4px 16px;border:2px solid var(--ink);border-radius:999px;background:#B8431C;color:#fff!important;font:900 15px/1.2 var(--f-maru);white-space:nowrap;text-decoration:none}
+.zt-tab{flex:1;display:flex;justify-content:center;gap:4px}
+.zt-tab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:0 1 80px;height:58px;border:2px solid transparent;border-radius:14px;background:none;color:var(--ink);font:900 14px/1.2 var(--f-maru);cursor:pointer;padding:0}
+.zt-tab svg{width:32px;height:32px;display:block}
+.zt-tab button[aria-current=page]{background:#fff;border-color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.zt :focus-visible,.zv :focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+.ir .ir-uchi{padding-top:8px}.ir-app{margin-top:0}
+.zv{max-width:1080px;margin:0 auto;padding:14px 20px 32px;color:var(--ink);font:400 16px/1.6 var(--f-hon)}
+.zv h1,.zv h2{margin:0;font:900 22px/1.35 var(--f-maru);letter-spacing:0;text-align:start}
+.zv h2{font-size:18px}
+.zv a{color:inherit;text-decoration:none}
+.zv p{margin:0;white-space:pre-line}
+.zv-ue{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}
+.zv-chip{display:flex;flex-wrap:wrap;gap:8px}
+.zv-chip button{min-height:44px;padding:4px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 15px/1.2 var(--f-maru);cursor:pointer}
+.zv-chip button[aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:underline;text-underline-offset:4px}
+.zv-kago{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.zv-kago--5{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+.zv-ka{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);padding:0;text-align:start;cursor:pointer}
+.zv-ka:hover b{text-decoration:underline;text-underline-offset:3px}
+.zv-ka i{display:grid;place-items:center;height:128px;border-bottom:2px solid var(--ink);background:#F1EFE7;overflow:hidden}
+.zv-ka img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.zv-ka i svg{width:72px;height:72px}
+.zv-ka b{padding:8px 10px 0;font:900 15px/1.4 var(--f-maru)}
+.zv-ka span{padding:2px 10px 9px;margin-top:auto;font-size:14px;line-height:1.4;color:#4A4944}
+.zv-6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.zv-6>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:196px;padding:10px 8px;border:2px solid var(--ink);border-radius:18px;color:var(--ink);cursor:pointer;text-align:center}
+.zv-6 svg{width:80px;height:80px}
+.zv-6 b{font:900 18px/1.3 var(--f-maru)}
+.zv-6 span{font:400 15px/1.45 var(--f-hon)}
+.zv-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zv-g{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:700 16px/1.45 var(--f-hon);text-align:start;cursor:pointer}
+.zv-g>span{flex:1;min-width:0}
+.zv-g small{display:block;font:400 14px/1.4 var(--f-hon);color:#4A4944}
+.zv-g::after{content:"";flex:none;width:9px;height:9px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(45deg)}
+div.zv-g{cursor:auto}div.zv-g::after{display:none}
+.zv-g time{flex:none;width:62px;padding:6px 0;border-radius:10px;background:#EAF5FA;text-align:center;font:900 16px/1.2 var(--f-maru)}
+.zv-l--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zv-kiku{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.zv-kiku a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;border:2px solid var(--ink);border-radius:18px;background:#FBF2D8;font:900 19px/1.3 var(--f-maru)}
+.zv-kiku a+a{background:#EDF5EC}
+.zv-kiku svg{width:60px;height:60px}
+.zv-s{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.zv-s--1{grid-template-columns:minmax(0,760px)}
+.zv-e{display:grid;gap:10px;padding:10px;border:2px solid var(--ink);border-radius:16px;background:#F1EFE7}
+.zv-e img{display:block;max-width:100%;max-height:430px;margin:0 auto;border:1px solid #8A887F;background:#fff}
+.zv-j{display:grid;gap:14px}
+.zv-oshi{padding:10px 14px;border-radius:12px;background:#FBF2D8;font-weight:700}
+.zv-kotae{padding:12px 16px;border:2px solid var(--ink);border-radius:16px;background:#EDF5EC}
+.zv-toi{padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#FBF2D8;font-weight:700}
+.zv .ir-modoru{padding:0}
+.zv .ir-saki{margin-top:0;padding:4px 20px}
+.zv ul.zv-ten{margin:0;padding:0 0 0 1.3em;list-style:disc}
+.zv .zv-ten li+li{margin-top:4px}
+.zv-shin{margin-top:4px}
+@media (max-width:719px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .zt-uchi{padding:6px 12px;gap:8px}
+ .zt-na{font-size:20px;flex:1;text-align:start}.zt-na small{display:none}
+ .zt-okuru{min-height:44px;padding:4px 13px;font-size:14px}
+ .zt-tab{position:fixed;left:0;right:0;bottom:0;z-index:50;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink)}
+ .zt-tab button{flex:1 1 0}
+ .zt-tab button[aria-current=page]{background:#B4E8F4}
+ .zv{padding:12px 12px 24px}
+ .zv-kago,.zv-kago--5{grid-template-columns:1fr 1fr;gap:10px}
+ .zv-6{grid-template-columns:1fr 1fr;gap:10px}.zv-6>*{min-height:158px}.zv-6 svg{width:64px;height:64px}
+ .zv-6 b{font-size:17px}.zv-6 span{font-size:14px}
+ .zv-l,.zv-l--3,.zv-s{grid-template-columns:minmax(0,1fr)}
+ .zv-kiku{gap:10px}.zv-kiku a{flex-direction:column;gap:4px;font-size:16px;min-height:112px}
+ .zv-chip--yoko{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:3px 12px;max-width:100vw}.zv-chip--yoko button{flex:none}
+}
+
+/* LINEで出た話（頭に zh- を付ける） */
+.zv.zh{padding-top:12px;padding-bottom:4px}
+.zh .zv-ue{margin-bottom:8px;gap:8px 10px}.zh .zv-ue h2{flex:1}
+.zh-hoka,.zv a.zh-line{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 15px/1.2 var(--f-maru);cursor:pointer}
+.zh-line{background:#EDF5EC!important}.zh-line svg{width:28px;height:28px}
+.zh-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;padding-inline-start:10px}
+.zh-f{position:relative;display:flex;flex-direction:column;gap:2px;min-height:76px;padding:9px 14px;border:2px solid var(--ink);border-radius:16px;background:#EDF5EC;color:var(--ink);text-align:start;font:400 16px/1.65 var(--f-hon);cursor:pointer}
+.zh-f::before{content:"";position:absolute;left:-8px;top:18px;width:12px;height:12px;background:inherit;border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(45deg) skew(12deg,12deg)}
+.zh-f time{font:400 14px/1.3 var(--f-hon);color:#4A4944}
+.zh-f b{font:900 16px/1.4 var(--f-maru)}
+.zh-f:hover b,.zh-f:hover i{text-decoration:underline;text-underline-offset:3px}
+.zh-f--o{grid-column:span 2;grid-row:span 2}
+.zh-f--o i{margin-top:auto;align-self:flex-end;font:900 15px/1.4 var(--f-maru);text-decoration:underline;text-underline-offset:3px}
+.zh-sa{padding:10px 14px;border-radius:12px;background:#EDF5EC;font-size:15px}
+.zv .zh-hanasu{gap:8px}.zh-hanasu svg{width:30px;height:30px}
+@media (max-width:719px){.zh-l{grid-template-columns:minmax(0,1fr)}.zh-f--o{grid-column:auto;grid-row:auto}.zh-f{min-height:64px}.zh-hoka,.zv a.zh-line{padding:2px 12px;font-size:14px}.zh-line svg{display:none}}
+.zt-h{margin:0;font:inherit;display:flex}
+@media (max-width:719px){.zt-h{flex:1;min-width:0}}
+[hidden].zv{display:none}
+/* 長い文の読みやすさ（2026-12-28・ミトリと同じ角ゴシック） */
+.zv-j>p,.zv-j .zv-kotae p,.zv-ten{font-size:17px;line-height:1.85;letter-spacing:0}
+.zv-ten{font-weight:700}
+.zv-j>.zh-sa{font-size:15px;line-height:1.7}
+.zh-f--o span{font-size:16px;line-height:1.8}

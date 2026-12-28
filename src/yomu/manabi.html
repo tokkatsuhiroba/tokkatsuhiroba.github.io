@@ -44,7 +44,7 @@
   --f-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
   --f-te:"Klee One","BIZ UDPMincho","Hiragino Mincho ProN",serif;
   --f-en:"Jost","BIZ UDPGothic",sans-serif;
-  --f-hon:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  --f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic",system-ui,sans-serif;
 
   --uchi:960px;                     
 
@@ -157,6 +157,22 @@
 @media (max-width:1099px){.obi-l a{gap:5px;padding-inline:9px}.obi-e{width:18px;height:18px}}
 @media (max-width:719px){.obi-l .o--manabu{grid-column:auto}}
 @media (max-width:719px){.obi-l .o--monka a{gap:2px;padding-inline:1px;font-size:11.5px}.obi-l .o--monka .obi-e{width:15px;height:15px}}
+/* ほかのページの帯（ホームと同じ5つ・頭に z5- を付ける） */
+.z5{position:sticky;top:0;z-index:40;background:#B4E8F4;border-bottom:2px solid var(--ink)}
+.z5-l{display:flex;justify-content:center;gap:4px;max-width:560px;margin:0 auto;padding:5px 12px}
+.z5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:1 1 0;min-width:0;height:58px;box-sizing:border-box;border:2px solid transparent;border-radius:14px;color:var(--ink);font:900 14px/1.2 var(--f-maru);text-decoration:none;white-space:nowrap}
+.z5 svg{width:32px;height:32px;display:block}
+.z5 a:hover{text-decoration:underline;text-underline-offset:3px}
+.z5 a[aria-current]{background:#fff;border-color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.z5 a:focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+@media (max-width:719px){
+ .z5{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:50;background:#fff;border-bottom:0;border-top:2px solid var(--ink)}
+ .z5-l{gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .z5 a[aria-current]{background:#B4E8F4}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media print{.z5{display:none}}
+
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-hon); font-size: 16px; line-height: 1.7; }
 .obi, .obi * , .ms-wrap, .ms-wrap * { box-sizing: border-box; }
@@ -219,8 +235,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .mn-naka ul { margin: 8px 0 4px 1.2em; padding: 0; font-size: 15px; line-height: 1.8; }
 .mn-sagasu { font-size: 14px; color: var(--ink); background: var(--men-sora); border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; }
 .mn-nashi { color: var(--mute); }
-/* UD フォントで（2026-12-20 依頼）。帯の外はぜんぶ BIZ UDPゴシック */
-.ms-wrap, .ms-wrap * { font-family: "BIZ UDPGothic", var(--f-hon) !important; }
+/* 2026-12-28 依頼：ミトリと同じ角ゴシックに（前は BIZ UDPゴシック） */
+.ms-wrap, .ms-wrap * { font-family: var(--f-hon) !important; }
 .ms-title, .mn-h, .mn-dai, .mn-zu-dai { font-weight: 700; }
 .mn-kuwa { font-size: 16px; line-height: 1.9; margin: 10px 0 4px; }
 .mn-lb { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 12px; }
@@ -318,20 +334,42 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 <rect x="33" y="26" width="32" height="34" rx="3" fill="#FCFBF7"/>
 <path d="M49 30v4M38 36h22M42 38c3 9 8 15 16 18M56 38c-3 9-8 15-16 18" fill="none" stroke-width="3"/>
 <path d="M34 70h30M34 76h18" fill="none" stroke="#FCFBF7" stroke-width="3"/>
-</g></g></defs></svg><nav class="obi" aria-label="みんなの特活ひろば（仮）の中の、8 の行き先">
-  <div class="obi-uchi">
-    <ul class="obi-l">
-      <li class="o--okuru"><a class="obi-s p--okuru s--okuru" href="okuru.html#okuru"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-okuru"/></svg></span><span class="obi-ji" data-en="Send" data-ar="أرسل">送る</span></a></li>
-      <li class="o--bansho"><a class="obi-s p--bansho s--bansho" href="bansho.html#bansho"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-bansho"/></svg></span><span class="obi-ji" data-en="Practices" data-ar="الممارسات">実践集</span></a></li>
-      <li class="o--ima"><a class="obi-s p--atsumaru s--ima" href="atsumaru.html#ima"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-nittei"/></svg></span><span class="obi-ji" data-en="Societies" data-ar="الجمعيات">研究会</span></a></li>
-      <li class="o--komari"><a class="obi-s p--komari s--komari" href="komari.html#komari"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-komari"/></svg></span><span class="obi-ji" data-en="Questions" data-ar="الأسئلة">お悩み</span></a></li>
-      <li class="o--manabu"><a class="obi-s p--manabu s--manabu" href="manabu.html#manabu"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-hajime"/></svg></span><span class="obi-ji" data-en="Tools" data-ar="أدوات">グッズ</span></a></li>
-      <li class="o--about"><a class="obi-s p--shiru s--about" href="shiru.html#about"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-about"/></svg></span><span class="obi-ji" data-en="About Tokkatsu" data-ar="عن توكاتسو">特活とは</span></a></li>
-      <li class="o--news"><a class="obi-s p--news s--news" href="news.html#news"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-news"/></svg></span><span class="obi-ji" data-en="News" data-ar="الأخبار">ニュース</span></a></li>
-      <li class="o--monka"><a class="obi-s p--shiru s--monka" href="shiru.html#monka"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-monka"/></svg></span><span class="obi-ji" data-en="MEXT documents" data-ar="وثائق وزارة التعليم">文科省資料</span></a></li>
-    </ul>
-  </div>
-</nav>
+</g></g></defs></svg><nav class="z5" aria-label="ページ"><div class="z5-l"><a href="index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 66 18 86M70 66l8 20" fill="none" stroke-width="4"/>
+<rect x="10" y="14" width="76" height="52" rx="3" fill="#1F5C3F"/>
+<path d="M20 30h34M20 40h44M20 50h26" fill="none" stroke="#FCFBF7" stroke-width="3.4"/>
+<path d="M58 46l7 8 13-18" fill="none" stroke="#E8C547" stroke-width="5"/>
+<rect x="8" y="64" width="80" height="8" rx="3" fill="#E8C547"/>
+</g></svg><span data-en="Help" data-ar="مساعدة">困った</span></a><a href="index.html#v=dogu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m20 47-3-28 25-3 4 31z" fill="#FCFBF7"/>
+<path d="m24 27 12-1m-11 9 12-1" fill="none" stroke-width="2.4"/>
+<path d="m65 47 9-31 8 3-9 31z" fill="#E8C547"/>
+<path d="m74 16 6-6 2 9z" fill="#FCFBF7"/>
+<rect x="12" y="40" width="72" height="44" rx="4" fill="#D2552A"/>
+<path d="M36 40V29a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v11h-8v-7h-8v7z" fill="#A9E1F5"/>
+<path d="M16 40h64a4 4 0 0 1 4 4v13H12V44a4 4 0 0 1 4-4z" fill="#E8C547"/>
+<rect x="42" y="51" width="12" height="15" rx="2" fill="#FCFBF7"/>
+</g></svg><span data-en="Tools" data-ar="أدوات">道具</span></a><a href="index.html#v=jissen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 48 50)"><rect x="18" y="22" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<g transform="rotate(7 48 50)"><rect x="20" y="20" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<rect x="20" y="28" width="56" height="48" rx="4" fill="#FCFBF7"/>
+<rect x="26" y="34" width="44" height="26" rx="2" fill="#A9E1F5"/>
+<path d="M26 60 40 44l10 10 10-12 10 18z" fill="#1F5C3F" stroke-width="2.2"/>
+<circle cx="62" cy="39" r="4" fill="#E8C547" stroke-width="2.2"/>
+<path d="M28 67h30M28 72h20" fill="none" stroke-width="2.6"/>
+</g></svg><span data-en="Practices" data-ar="تجارب">実践</span></a><a href="index.html#v=soudan"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14h56a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H52L30 88l5-22H20a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#FCFBF7"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke-width="10"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke="#D2552A" stroke-width="5.6"/>
+<circle cx="48" cy="57" r="4.6" fill="#1C1C1A" stroke="none"/>
+<circle cx="48" cy="57" r="2.4" fill="#D2552A" stroke="none"/>
+</g></svg><span data-en="Ask" data-ar="استشارة">相談</span></a><a href="index.html#v=manabu" aria-current="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 43v25q24 18 48 0V43z" fill="#3A6EA5"/>
+<path d="m8 34 40-21 40 21-40 21z" fill="#A9E1F5"/>
+<path d="m48 34 32 9v25" fill="none" stroke="#1C1C1A" stroke-width="3"/>
+<path d="m80 66-5 16h10z" fill="#E8C547"/>
+<circle cx="80" cy="65" r="3" fill="#E8C547"/>
+</g></svg><span data-en="Learn" data-ar="تعلّم">学ぶ</span></a></div></nav>
 <div class="ms-wrap">
   <h1 class="ms-title">みんなの学び</h1>
   <p class="ms-sub">オープンチャット「みんなの特活ひろば（仮）」で先生たちが教えあったことを、内容ごとに整理しました。名前・学校名は出していません。（<span id="mn-kikan"></span>）</p>

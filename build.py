@@ -8408,6 +8408,19 @@ def tsunagi_naosu(html, ima_file, doko, tsune):
     return out
 
 
+def atarashii_home(html, goods, jissen, komari, kotae, kiji, ken):
+    """新しいホーム（2026-12-28・src/iriguchi/）。困りごとから入る形に差しかえる。
+       ★うまく組めない日は、止めずに前のホームのまま公開する（知らせは出す）。
+         先生が送った実践や相談が、ホームのせいで出なくなるのを防ぐため。"""
+    sys.path.insert(0, os.path.join(SRC, 'iriguchi'))
+    try:
+        import iriguchi
+        return iriguchi.tsukuru(html, sys.modules[__name__], goods, jissen, komari, kotae, kiji, ken)
+    except Exception as e:
+        print('::warning::新しいホームを組めませんでした。前のホームで公開します … %s: %s' % (type(e).__name__, e))
+        return html
+
+
 def build_shin():
     _GOUKEI.clear()
     buhin, hyo = load_buhin()
@@ -8570,6 +8583,13 @@ def build_shin():
                        None if f == HOME else ko_e_naka(f, buhin, kyara)),
             p, '</body>', '</html>',
         ]) + '\n'
+        if f == HOME:
+            mae = html
+            html = atarashii_home(html, goods, jissen, komari, kotae, kiji, ken)
+            atarashii = html is not mae       # 前のホームに戻った日は、帯も前の8つのまま
+        elif atarashii:
+            import iriguchi
+            html = iriguchi.obi5(html, sys.modules[__name__], f)
         kenmon_comment(html, f)
         ngword_check(html, '公開用/' + f)
         pages[f] = html
@@ -8886,6 +8906,8 @@ def sitemap_kaku(pages):
         #   Pages に出していないので、名ざす理由がありません。
         + ''.join('Disallow: /%s\n' % f
                   for f in DASANAI if f in pages)
+        # ホームで見せる写真の置き場。bansho.html と同じく、画像検索には載せません
+        + 'Disallow: /e/\n'
         + '\nSitemap: %ssitemap.xml\n' % SITE_URL)
     print('  検索　　　　… %d枚を sitemap.xml に。管理画面は そもそも公開しません。'
           % len(dasu))
