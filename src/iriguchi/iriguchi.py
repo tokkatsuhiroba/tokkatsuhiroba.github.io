@@ -39,13 +39,17 @@ def ico(k, B):
     raise ValueError('アイコンがありません ' + k)
 
 
-def obi5(html, B, f):
+# 答申のページは、下から原文が出るので、ボタンは上に置いたまま動かさない
+UGOKANAI = ':root{--f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic",system-ui,sans-serif}.z5{position:static;border-top:0;border-bottom:2px solid var(--ink)}.z5 *{box-sizing:border-box}@media (max-width:719px){body{padding-bottom:0}.z5-l{padding-bottom:4px}}'
+
+
+def obi5(html, B, f, ugokanai=False):
     """ほかのページの帯（8つ）を、ホームと同じ5つにする。行き先はホームの中のその入口。"""
     i = html.index('<nav class="obi"'); j = html.index('</nav>', i) + 6
     nav = '<nav class="z5" aria-label="ページ"><div class="z5-l">%s</div></nav>' % ''.join(
-        '<a href="index.html%s"%s>%s%s</a>' % ('' if k == 'gakkyu' else '#v=' + k, ' aria-current="true"' if IMA.get(f) == k else '', ico(s, B), ji(n)) for k, s, n in TAB)
+        '<a href="index.html%s"%s>%s%s</a>' % ('' if k == 'gakkyu' else '#v=' + k, ' aria-current="true"' if IMA.get(f, 'manabu' if ugokanai else '') == k else '', ico(s, B), ji(n)) for k, s, n in TAB)
     html = html[:i] + nav + html[j:]
-    return html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + '</style></head>', 1)
+    return html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + (UGOKANAI if ugokanai else '') + '</style></head>', 1)
 
 
 def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):

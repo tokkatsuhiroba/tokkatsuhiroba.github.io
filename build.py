@@ -8843,7 +8843,7 @@ def main_shin(check_only):
     kanri_kaku(pages[KANRI_F])
     sitemap_kaku(dict((f, h) for f, h in pages.items() if f != KANRI_F))
     pdfjs_utsusu()
-    yomu_utsusu()
+    yomu_utsusu('zt-tab' in pages[HOME])
     ogp_utsusu()
     icon_utsusu()
     print('')
@@ -9026,7 +9026,8 @@ PDFJS = os.path.join(SRC, 'pdfjs')   # PDFを、送る人のブラウザの中�
 YOMU = os.path.join(SRC, 'yomu')
 
 
-def yomu_utsusu():
+def yomu_utsusu(obi5=False):
+    """obi5＝ホームが新しい形の日は、前の8つの帯が残るページ（答申）も5つにして写す。"""
     import shutil
     if not os.path.isdir(YOMU):
         return
@@ -9038,7 +9039,14 @@ def yomu_utsusu():
             if not os.path.exists(os.path.join(GOODS_OKI, g)):
                 raise Tomeru('src/yomu/%s が読む src/downloads/%s がありません'
                              % (os.path.basename(f), g))
-        shutil.copyfile(f, os.path.join(ROOT, '公開用', os.path.basename(f)))
+        na = os.path.basename(f)
+        saki = os.path.join(ROOT, '公開用', na)
+        if obi5 and '<nav class="obi"' in s:
+            import iriguchi
+            io.open(saki, 'w', encoding='utf-8', newline='\n').write(
+                iriguchi.obi5(s, sys.modules[__name__], na, ugokanai=True))
+        else:
+            shutil.copyfile(f, saki)
         n += 1
     print('  読みもの　… %d枚を 公開用/ に写しました' % n)
 
