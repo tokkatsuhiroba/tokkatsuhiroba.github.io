@@ -8750,6 +8750,10 @@ def main_tobira(check_only):
 
 
 def main_shin(check_only):
+    # みんなの学びは別の道具で組み立てる。忘れると、足した話がページに出ない（2026-12-29 の実際）
+    if not check_only:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manabi.py')], check=True)
     try:
         pages, hyo, kiji, jissen, komari, tobashita_k = build_shin()
         warn = []
