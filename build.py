@@ -7699,14 +7699,9 @@ KOTOBA = {
     'いま困っていることを、そのまま書いてください。':
         ('Write what you are stuck on, just as it is.',
          'اكتب ما يصعب عليك الآن، كما هو.'),
-    '送られてきたものを、そのまま並べています。<br> 答えが見つかったものは、'
-    '<a href="manabu.html#manabu">学ぶ</a>の入口で<strong>押せる札</strong>になります。':
-        ('Shown just as they were sent.<br> Once an answer is found, it becomes a '
-         '<strong>card you can tap</strong> at the entrance to '
-         '<a href="manabu.html#manabu">How to start</a>.',
-         'معروضة كما وردت تمامًا.<br> وإذا وُجد الجواب، صارت '
-         '<strong>بطاقة قابلة للضغط</strong> عند مدخل '
-         '<a href="manabu.html#manabu">كيف تبدأ</a>.'),
+    '送られてきたものを、そのまま並べています。<br> 答えが届いたものは、その下に出ます。':
+        ('Shown just as they were sent.<br> Answers appear right below each one.',
+         'معروضة كما وردت تمامًا.<br> وتظهر الإجابات أسفل كل سؤال.'),
     'あなたの困りごとも <a href="#kiku">ちょっと聞きたい</a> から送れます。<br> '
     '<strong>答えが早いのはLINEのほう</strong>です。505人が読んでいます。':
         ('You can send your own question from <a href="#kiku">A quick question</a>.<br> '

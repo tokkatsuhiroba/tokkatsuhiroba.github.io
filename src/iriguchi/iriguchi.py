@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """新しいホーム（2026-12-28）。build.py が組んだホームの「頭の絵〜足もとの手前」を、
-   困りごとから入る形（困った／道具／実践／相談／学ぶ）に差しかえる。
+   困りごとから入る形（お悩み／道具／実践／資料）に差しかえる。
    ・困りごとと LINEの話のつなぎ方は nayami.py（足すのはここだけ）。
    ・中身は build.py が検問を通したものだけを受けとる。ここで src を読み直さない（みんなの学びだけ manabi.json）。
    ・届いた物が消えたり増えたりしても止めない：行き先の無い困りごとは、とばして知らせる。
@@ -11,7 +11,7 @@ sys.path.insert(0, K)
 from nayami import BAMEN, HANASHI
 esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 YAKU = {  # 決まった言葉の訳（英語, アラビア語）。先生から届いた文と、LINEの話は日本語のまま
- 'お悩み': ('Help', 'مساعدة'), '道具': ('Tools', 'أدوات'), '実践': ('Practices', 'تجارب'), '相談': ('Ask', 'استشارة'), '学ぶ': ('Learn', 'تعلّم'),
+ 'お悩み': ('Help', 'مساعدة'), '道具': ('Tools', 'أدوات'), '実践': ('Practices', 'تجارب'), '相談': ('Ask', 'استشارة'), '資料': ('Library', 'مراجع'),
  '実践を送る': ('Share yours', 'أرسل تجربتك'), '何で困っていますか？': ('What do you need help with?', 'بمَ تحتاج إلى مساعدة؟'),
  '学級会': ('Class', 'الصف'), '委員会': ('Committee', 'اللجان'), 'クラブ': ('Club', 'النوادي'), '縦割り': ('Mixed-age', 'مختلط'),
  'はじめる': ('Start', 'البداية'), '議題': ('Topics', 'المواضيع'), '司会・計画': ('Planning', 'التخطيط'), '話合い': ('Discussion', 'النقاش'), '振り返り': ('Reflection', 'التأمل'), 'みんなで': ('Together', 'معًا'),
@@ -27,8 +27,8 @@ def ji(t):
     return '<span data-en="%s" data-ar="%s">%s</span>' % (esc(y[0]), esc(y[1]), esc(t)) if y else '<span>%s</span>' % esc(t)
 
 
-TAB = (('gakkyu', 'komari', 'お悩み'), ('dogu', 'dogu', '道具'), ('jissen', 'bansho', '実践'), ('manabu', 'manabu', '学ぶ'))
-IMA = {'manabu.html': 'dogu', 'bansho.html': 'jissen', 'okuru.html': 'jissen', 'komari.html': 'gakkyu', 'shiru.html': 'manabu', 'news.html': 'manabu', 'atsumaru.html': 'manabu'}
+TAB = (('gakkyu', 'komari', 'お悩み'), ('dogu', 'dogu', '道具'), ('jissen', 'bansho', '実践'), ('manabu', 'monka', '資料'))
+IMA = {'manabu.html': 'dogu', 'bansho.html': 'jissen', 'okuru.html': 'jissen', 'komari.html': 'gakkyu', 'shiru.html': 'manabu', 'news.html': 'manabu', 'atsumaru.html': 'manabu', 'manabi.html': 'gakkyu'}
 
 
 def ico(k, B):
@@ -58,7 +58,7 @@ UGOKANAI = ':root{--f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans
 
 
 def obi5(html, B, f, ugokanai=False):
-    """ほかのページの帯（8つ）を、ホームと同じ5つにする。行き先はホームの中のその入口。"""
+    """ほかのページの帯（8つ）を、ホームと同じ4つにする。行き先はホームの中のその入口。"""
     mae = '<nav class="obi"' in html      # 無ければ、もう新しい帯が入っているページ（みんなの学び・しらべ）。中身だけ入れかえる
     i = html.index('<nav class="obi"' if mae else '<nav class="z5"'); j = html.index('</nav>', i) + 6
     nav = '<nav class="z5" aria-label="ページ"><div class="z5-l">%s</div></nav>' % ''.join(
@@ -156,7 +156,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     for r in saga: r['g'] = G(r['t'] + r['k'])
     D = {'b': b, 'ba': ba, 'saga': saga, 'kiku': '#v=soudan/'}
 
-    # ── 学ぶ ──
+    # ── 資料（中の名前は manabu のまま。みんなの学びは、お悩みから開く） ──
     bun = ['学級会・話し合い']
     for m in M:
         if m['bunrui'] not in bun: bun.append(m['bunrui'])
@@ -173,9 +173,9 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
        ('答申を図解と原文で読む', '特別活動の章・特活の歩みも', 'toshin-an.html'),
        ('ほかの教科の答申', '11の教科', 'toshin-an-kyouka.html'),
        ('文科省の資料', '学習指導要領・解説など', 'shiru.html#monka')) if os.path.exists(os.path.join(B.YOMU, h)) or h.startswith('shiru')]}}
-    manabu = [{'id': 'manabi', 'i': 'hirameki', 't': 'みんなの学び', 's': '先生たちの話を図で', 'iro': '#FBF2D8'}, {'i': 'kai', 't': '特活しらべ', 's': '全国の先生の声', 'iro': '#EAF5FA', 'h': 'shirabe.html'},
-     {'i': 'hajime', 't': '特活とは', 's': 'はじめて学ぶ人に', 'iro': '#EDF5EC', 'h': 'shiru.html#about'}, {'id': 'monka', 'i': 'monka', 't': '文科省資料', 's': '答申・学習指導要領', 'iro': '#EDF5EC'},
+    manabu = [{'i': 'kai', 't': '特活しらべ', 's': '全国の先生の声', 'iro': '#EAF5FA', 'h': 'shirabe.html'}, {'i': 'hajime', 't': '特活とは', 's': 'はじめて学ぶ人に', 'iro': '#EDF5EC', 'h': 'shiru.html#about'}, {'id': 'monka', 'i': 'monka', 't': '文科省資料', 's': '答申・学習指導要領', 'iro': '#EDF5EC'},
      {'id': 'news', 'i': 'news', 't': 'ニュース', 's': '特活のいま', 'iro': '#F7E3D9'}, {'id': 'kenkyu', 'i': 'nittei', 't': '研究会', 's': '日程と各地の会', 'iro': '#FBF2D8'}]
+    manabu.sort(key=lambda r: ('文科省資料', 'ニュース', '研究会', '特活しらべ', '特活とは').index(r['t']))
     chip = lambda l, jun: ['すべて'] + [x for x in jun if any(r['g'] == x for r in l)] + sorted({r['g'] for r in l} - set(jun))
     line = B.LINKS['LINE_OC']
     Z = {'hana': hana, 'dogu': dogu, 'jissen': ji_l, 'soudan': soudan, 'manabi': manabi, 'bun': bun, 'manabu': manabu, 'list': lists, 'kiku': 'komari.html#kiku', 'line': line,

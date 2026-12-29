@@ -143,3 +143,6 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
 .zh-3>*{display:grid;place-items:center;min-height:48px;padding:4px 6px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)!important;font:900 15px/1.25 var(--f-maru);text-align:center;cursor:pointer}
 .zh-3>:first-child{background:var(--ink);color:#fff!important}.zh-3>:nth-child(2){background:#EDF5EC}
 @media (max-width:719px){.zh-3{gap:7px}.zh-3>*{font-size:14px;padding:4px 2px}}
+/* 資料は5つ：上2つを大きく、下に3つ（スマホは文科省資料だけ横いっぱい） */
+.zv-6{grid-template-columns:repeat(6,minmax(0,1fr))}.zv-6>*{grid-column:span 2}.zv-6>:nth-child(-n+2){grid-column:span 3}
+@media (max-width:719px){.zv-6{grid-template-columns:1fr 1fr}.zv-6>*,.zv-6>:nth-child(2){grid-column:auto}.zv-6>:first-child{grid-column:1/-1;min-height:130px}}
