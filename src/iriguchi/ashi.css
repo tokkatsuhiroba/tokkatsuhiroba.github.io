@@ -1,0 +1,13 @@
+/* 足もと（どのページも同じ。要るものだけを、スマホは2行・PC は1行に） */
+.foot{padding-block:10px}
+.foot .uchi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:1080px;margin:0 auto;padding-inline:12px}
+.foot .foot-botan,.foot .foot-shokai,.foot .foot-shokai-te,.foot .kirikae{display:contents}
+.foot p,.foot .kirikae-l{margin:0;padding:0;border:0}
+.foot .btn.btn--yoru{width:auto;flex:none;min-height:44px;margin:0;padding:4px 16px;border-width:2px;box-shadow:none;transform:none;font-size:15px;letter-spacing:0;white-space:nowrap}
+.foot .kirikae-l{display:flex;gap:6px;flex-wrap:nowrap}
+.foot .kirikae-b{min-width:44px;min-height:44px;padding:4px 11px;font-size:14px;letter-spacing:0}
+.foot .kanri{margin-inline-start:auto;font-size:14px;line-height:1.4;white-space:nowrap}
+.foot .kirikae-chu:not([hidden]),.foot .okuru-shirase:not(:empty){order:9;flex:0 0 100%;font-size:14px;line-height:1.5}
+.foot .okuru-shirase:empty{display:none}
+@media (max-width:719px){.foot .foot-shokai-b{flex:1}.foot .foot-shokai-b .btn{width:100%;justify-content:center}.foot .foot-botan .btn{padding-inline:14px}}
+@media (max-width:374px){.foot .uchi{gap:6px;padding-inline:8px}.foot .btn.btn--yoru,.foot .foot-botan .btn{padding-inline:7px;font-size:14px}.foot .kirikae-l{gap:4px}.foot .kirikae-b{padding-inline:5px}}

@@ -9,7 +9,7 @@ function atama(n,k,t,modoru){var d=el('div','ir-atama'),m=el('button','ir-modoru
  if(k)d.appendChild(document.querySelector('#ir-6 [data-k="'+k+'"] svg').cloneNode(true));var h=el('h2','',t);h.tabIndex=-1;h.style.outline='none';d.appendChild(h);n.appendChild(d);return h}
 function fo(h){var d=document.querySelector('#zt-dai h1');(d&&d.offsetHeight?d:h).focus({preventScroll:true})}
 function toi(t,f){var b=el('button','ir-q',t);b.type='button';b.onclick=f;return b}
-function dai(k,t){window.irDai=t?[t,k&&document.querySelector('#ir-6 [data-k="'+k+'"] svg'),modoru]:null;if(window.ztDai)window.ztDai()}
+function dai(k,t){window.irDai=t?[t,k&&document.querySelector('#ir-6 [data-k="'+k+'"] svg'),modoru,k&&D.b[k].na]:null;if(window.ztDai)window.ztDai()}
 function ie(){A.dataset.s='ie';dai();osu('');P.textContent='';P.appendChild(E);H()}
 function H(k,i){if(window.irHanashi)window.irHanashi(D.ba[ba],k,k&&i!=null?D.b[k].l[i].m:null,ba)}
 function l(k,f){A.dataset.s='ato';osu(k);var n=hako(k),h=atama(n,k,D.b[k].na,modoru);dai(k,D.b[k].na);D.b[k].l.forEach(function(r,i){n.appendChild(toi(r.t,function(){iku({k:k,i:i})}))});H(k);if(f)fo(h)}

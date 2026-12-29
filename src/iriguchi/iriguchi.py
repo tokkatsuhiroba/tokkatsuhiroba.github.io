@@ -40,6 +40,19 @@ def ico(k, B):
     raise ValueError('アイコンがありません ' + k)
 
 
+def ashi(html):
+    """足もとを、LINE・リンクをコピー・言葉・管理者だけにする（2026-12-29 依頼「情報を厳選して1、2行に」）。"""
+    if '<footer class="foot"' not in html:
+        return html
+    i = html.index('<footer class="foot"'); j = html.index('</footer>', i); f = html[i:j]
+    a, b = f.find('<div class="foot-rei">'), f.find('<div class="foot-botan">')
+    if not 0 < a < b:
+        print('::warning::足もとの形が変わったので、前のまま出します'); return html
+    f = f[:a] + f[b:]
+    f = re.sub(r'<canvas class="foot-qr".*?</canvas>|<p class="foot-shokai-yo".*?</p>|<span class="btn-ya">.*?</span>', '', f, flags=re.S)
+    return (html[:i] + f + html[j:]).replace('</head>', '<style>' + io.open(os.path.join(K, 'ashi.css'), encoding='utf-8').read() + '</style></head>', 1)
+
+
 # 答申のページは、下から原文が出るので、ボタンは上に置いたまま動かさない
 UGOKANAI = ':root{--f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic",system-ui,sans-serif}.z5{position:static;border-top:0;border-bottom:2px solid var(--ink)}.z5 *{box-sizing:border-box}@media (max-width:719px){body{padding-bottom:0}.z5-l{padding-bottom:4px}}'
 

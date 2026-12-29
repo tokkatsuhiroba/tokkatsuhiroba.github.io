@@ -128,12 +128,13 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
 @media (max-width:719px){
  .zt-naka .zt-dai{display:flex;flex:1;min-width:0;align-items:center;gap:8px;min-height:52px}
  .zt-naka .zt .ue-migi,.zt-naka .zt-h,.zt-naka:not(.zt-oku) .zt-okuru{display:none}
- .zt-dai h1{flex:1;min-width:0;margin:0;font:900 27px/1.25 var(--f-maru);letter-spacing:0;text-align:start;outline:none;text-wrap:balance;word-break:auto-phrase}
+ .zt-dai h1{flex:1;min-width:0;margin:0;font:900 27px/1.25 var(--f-maru);letter-spacing:0;text-align:start;outline:none;white-space:nowrap;overflow:hidden}
  .zt-dai svg{width:44px;height:44px;flex:none}
  .zt-dai .ir-modoru{flex:none}
- .zt-nagai .zt{position:static}.zt-nagai .zt-dai h1{font-size:21px;line-height:1.4}.zt-nagai .zt-dai svg{display:none}
- .zt-oku .zt-dai h1{font-size:21px}.zt-oku .zt-dai svg{width:36px;height:36px}
+ .zt-oku .zt-dai svg{width:36px;height:36px}
  .zt-naka .ir-atama,.zt-naka #zv>.zv-ue:first-child>h1,.zt-naka #zv>.zv-ue:first-child>.ir-modoru{display:none}
  .zt-naka #zv>.zv-ue:first-child:not(:has(.zv-chip)){display:none}
  .ir-app[data-s=ato] .ir-p{min-height:0}
+ .zt-naka.zt-nagai .ir-atama,.zt-naka.zt-nagai #zv>.zv-ue:first-child:not(:has(.zv-chip)){display:flex}.zt-nagai .ir-atama>:not(h2){display:none}
+ .zt-naka.zt-nagai #zv>.zv-ue:first-child>h1{display:block;word-break:auto-phrase}
 }

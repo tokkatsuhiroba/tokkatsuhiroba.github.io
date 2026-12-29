@@ -48,9 +48,14 @@ var ima={t:'gakkyu'};
 /* スマホ：何かを押したら、上の帯をサイトの名前から、いま見ているものの名前に入れかえる */
 window.ztDai=function(){var d=$('zt-dai'),r=ima.t==='gakkyu'?window.irDai:null;d.textContent='';
  if(ima.t!=='gakkyu'){var h=V.querySelector('h1'),m=V.querySelector('.ir-modoru'),b=ima.v?0:document.querySelector('.zt-tab [data-t="'+ima.t+'"] svg');if(h)r=[h.textContent,b,m&&m.onclick]}
- document.body.classList.toggle('zt-naka',!!r);document.body.classList.toggle('zt-nagai',!!r&&r[0].length>18);document.body.classList.toggle('zt-oku',ima.t==='jissen'&&!ima.v);if(!r)return;
- if(r[2]){var k=osu('ir-modoru',r[2]);k.setAttribute('aria-label','もどる');d.appendChild(k)}if(r[1]){var s=r[1].cloneNode(true);s.removeAttribute('role');d.appendChild(s)}
- var t=el('h1','',r[0]);t.tabIndex=-1;d.appendChild(t)};
+ document.body.classList.toggle('zt-naka',!!r);document.body.classList.remove('zt-nagai');document.body.classList.toggle('zt-oku',ima.t==='jissen'&&!ima.v);if(!r)return;
+ if(r[2]){var k=osu('ir-modoru',r[2]);k.setAttribute('aria-label','もどる');d.appendChild(k)}var s=r[1]&&r[1].cloneNode(true);if(s){s.removeAttribute('role');d.appendChild(s)}
+ var t=el('h1','',r[0]);t.tabIndex=-1;d.appendChild(t);
+ /* 題は必ず1行。字を小さくして収め、18px でも入らない長い題は、帯には種類の名前を出して、題は中に大きく出す */
+ function hairu(m){for(var z=27;z>=m;z--){t.style.fontSize=z+'px';if(t.scrollWidth<=t.clientWidth)return 1}}
+ if(!d.offsetHeight||hairu(20))return;if(s)s.remove();if(hairu(18))return;
+ document.body.classList.add('zt-nagai');t.textContent=ima.t==='gakkyu'?r[3]:ima.t==='manabu'?(/^n-/.test(ima.v)?'ニュース':'みんなの学び'):{dogu:'道具',jissen:'実践',soudan:'相談'}[ima.t];hairu(18)};
+addEventListener('resize',function(){window.ztDai()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){window.ztDai()});
 function kaku(){var g=ima.t==='gakkyu';G.hidden=!g;V.hidden=g;T.forEach(function(b){if(b.dataset.t===ima.t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  V.textContent='';if(!g)W[ima.t](ima.v).forEach(function(x){V.appendChild(x)});window.ztDai()}
 function iku(s){s.z=1;history.pushState(s,'',s.t==='gakkyu'?location.pathname+location.search:'#v='+s.t+(s.v?'/'+s.v:''));ima=s;kaku();if(s.t==='gakkyu')window.irIe();scrollTo({top:0,behavior:'instant'})}
