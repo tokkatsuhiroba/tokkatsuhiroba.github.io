@@ -1,5 +1,5 @@
 (function(){
-var D=__DATA__,$=function(i){return document.getElementById(i)},A=$('ir-app'),P=$('ir-p'),S=$('ir-si'),E=$('ir-e'),B=[].slice.call(document.querySelectorAll('#ir-6 button'));
+var D=__DATA__,$=function(i){return document.getElementById(i)},A=$('ir-app'),P=$('ir-p'),E=$('ir-e'),B=[].slice.call(document.querySelectorAll('#ir-6 button'));
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var X=[].slice.call(document.querySelectorAll('#ir-ba button')),ba=0;
 function era(n){ba=n;X.forEach(function(x,i){x.setAttribute('aria-pressed',i===n)});B.forEach(function(b){b.hidden=+b.dataset.b!==n});$('ir-hoka').hidden=D.ba[n].length>5;$('ir-hoka').style.gridColumn=D.ba[n].length===4?'span 2':''}
@@ -24,22 +24,17 @@ function ko(k,i){A.dataset.s='ato';osu(k);var L=D.b[k].l,r=L[i],n=hako(k),h=atam
  if(r.q){var q=el('div','ir-nayami');q.appendChild(el('b','','お悩み'));q.appendChild(el('p','',r.q));n.appendChild(q)}
  var y=el('div','ir-kotae');if(r.q||r.m!=null)y.appendChild(el('b','',r.q?'先生たちの答え':'LINEで出た話'));
  r.d.forEach(function(d){var g=el('div');(window.irDan?window.irDan(d):[d]).forEach(function(x){g.appendChild(el('p','',x))});y.appendChild(g)});n.appendChild(y);
+ if(r.f){n.appendChild(window.irDl(r.f)).style.marginBottom='12px'}
  if(r.e){var m=el('div','ir-mihon'),g=el('img');g.src=r.e;g.alt=r.alt;m.appendChild(g);n.appendChild(m)}
  if(r.z){var w=el('div','ir-zu');w.appendChild(el('b','ir-zu-na','図で見ると'));w.appendChild(zu(r.z));n.appendChild(w)}
- var a=el('a','ir-saki',r.s);a.href=r.h;n.appendChild(a);H(k,i);fo(h)}
+ if(!r.f){var a=el('a','ir-saki',r.s);a.href=r.h;n.appendChild(a)}H(k,i);fo(h)}
 function kaku(s,f){if(!s)ie();else if(!s.k){era(s.ba);ie()}else if(s.i==null)l(s.k,f);else ko(s.k,s.i);if(innerWidth<720&&s&&s.k)scrollTo({top:0,behavior:'instant'})}
-var st=[];window.irZu=zu;window.irIe=function(){st=[];S.value="";ie()};
-function iku(s){st.push(s);S.value='';try{history.pushState({ir:st.length},'')}catch(e){}kaku(s,true)}
-function modoru(){if(!st.length){S.value='';ie();return}if(history.state&&history.state.ir)history.back();else{st.pop();kaku(st[st.length-1],true)}}
+var st=[];window.irZu=zu;
+/* 保存のボタン（押したらその場で保存。src/hiroba.html の a.gt-b[data-na] のしくみを使う） */
+window.irDl=function(f){var d=el('div','zv-dl');f.forEach(function(x){var a=el('a','ir-saki gt-b',x[0]+'を保存');a.href=x[1];a.setAttribute('download',x[2]);a.dataset.na=x[2];d.appendChild(a)});return d};window.irIe=function(){st=[];ie()};
+function iku(s){st.push(s);try{history.pushState({ir:st.length},'')}catch(e){}kaku(s,true)}
+function modoru(){if(!st.length){ie();return}if(history.state&&history.state.ir)history.back();else{st.pop();kaku(st[st.length-1],true)}}
 window.addEventListener('popstate',function(e){var n=e.state&&e.state.ir||0;st=st.slice(0,n);kaku(st[st.length-1],true)});
 B.forEach(function(b){b.onclick=function(){var k=b.dataset.k;iku({k:k,i:0})}});
-X.forEach(function(x,i){x.onclick=function(){if(A.dataset.s==='ato')iku({ba:i});else{S.value='';era(i);ie()}}});
-function nor(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
-var N=[];Object.keys(D.b).forEach(function(k){D.b[k].l.forEach(function(r,i){N.push({t:r.t,n:nor(r.t),m:nor(r.kw+' '+D.b[k].na),g:9,f:function(){iku({k:k,i:i})}})})});
-D.saga.forEach(function(r){N.push({t:r.t,n:nor(r.t),m:nor(r.k),g:r.g,f:function(){window.mieru(r.h)}})});
-S.addEventListener('input',function(){var q=nor(S.value).split(/\s+/).filter(Boolean);if(!q.length){ie();return}A.dataset.s='saga';osu('');
- var L=N.map(function(r){var p=0;for(var i=0;i<q.length;i++){if(r.n.indexOf(q[i])>=0)p+=20;else if(r.m.indexOf(q[i])>=0)p+=6;else return null}return[p+r.g,r]}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).slice(0,5);
- var n=hako('');n.style.setProperty('--ir-iro','#fff');
- if(L.length)L.forEach(function(x){n.appendChild(toi(x[1].t,x[1].f))});else{n.appendChild(el('p','ir-kiku','見つかりませんでした'));var a=el('a','ir-saki','ほかの先生に聞く');a.href=D.kiku;a.style.marginTop='0';n.appendChild(a)}});
-$('ir-s').addEventListener('submit',function(e){e.preventDefault();S.blur()});
+X.forEach(function(x,i){x.onclick=function(){if(A.dataset.s==='ato')iku({ba:i});else{era(i);ie()}}});
 })();

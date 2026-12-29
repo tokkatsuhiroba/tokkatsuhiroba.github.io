@@ -99,7 +99,8 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     for k, g in sorted(goods.items(), key=lambda x: (x[1]['okurareta'], int(x[1].get('order') or 999))):
         mi = os.path.join(B.GOODS_MIHON, '%s.webp' % (g.get('mihon') or k))
         dogu.append({'id': k, 't': g['title'], 'g': BUN.get(k.replace('yoshii-', ''), 'そのほか'), 's': nen(g['nen']), 'd': g['desc'],
-                     'e': [e(mi, 'g-' + k)] if os.path.exists(mi) else [], 'h': 'manabu.html#goods-' + k})
+                     'e': [e(mi, 'g-' + k)] if os.path.exists(mi) else [], 'h': 'manabu.html#goods-' + k,
+                     'f': [[na, u, g['title'] + os.path.splitext(u)[1]] for _, na, u in g.get('file', ())]})
     BA = {'学級活動(1)': '学級会', '児童会活動': '児童会', 'クラブ活動': 'クラブ'}
     ji_l = []
     for j in sorted(jissen, key=lambda j: j['todoita'], reverse=True):
@@ -107,7 +108,8 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
         es = sorted(f for f in os.listdir(d) if f.endswith('.webp')) if os.path.isdir(d) else []
         ji_l.append({'id': j['slug'], 't': j['title'], 'g': g, 's': g + '・' + nen(j['grade'].split('・')), 'o': j.get('oshi') or None,
                      'd': '\n'.join(x for x in (j['lead'], j['rest']) if x), 'e': [e(os.path.join(d, f), 'b-%s-%s' % (j['slug'], f[:-5])) for f in es],
-                     'h': 'bansho.html#b-' + j['slug'] if es else 'bansho.html'})
+                     'h': 'bansho.html#b-' + j['slug'] if es else 'bansho.html',
+                     'l': [[m, v] for m, k, v in j.get('shiryo_list', []) if k == 'soto']})
     soudan = []
     for m in sorted(komari, key=lambda m: str(m['d']), reverse=True):
         ko = []
@@ -124,13 +126,13 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
             x, z = x if isinstance(x, tuple) else (x, None)
             if x not in ban: return None
             m = M[ban[x]]
-            return {'t': q, 'q': m['toi'], 'd': [m['matome']], 'm': ban[x], 'z': z or m['zu'], 's': 'くわしく', 'h': '#v=manabu/%d' % ban[x], 'kw': m['dai'] + m['toi'] + m['matome']}
+            return {'t': q, 'q': m['toi'], 'd': [m['matome']], 'm': ban[x], 'z': z or m['zu'], 's': 'くわしく', 'h': '#v=manabu/%d' % ban[x]}
         if shu == '道具':
             r = aru_d.get(x)
-            return r and r['e'] and {'t': q, 'd': [r['d']], 'e': r['e'][0], 'alt': r['t'] + 'の見本', 's': 'ダウンロードへ', 'h': '#v=dogu/' + x, 'kw': r['t'] + r['d']}
+            return r and r['e'] and {'t': q, 'd': [r['d']], 'e': r['e'][0], 'alt': r['t'] + 'の見本', 'f': r['f'], 's': '道具を見る', 'h': '#v=dogu/' + x}
         x, z = x; r = aru_s.get(x)
         if not r or not r['k']: return None
-        o = {'t': q, 'q': r['d'], 'd': [a['d'] for a in r['k']], 's': 'お悩みのページを見る', 'h': '#v=soudan/' + x, 'kw': ''}
+        o = {'t': q, 'q': r['d'], 'd': [a['d'] for a in r['k']], 's': 'お悩みのページを見る', 'h': '#v=soudan/' + x}
         if isinstance(z, dict): o['z'] = z
         else:
             g = [a['e'] for a in r['k'] if a['e']]
@@ -148,13 +150,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
             if r: b[k] = {'na': t, 'iro': iro, 'l': r}; ks.append(k)
         ba.append(ks)
     hana = {k: [ban[d] for d in l if d in ban] for k, l in HANASHI.items() if k in b}
-    tsuka = {r.get('m') for g in b.values() for r in g['l']}; tsuka_d = {r['h'] for g in b.values() for r in g['l']}
-    G = lambda t: 4 * bool(re.search('学級会|議題|司会|話合い|計画委員', t))
-    saga = [{'t': m['dai'], 'k': m['toi'] + m['bunrui'] + m['matome'], 'h': '#v=manabu/%d' % i} for i, m in enumerate(M) if i not in tsuka]
-    saga += [{'t': j['t'], 'k': j['s'], 'h': '#v=jissen/' + j['id']} for j in ji_l]
-    saga += [{'t': g['t'], 'k': g['d'], 'h': '#v=dogu/' + g['id']} for g in dogu if '#v=dogu/' + g['id'] not in tsuka_d]
-    for r in saga: r['g'] = G(r['t'] + r['k'])
-    D = {'b': b, 'ba': ba, 'saga': saga, 'kiku': '#v=soudan/'}
+    D = {'b': b, 'ba': ba}
 
     # ── 資料（中の名前は manabu のまま。みんなの学びは、お悩みから開く） ──
     bun = ['学級会・話し合い']
@@ -167,24 +163,22 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     lists = {
      'news': {'t': 'ニュース', 'l': [{'hi': hi(n['d']), 't': n.get('home') or n['title'], 'id': 'n-' + n['_file'][:-3], 'd': hon(n), 's': n['source'], 'u': n['url'],
                'f': [list(x) for x in B.news_shiryo(n)]} for n in kiji]},
-     'kenkyu': {'t': '研究会', 'l': [{'hi': hi(k['d']), 't': k['ja'], 's': k['basho'], 'h': 'atsumaru.html#ima'} for k in ken]
+     'kenkyu': {'t': '研究会', 'l': [{'hi': hi(k['d']), 't': k['ja'], 's': k['basho'], 'id': 'k-%d' % n, 'd': k.get('naka') or '', 'b': k.get('venue') or k['basho'], 'm': k.get('moushikomi') or '', 'u': k.get('url') or '', 'c': 'atsumaru.html#ken-%d' % n} for n, k in enumerate(ken)]
                 + [{'t': '各地の研究会をさがす', 's': '日本地図から', 'h': 'atsumaru.html#kai'}]},
      'monka': {'t': '文科省資料', 'l': [{'t': t, 's': s, 'h': h} for t, s, h in (
        ('答申を図解と原文で読む', '特別活動の章・特活の歩みも', 'toshin-an.html'),
        ('ほかの教科の答申', '11の教科', 'toshin-an-kyouka.html'),
        ('文科省の資料', '学習指導要領・解説など', 'shiru.html#monka')) if os.path.exists(os.path.join(B.YOMU, h)) or h.startswith('shiru')]}}
-    manabu = [{'i': 'kai', 't': '特活しらべ', 's': '全国の先生の声', 'iro': '#EAF5FA', 'h': 'shirabe.html'}, {'i': 'hajime', 't': '特活とは', 's': 'はじめて学ぶ人に', 'iro': '#EDF5EC', 'h': 'shiru.html#about'}, {'id': 'monka', 'i': 'monka', 't': '文科省資料', 's': '答申・学習指導要領', 'iro': '#EDF5EC'},
-     {'id': 'news', 'i': 'news', 't': 'ニュース', 's': '特活のいま', 'iro': '#F7E3D9'}, {'id': 'kenkyu', 'i': 'nittei', 't': '研究会', 's': '日程と各地の会', 'iro': '#FBF2D8'}]
-    manabu.sort(key=lambda r: ('文科省資料', 'ニュース', '研究会', '特活しらべ', '特活とは').index(r['t']))
+    manabu = [{'i': 'kai', 't': '特活しらべ', 's': '全国の先生の声', 'h': 'shirabe.html'}, {'i': 'hajime', 't': '特活とは', 's': 'はじめての人に', 'h': 'shiru.html#about'}]
     chip = lambda l, jun: ['すべて'] + [x for x in jun if any(r['g'] == x for r in l)] + sorted({r['g'] for r in l} - set(jun))
     line = B.LINKS['LINE_OC']
     Z = {'hana': hana, 'dogu': dogu, 'jissen': ji_l, 'soudan': soudan, 'manabi': manabi, 'bun': bun, 'manabu': manabu, 'list': lists, 'kiku': 'komari.html#kiku', 'line': line,
          'chip': {'dogu': chip(dogu, ['議題', '司会・計画', '話合い・振り返り']), 'jissen': chip(ji_l, ['学級会', '学級活動(2)', '学級活動(3)', '児童会', 'クラブ', '学校行事'])},
-         'ico': {k: ico(k) for k in {r['i'] for r in manabu} | {'komari', 'hanashi', 'bansho'}}}
+         'ico': {k: ico(k) for k in {r['i'] for r in manabu} | {'komari', 'hanashi', 'bansho', 'monka', 'news', 'nittei'}}}
 
     # ── 差しかえ ──
     i = html.index('<header class="hero"'); f = html.index('<footer class="foot"')
-    ue = '''<header class="zt" id="ue"><div class="zt-uchi"><div class="ue-migi"></div><h1 class="zt-h"><button type="button" class="zt-na" id="zt-na">みんなの特活ひろば<small>（仮）</small></button></h1><div class="zt-dai" id="zt-dai"></div>
+    ue = '''<header class="zt" id="ue"><div class="zt-uchi"><h1 class="zt-h"><button type="button" class="zt-na" id="zt-na">みんなの特活ひろば<small>（仮）</small></button></h1><div class="zt-dai" id="zt-dai"></div>
 <nav class="zt-tab" aria-label="ページ">%s</nav><a class="zt-okuru" href="okuru.html#okuru">%s</a></div></header>''' % (
      ''.join('<button type="button" data-t="%s">%s%s</button>' % (k, ico(s), ji(n)) for k, s, n in TAB), ji('実践を送る'))
     # 最新情報（開いてすぐ見える大きな枠。PC は3件・スマホは2件。困りごとを押すと、ここが答えに変わる）
@@ -192,15 +186,14 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     sn = [r for r, n in zip(lists['news']['l'], kiji) if n.get('machiuke') != 'false'][:3]
     sin = '<div class="zn-ue">%s<h2>%s</h2><a href="#v=manabu/news">%s</a></div>%s' % (ico('news'), ji('最新情報'), ji('ぜんぶ見る'), ''.join(
         '<a class="zn-a" href="#v=manabu/%s"><time>%s</time><b>%s</b></a>' % (n['id'], n['hi'], esc(n['t'])) for n in sn))
-    iri = '''<section class="ir"><div class="ir-uchi"><div class="ir-app" id="ir-app" data-s="ie"><div class="ir-hida"><p class="ir-toi">%s</p><div class="ir-ba" id="ir-ba" role="group" aria-label="活動をえらぶ">%s</div><div class="ir-6" id="ir-6">%s</div>
-<form class="ir-s" id="ir-s" role="search"><label for="ir-si">特活のことをさがす</label><input id="ir-si" type="search" autocomplete="off" enterkeyhint="search" placeholder="ことばでさがす"></form></div>
+    iri = '''<section class="ir"><div class="ir-uchi"><div class="ir-app" id="ir-app" data-s="ie"><div class="ir-hida"><p class="ir-toi">%s</p><div class="ir-ba" id="ir-ba" role="group" aria-label="活動をえらぶ">%s</div><div class="ir-6" id="ir-6">%s</div></div>
 <div class="ir-p" id="ir-p"><div class="ir-e" id="ir-e">%s</div></div></div></div></section>''' % (ji('何で困っていますか？'),
      ''.join('<button type="button" aria-pressed="%s">%s</button>' % ('false' if n else 'true', ji(na)) for n, (na, _) in enumerate(BAMEN)),
      ''.join('<button type="button" data-k="%s" data-b="%d"%s aria-pressed="false" style="background:%s">%s%s</button>' % (k, n, ' hidden' if n else '', b[k]['iro'], ico(k), ji(b[k]['na'])) for n, ks in enumerate(ba) for k in ks)
      + '<a class="ir-hoka" id="ir-hoka" hidden href="#v=soudan/">%s%s</a>' % (ico('komari'), ji('ほかのこと')), sin)
     shin = [('soudan/' + soudan[0]['id'], soudan[0]['t'], '相談')] if soudan else []
     shin += [('jissen/' + ji_l[0]['id'], ji_l[0]['t'], '実践')] if ji_l else []
-    shin += [('manabu/kenkyu', ken[0]['ja'], '次の研究会')] if ken else []
+    shin += [('manabu/k-0', ken[0]['ja'], '次の研究会')] if ken else []
     sh = '<div class="zv"><div class="zv-ue"><h2>%s</h2></div><div class="zv-l zv-l--3">%s</div></div>' % (ji('新しく届いたもの'), ''.join(
         '<a class="zv-g" href="#v=%s"><span>%s<small>%s</small></span></a>' % (v, esc(t), ji(s)) for v, t, s in shin))
     # 動かない端末と検索のために、行き先だけを字で置く

@@ -1439,85 +1439,9 @@
   e.addEventListener('scroll', kesu, {passive: true});
 })();
 
-/* ══ 字の大きさのつまみ（2026-09-23 依頼）══════════════════
-   「おいおい調整できるように」という話から、読む人が自分で
-   変えられるボタンを、画面の右下に置きます。
-
-   ★変わるのは **字だけ** です（CSSの --moji）。枠・余白・ボタンの
-     大きさは動きません。だから、大きくしても形がくずれません。
-   ★選んだものは、その端末の中だけに残ります（localStorage）。
-     外へは1バイトも出ません（原則2）。ほかの人には関わりません。
-   ★出すのは JavaScript が動くときだけ。動かない端末では、
-     押しても何も起きないボタンを置きません。
-   ★開いた瞬間に効かせるぶんは head に入れてあります。ここは入れ物と
-     押したときの動きだけです。                                    */
-(function(){
-  'use strict';
-  var KAGI = 'tokkatsu-moji';
-  var DAN = [
-    ['chiisai', '小'], ['futsuu', '中'], ['ookii', '大'], ['totemo', '特大']
-  ];
-  var ima = 'futsuu';
-  try{
-    var y = localStorage.getItem(KAGI);
-    if(y && /^(chiisai|futsuu|ookii|totemo)$/.test(y)) ima = y;
-  }catch(e){}
-
-  /* 置き場所は「LINEの案内の右」だけです（2026-09-23 依頼）。
-     その入れ物が無いページ（ホーム以外）には、つまみを作りません。
-     ★でも、選んだ大きさは そちらのページにも効いています。
-       head で data-moji を入れているためです。 */
-  var oya = document.querySelector('.ue-migi');
-  if(!oya) return;
-
-  var waku = document.createElement('div');
-  waku.className = 'moji';
-  var hiraku = document.createElement('button');
-  hiraku.type = 'button';
-  hiraku.className = 'moji-b';
-  hiraku.setAttribute('aria-expanded', 'false');
-  hiraku.innerHTML = '<span class="moji-a" aria-hidden="true">あ</span>'
-                   + '<span class="kakure">字の大きさを変える</span>';
-  var tana = document.createElement('div');
-  tana.className = 'moji-tana';
-  tana.hidden = true;
-  tana.setAttribute('role', 'group');
-  tana.setAttribute('aria-label', '字の大きさ');
-  tana.innerHTML = '<span class="moji-l">字の大きさ</span>'
-    + DAN.map(function(d){
-        return '<button type="button" class="moji-d" data-moji="' + d[0] + '">'
-             + d[1] + '</button>';
-      }).join('');
-  waku.appendChild(hiraku); waku.appendChild(tana);
-  oya.appendChild(waku);
-
-  function ireru(atai){
-    ima = atai;
-    document.documentElement.setAttribute('data-moji', atai);
-    try{ localStorage.setItem(KAGI, atai); }catch(e){}
-    [].slice.call(tana.querySelectorAll('.moji-d')).forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-moji') === atai ? 'true' : 'false');
-    });
-  }
-  function akeru(on){
-    tana.hidden = !on;
-    hiraku.setAttribute('aria-expanded', on ? 'true' : 'false');
-  }
-  ireru(ima); akeru(false);
-
-  hiraku.addEventListener('click', function(){ akeru(tana.hidden); });
-  tana.addEventListener('click', function(ev){
-    var b = ev.target.closest('.moji-d'); if(!b) return;
-    ireru(b.getAttribute('data-moji'));
-  });
-  /* よそを押したら閉じます（つまみが出しっぱなしで、読むのを邪魔しない） */
-  document.addEventListener('click', function(ev){
-    if(!tana.hidden && !waku.contains(ev.target)) akeru(false);
-  });
-  document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape' && !tana.hidden){ akeru(false); hiraku.focus(); }
-  });
-})();
+/* 字の大きさのボタンは 2026-12-29 に外しました（依頼「なるべく多くの人がシンプルに」）。
+   端末の「拡大」はそのまま使えます。前に選んだ人の控えは消して、ふつうの大きさにもどします。 */
+try{ localStorage.removeItem('tokkatsu-moji'); }catch(e){}
 
 (function(){
   'use strict';
