@@ -68,6 +68,8 @@ addEventListener('load', function(){ setTimeout(function(){
   document.querySelectorAll('.bfuda-naka--tojita').forEach(function(n){
     n.classList.remove('bfuda-naka--tojita');
   });
+  // 題だけに閉じたカード（chiisai.js）も、ひらいてから測ります（2026-12-29）
+  document.querySelectorAll('.cs-k').forEach(function(n){ n.classList.add('cs-ake'); });
   document.body.offsetWidth;
   function mado(e){
     // e より上（body の手前まで）に、中身を切る／送る入れ物があるか

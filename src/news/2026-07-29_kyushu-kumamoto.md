@@ -5,7 +5,7 @@ url: https://zentokkatsu.com/2026/07/29/%e7%ac%ac50%e5%9b%9e%e3%80%80%e4%b9%9d%e
 rank: 3
 share: true
 title: 第50回 九州地区小学校特別活動研究大会（熊本）は、7月28日の地震のため中止に
-home: 九州地区大会（熊本・8月）は地震のため中止
+home: 九州大会（熊本）は地震のため中止
 annai1: annai-20260803-kyushu
 annai1_na: 一次案内・中止前
 ---

@@ -5,7 +5,7 @@ url: https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/toushin/1420275_00019.h
 rank: 5
 share: true
 title: 次期学習指導要領の答申が正式に出た（中教審第266号）。特別活動の章は、12月7日の案とほぼ同じ
-home: 次の学習指導要領の答申が正式に出た。特活は案とほぼ同じ
+home: 答申が正式に。特活は案とほぼ同じ
 shiryo1: toshin-an.html
 shiryo1_na: 図解と原文で読む
 shiryo2: toshin-an-kyouka.html

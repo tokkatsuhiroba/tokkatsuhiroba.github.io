@@ -5,7 +5,7 @@ url: https://www.tokushima-ec.ed.jp/
 rank: 3
 share: true
 title: 徳島「ＯＵＲ徳島特活いきいき事業」の第2期研究会が10月19日に。講話は杉田洋 先生
-home: 徳島の特活いきいき事業 第2期研究会（10/19・鳴門）。講話は杉田洋 先生
+home: 徳島の特活研究会（10/19・鳴門）
 annai1: annai-20261019-tokushima
 annai1_na: 実施要項
 ---

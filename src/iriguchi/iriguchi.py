@@ -57,6 +57,15 @@ def ashi(html):
 UGOKANAI = ':root{--f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic",system-ui,sans-serif}.z5{position:static;border-top:0;border-bottom:2px solid var(--ink)}.z5 *{box-sizing:border-box}@media (max-width:719px){body{padding-bottom:0}.z5-l{padding-bottom:4px}}'
 
 
+def chiisai(html, js=True):
+    """スマホの字・ボタンを小さくし、長いカードを題だけにする（2026-12-29 依頼「画面数もスクロールも減らす」）。最後に当てる。"""
+    rd = lambda f: io.open(os.path.join(K, f), encoding='utf-8').read()
+    html = html.replace('</head>', '<style>' + rd('chiisai.css') + '</style></head>', 1)
+    if js:
+        a, z = html.rsplit('</body>', 1); html = a + '<script>' + rd('chiisai.js') + '</script></body>' + z
+    return html
+
+
 def obi5(html, B, f, ugokanai=False):
     """ほかのページの帯（8つ）を、ホームと同じ4つにする。行き先はホームの中のその入口。"""
     mae = '<nav class="obi"' in html      # 無ければ、もう新しい帯が入っているページ（みんなの学び・しらべ）。中身だけ入れかえる
@@ -64,9 +73,11 @@ def obi5(html, B, f, ugokanai=False):
     nav = '<nav class="z5" aria-label="ページ"><div class="z5-l">%s</div></nav>' % ''.join(
         '<a href="index.html%s"%s>%s%s</a>' % ('' if k == 'gakkyu' else '#v=' + k, ' aria-current="true"' if IMA.get(f, 'manabu' if ugokanai else '') == k else '', ico(s, B), ji(n)) for k, s, n in TAB)
     html = html[:i] + nav + html[j:]
+    if f == 'shiru.html':     # 節の名前を全部ならべた長い題を、短くする
+        html = re.sub(r'(<h1 class="ko-h")[^>]*>.*?</h1>', r'\1 data-en="About Tokkatsu" data-ar="ما هي الأنشطة الخاصة">特活とは</h1>', html, count=1, flags=re.S)
     if not mae:
-        return html
-    return html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + (UGOKANAI if ugokanai else '') + '</style></head>', 1)
+        return chiisai(html, False)
+    return chiisai(html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + (UGOKANAI if ugokanai else '') + '</style></head>', 1), not ugokanai)
 
 
 def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
@@ -98,7 +109,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     dogu = []
     for k, g in sorted(goods.items(), key=lambda x: (x[1]['okurareta'], int(x[1].get('order') or 999))):
         mi = os.path.join(B.GOODS_MIHON, '%s.webp' % (g.get('mihon') or k))
-        dogu.append({'id': k, 't': g['title'], 'g': BUN.get(k.replace('yoshii-', ''), 'そのほか'), 's': nen(g['nen']), 'd': g['desc'],
+        dogu.append({'id': k, 't': g['title'], 'g': BUN.get(k.replace('yoshii-', ''), 'そのほか'), 's': nen(g['nen']).replace('年〜', '〜') if g['nen'] else '', 'd': g['desc'],
                      'e': [e(mi, 'g-' + k)] if os.path.exists(mi) else [], 'h': 'manabu.html#goods-' + k,
                      'f': [[na, u, g['title'] + os.path.splitext(u)[1]] for _, na, u in g.get('file', ())]})
     BA = {'学級活動(1)': '学級会', '児童会活動': '児童会', 'クラブ活動': 'クラブ'}
@@ -116,7 +127,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
         for n, x in enumerate(kotae.get(m['slug'], [])):
             f = os.path.join(B.BANSHO, x.get('bansho') or '-', '01.webp')
             ko.append({'d': x['hon'], 'e': e(f, 'k-%s-%d' % (m['slug'], n)) if os.path.exists(f) else None})
-        soudan.append({'id': m['slug'], 't': m['title'], 's': '答えがあります' if ko else '答えを待っています', 'd': m['hon'], 'k': ko, 'h': 'komari.html#k-' + m['slug']})
+        soudan.append({'id': m['slug'], 't': m['title'], 's': '答えあり' if ko else '', 'd': m['hon'], 'k': ko, 'h': 'komari.html#k-' + m['slug']})
     aru_d = {r['id']: r for r in dogu}; aru_s = {r['id']: r for r in soudan}
 
     # ── 困りごと ──
@@ -195,7 +206,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     shin += [('jissen/' + ji_l[0]['id'], ji_l[0]['t'], '実践')] if ji_l else []
     shin += [('manabu/k-0', ken[0]['ja'], '次の研究会')] if ken else []
     sh = '<div class="zv"><div class="zv-ue"><h2>%s</h2></div><div class="zv-l zv-l--3">%s</div></div>' % (ji('新しく届いたもの'), ''.join(
-        '<a class="zv-g" href="#v=%s"><span>%s<small>%s</small></span></a>' % (v, esc(t), ji(s)) for v, t, s in shin))
+        '<a class="zv-g" href="#v=%s"><span><span class="zg">%s</span><small>%s</small></span></a>' % (v, esc(t), ji(s)) for v, t, s in shin))
     # 動かない端末と検索のために、行き先だけを字で置く
     nos = '<noscript><ul>%s</ul></noscript>' % ''.join('<li><a href="%s">%s</a></li>' % x for x in (
         ('manabu.html', '明日から使えるグッズ'), ('bansho.html', 'みんなの実践'), ('komari.html', 'お悩みBOX'), ('manabi.html', 'みんなの学び'),

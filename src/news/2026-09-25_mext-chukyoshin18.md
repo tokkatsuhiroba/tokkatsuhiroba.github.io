@@ -5,7 +5,7 @@ url: https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/101/siryo/mext_00057.ht
 rank: 5
 share: true
 title: 次期改訂の「審議まとめ（案）」が出た。特別活動は「民主主義の担い手を育てる基盤」に置きなおされた
-home: 「審議まとめ（案）」が出た。特活は民主主義の担い手を育てる基盤に
+home: 「審議まとめ（案）」が出た
 shiryo1: chukyoshin-20260925-kounai.pdf
 shiryo1_na: 校内向け（PDF・9ページ）
 shiryo2: chukyoshin-20260925-kuwashii.pdf

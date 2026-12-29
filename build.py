@@ -8583,11 +8583,11 @@ def build_shin():
             html = atarashii_home(html, goods, jissen, komari, kotae, kiji, ken)
             if html is not mae:
                 import iriguchi
-                html, mae = iriguchi.ashi(html), None
+                html, mae = iriguchi.chiisai(iriguchi.ashi(html), False), None
             atarashii = html is not mae       # 前のホームに戻った日は、帯も前の8つのまま
         elif atarashii:
             import iriguchi
-            html = iriguchi.ashi(iriguchi.obi5(html, sys.modules[__name__], f))
+            html = iriguchi.obi5(iriguchi.ashi(html), sys.modules[__name__], f)
         kenmon_comment(html, f)
         ngword_check(html, '公開用/' + f)
         pages[f] = html

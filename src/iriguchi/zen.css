@@ -128,7 +128,7 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
 @media (max-width:719px){
  .zt-naka .zt-dai{display:flex;flex:1;min-width:0;align-items:center;gap:8px;min-height:52px}
  .zt-naka .zt .ue-migi,.zt-naka .zt-h,.zt-naka:not(.zt-oku) .zt-okuru{display:none}
- .zt-dai h1{flex:1;min-width:0;margin:0;font:900 27px/1.25 var(--f-maru);letter-spacing:0;text-align:start;outline:none;white-space:nowrap;overflow:hidden}
+ .zt-dai h1{flex:1;min-width:0;margin:0;font:900 21px/1.25 var(--f-maru);letter-spacing:0;text-align:start;outline:none;white-space:nowrap;overflow:hidden}
  .zt-dai svg{width:44px;height:44px;flex:none}
  .zt-dai .ir-modoru{flex:none}
  .zt-oku .zt-dai svg{width:36px;height:36px}
@@ -151,7 +151,7 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
 .zs .zv-g{width:100%;margin-top:8px;padding:8px 12px;gap:10px;font-size:15px}.zs .zv-g time{width:52px;font-size:15px}
 .zs-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.zs-2 .zv-g{background:#EAF5FA}.zs-2 svg{width:40px;height:40px;flex:none}
 /* 保存は、その場で */
-.zv-dl{display:flex;gap:10px}.zv-dl .ir-saki{flex:1;margin-top:12px;padding:4px 12px;font:900 17px/1.3 var(--f-maru);letter-spacing:0;box-shadow:none;text-align:center}
+.zv-dl{display:flex;flex-wrap:wrap;gap:0 10px}.zv-dl .ir-saki{flex:1 1 auto;white-space:nowrap;margin-top:12px;padding:4px 12px;font:900 17px/1.3 var(--f-maru);letter-spacing:0;box-shadow:none;text-align:center}
 .zv .ir-saki.zv-usu{background:#fff;color:var(--ink)!important}
 @media (max-width:719px){.zv-e+.zv-j{order:-1}}
 @media (max-width:719px){.zs{grid-template-columns:minmax(0,1fr)}.zs-2{gap:8px}.zs-2 .zv-g{padding:8px 10px;gap:8px}.zs-2 .zv-g::after{display:none}}

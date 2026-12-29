@@ -5,7 +5,7 @@ url: https://zentokkatsu.com/
 rank: 4
 share: true
 title: 全特活の宿泊研究会（12月26日・27日、熱海）の二次案内。オンライン参加もでき、締切は12月11日
-home: 全特活の宿泊研究会（12月・熱海）の二次案内。締切12月11日
+home: 冬の宿泊研究会（熱海）の二次案内
 annai1: annai-20261226-zentokkatsu-shukuhaku
 annai1_na: 二次案内
 ---

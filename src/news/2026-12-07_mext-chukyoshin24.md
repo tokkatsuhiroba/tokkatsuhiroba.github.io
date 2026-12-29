@@ -6,7 +6,7 @@ rank: 5
 share: true
 machiuke: false
 title: 次期学習指導要領の「答申（案）」が出た。特別活動は「民主主義の担い手を育てる基盤」のまま、学級活動の時数は今と同じ
-home: 「答申（案）」が出た。特活は民主主義の担い手を育てる基盤のまま
+home: 答申案が出た。特活は基盤のまま
 shiryo1: toshin-an.html
 shiryo1_na: 図解と原文で読む（キーワード35語）
 shiryo2: chukyoshin-20261207-toshin-an.pdf
