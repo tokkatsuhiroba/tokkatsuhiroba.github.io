@@ -18,6 +18,7 @@ YAKU = {  # 決まった言葉の訳（英語, アラビア語）。先生から
  '時間がない': ('No time', 'ضيق الوقت'), '代表委員会': ('Council', 'المجلس'), '先生だのみ': ('Teacher-led', 'اتكال'), '全校に広げる': ('Whole school', 'كل المدرسة'), '始める時期': ('When to start', 'موعد البدء'),
  '立ち上げ': ('Set up', 'التأسيس'), '選び方': ('Choosing', 'الاختيار'), '顧問': ('Advisers', 'المشرفون'), '回数': ('How often', 'عدد المرات'),
  'やらされ感': ('Motivation', 'الدافعية'), '班の組み方': ('Groups', 'المجموعات'), '計画': ('Planning', 'التخطيط'), '集会': ('Assembly', 'التجمع'), 'ほかのこと': ('Other', 'أمر آخر'),
+ '最新情報': ('Latest', 'الأحدث'), 'ぜんぶ見る': ('See all', 'عرض الكل'), '次の研究会': ('Next meeting', 'اللقاء القادم'),
  '新しく届いたもの': ('Just arrived', 'وصل حديثًا'), 'ニュース': ('News', 'أخبار')}
 
 
@@ -146,8 +147,10 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     manabi = [{'t': m['dai'], 'b': m['bunrui'], 'm': m['matome'], 'k': m['kuwashiku'], 'hi': m['hi'], 'sa': (m.get('sagasu') or {}).get('kotoba'), 'p': m['pointo'],
                'z': m['zu'] if (m.get('zu') or {}).get('kata') in ('nagare', 'kurabe', 'eda', 'wa') else None} for m in M]
     hi = lambda d: '%d/%d' % (d.month, d.day)
+    hon = lambda n: '\n\n'.join(x for x in (n.get('summary'), n.get('body')) if x)
     lists = {
-     'news': {'t': 'ニュース', 'l': [{'hi': hi(n['d']), 't': n.get('home') or n['title'], 'h': 'news.html'} for n in kiji]},
+     'news': {'t': 'ニュース', 'l': [{'hi': hi(n['d']), 't': n.get('home') or n['title'], 'id': 'n-' + n['_file'][:-3], 'd': hon(n), 's': n['source'], 'u': n['url'],
+               'f': [list(x) for x in B.news_shiryo(n)]} for n in kiji]},
      'kenkyu': {'t': '研究会', 'l': [{'hi': hi(k['d']), 't': k['ja'], 's': k['basho'], 'h': 'atsumaru.html#ima'} for k in ken]
                 + [{'t': '各地の研究会をさがす', 's': '日本地図から', 'h': 'atsumaru.html#kai'}]},
      'monka': {'t': '文科省資料', 'l': [{'t': t, 's': s, 'h': h} for t, s, h in (
@@ -165,21 +168,23 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
 
     # ── 差しかえ ──
     i = html.index('<header class="hero"'); f = html.index('<footer class="foot"')
-    H = html[i:html.index('</header>', i)]
-    svg = re.search(r'<svg viewBox="0 0 3200 1550".*</svg>', H, re.S)[0]
-    svg = re.sub(r'^<svg [^>]*>', '<svg viewBox="48 768 906 680" preserveAspectRatio="xMinYMin slice" role="img" aria-label="学級会をしている教室">', svg)
     ue = '''<header class="zt" id="ue"><div class="zt-uchi"><div class="ue-migi"></div><h1 class="zt-h"><button type="button" class="zt-na" id="zt-na">みんなの特活ひろば<small>（仮）</small></button></h1>
 <nav class="zt-tab" aria-label="ページ">%s</nav><a class="zt-okuru" href="okuru.html#okuru">%s</a></div></header>''' % (
      ''.join('<button type="button" data-t="%s">%s%s</button>' % (k, ico(s), ji(n)) for k, s, n in TAB), ji('実践を送る'))
+    # 最新情報（開いてすぐ見える大きな枠。PC は3件・スマホは2件。困りごとを押すと、ここが答えに変わる）
+    #   古くなった話は、ニュースの .md に machiuke: false と書くと、ここにだけ出ない
+    sn = [r for r, n in zip(lists['news']['l'], kiji) if n.get('machiuke') != 'false'][:3]
+    sin = '<div class="zn-ue">%s<h2>%s</h2><a href="#v=manabu/news">%s</a></div>%s' % (ico('news'), ji('最新情報'), ji('ぜんぶ見る'), ''.join(
+        '<a class="zn-a" href="#v=manabu/%s"><time>%s</time><b>%s</b></a>' % (n['id'], n['hi'], esc(n['t'])) for n in sn))
     iri = '''<section class="ir"><div class="ir-uchi"><div class="ir-app" id="ir-app" data-s="ie"><div class="ir-hida"><p class="ir-toi">%s</p><div class="ir-ba" id="ir-ba" role="group" aria-label="活動をえらぶ">%s</div><div class="ir-6" id="ir-6">%s</div>
 <form class="ir-s" id="ir-s" role="search"><label for="ir-si">特活のことをさがす</label><input id="ir-si" type="search" autocomplete="off" enterkeyhint="search" placeholder="ことばでさがす"></form></div>
 <div class="ir-p" id="ir-p"><div class="ir-e" id="ir-e">%s</div></div></div></div></section>''' % (ji('何で困っていますか？'),
      ''.join('<button type="button" aria-pressed="%s">%s</button>' % ('false' if n else 'true', ji(na)) for n, (na, _) in enumerate(BAMEN)),
      ''.join('<button type="button" data-k="%s" data-b="%d"%s aria-pressed="false" style="background:%s">%s%s</button>' % (k, n, ' hidden' if n else '', b[k]['iro'], ico(k), ji(b[k]['na'])) for n, ks in enumerate(ba) for k in ks)
-     + '<a class="ir-hoka" id="ir-hoka" hidden href="#v=soudan/">%s%s</a>' % (ico('komari'), ji('ほかのこと')), svg)
+     + '<a class="ir-hoka" id="ir-hoka" hidden href="#v=soudan/">%s%s</a>' % (ico('komari'), ji('ほかのこと')), sin)
     shin = [('soudan/' + soudan[0]['id'], soudan[0]['t'], '相談')] if soudan else []
     shin += [('jissen/' + ji_l[0]['id'], ji_l[0]['t'], '実践')] if ji_l else []
-    shin += [('manabu/news', lists['news']['l'][0]['t'], 'ニュース')] if kiji else []
+    shin += [('manabu/kenkyu', ken[0]['ja'], '次の研究会')] if ken else []
     sh = '<div class="zv"><div class="zv-ue"><h2>%s</h2></div><div class="zv-l zv-l--3">%s</div></div>' % (ji('新しく届いたもの'), ''.join(
         '<a class="zv-g" href="#v=%s"><span>%s<small>%s</small></span></a>' % (v, esc(t), ji(s)) for v, t, s in shin))
     # 動かない端末と検索のために、行き先だけを字で置く

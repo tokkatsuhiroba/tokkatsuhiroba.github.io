@@ -26,10 +26,13 @@ soudan:function(v){if(v){var r=sagasu(D.soudan,v),k=el('div','zv-j',el('p','zv-t
 manabu:function(v){if(!v){var k=el('div','zv-6');D.manabu.forEach(function(r){var x=r.h?soto('',r.h,ico(r.i),el('b','',r.t),el('span','',r.s)):osu('',ko('manabu',r.id),ico(r.i),el('b','',r.t),el('span','',r.s));x.style.background=r.iro;k.appendChild(x)});return[ue('じっくり学ぶ'),k]}
  var l=el('div','zv-l');
  if(v==='manabi'){D.manabi.forEach(function(m,i){if(m.b===era.manabi)l.appendChild(gyo(ko('manabu',String(i)),m.t))});return[modoru('みんなの学び'),el('div','zv-ue',chip(D.bun,era.manabi,function(n){era.manabi=n;kaku()},1)),l]}
- if(D.list[v]){D.list[v].l.forEach(function(r){l.appendChild(r.h?soto('zv-g',r.h,r.hi?el('time','',r.hi):null,el('span','',r.t,r.s?el('small','',r.s):null)):gyo(null,r.t,r.s,r.hi))});return[modoru(D.list[v].t),l]}
- var m=D.manabi[+v],s=el('div','zv-s'+(m.z?'':' zv-s--1')),j=el('div','zv-j'),u=el('ul','zv-ten');m.p.forEach(function(x){u.appendChild(el('li','',x))});if(m.p.length)j.appendChild(u);m.k.split(/(?<=。)(?![」』）])/).reduce(function(a,s){var n=a.length-1;if(n<0||a[n].length>85)a.push(s);else a[n]+=s;return a},[]).forEach(function(s){j.appendChild(el('p','zh-k',s))});if(m.sa)j.appendChild(el('p','zh-sa','LINEのトークで元の話をさがすとき\n'+hiduke(m.hi)+'・「'+m.sa+'」'));j.appendChild(line('ir-saki zh-hanasu'));
+ if(D.list[v]){D.list[v].l.forEach(function(r){l.appendChild(r.id?gyo(ko('manabu',r.id),r.t,r.s,r.hi):r.h?soto('zv-g',r.h,r.hi?el('time','',r.hi):null,el('span','',r.t,r.s?el('small','',r.s):null)):gyo(null,r.t,r.s,r.hi))});return[modoru(D.list[v].t),l]}
+ var n=sagasu(D.list.news.l,v);if(n){var o=el('div','zv-j',el('p','zn-hi',n.hi+'・'+n.s));dan(n.d).forEach(function(s){o.appendChild(el('p','zh-k',s))});n.f.forEach(function(x){o.appendChild(soto('ir-saki zn-f',x[1],x[0]))});o.appendChild(soto('ir-saki',n.u,'もとのページを見る'));return[modoru(n.t),el('div','zv-s zv-s--1',o)]}
+ if(!D.manabi[+v])return W.manabu('news');
+ var m=D.manabi[+v],s=el('div','zv-s'+(m.z?'':' zv-s--1')),j=el('div','zv-j'),u=el('ul','zv-ten');m.p.forEach(function(x){u.appendChild(el('li','',x))});if(m.p.length)j.appendChild(u);dan(m.k).forEach(function(s){j.appendChild(el('p','zh-k',s))});if(m.sa)j.appendChild(el('p','zh-sa','LINEのトークで元の話をさがすとき\n'+hiduke(m.hi)+'・「'+m.sa+'」'));j.appendChild(line('ir-saki zh-hanasu'));
  if(m.z){var z=window.irZu(m.z);z.style.setProperty('--ir-iro','#FBF2D8');s.appendChild(z)}s.appendChild(j);return[modoru(m.t),s]}
 };
+function dan(t){return [].concat.apply([],t.split(/\n\s*\n/).map(function(k){return k.split(/(?<=。)(?![」』）])/).reduce(function(a,s){var n=a.length-1;if(n<0||a[n].length>85)a.push(s);else a[n]+=s;return a},[])}))}
 function hiduke(h){var p=h.split('-');return +p[1]+'月'+ +p[2]+'日'}
 function line(c){return soto(c,D.line,ico('hanashi'),'LINEで話す')}
 /* 押したものに合わせて、LINEで出た話を下に出す（ks＝その活動のボタン・k＝押したボタン・m＝答えのもとの話） */
