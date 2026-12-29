@@ -123,3 +123,17 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
 @media (max-width:719px){.ir-e{height:auto}.zn-ue{padding:0 12px}.ir-e svg{width:30px;height:30px}.zn-ue h2{font-size:19px}
 .zn-a{display:block;align-content:center;flex:none;min-height:56px;padding:5px 32px 5px 12px;line-height:1.35}.zn-a time{font-size:14px;margin-inline-end:8px}.zn-a b{font-size:16px;line-height:1.35}.zn-a::after{inset-inline-end:13px}.zn-a~.zn-a~.zn-a{display:none}}
 @media (max-width:359px){.zt-na{font-size:15px}.zt-okuru{padding:4px 9px}}
+/* スマホで何かを押したあとの、上の帯（サイトの名前 → いま見ているものの名前） */
+.zt-dai{display:none}
+@media (max-width:719px){
+ .zt-naka .zt-dai{display:flex;flex:1;min-width:0;align-items:center;gap:8px;min-height:52px}
+ .zt-naka .zt .ue-migi,.zt-naka .zt-h,.zt-naka:not(.zt-oku) .zt-okuru{display:none}
+ .zt-dai h1{flex:1;min-width:0;margin:0;font:900 27px/1.25 var(--f-maru);letter-spacing:0;text-align:start;outline:none;text-wrap:balance;word-break:auto-phrase}
+ .zt-dai svg{width:44px;height:44px;flex:none}
+ .zt-dai .ir-modoru{flex:none}
+ .zt-nagai .zt{position:static}.zt-nagai .zt-dai h1{font-size:21px;line-height:1.4}.zt-nagai .zt-dai svg{display:none}
+ .zt-oku .zt-dai h1{font-size:21px}.zt-oku .zt-dai svg{width:36px;height:36px}
+ .zt-naka .ir-atama,.zt-naka #zv>.zv-ue:first-child>h1,.zt-naka #zv>.zv-ue:first-child>.ir-modoru{display:none}
+ .zt-naka #zv>.zv-ue:first-child:not(:has(.zv-chip)){display:none}
+ .ir-app[data-s=ato] .ir-p{min-height:0}
+}

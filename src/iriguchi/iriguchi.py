@@ -168,7 +168,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
 
     # ── 差しかえ ──
     i = html.index('<header class="hero"'); f = html.index('<footer class="foot"')
-    ue = '''<header class="zt" id="ue"><div class="zt-uchi"><div class="ue-migi"></div><h1 class="zt-h"><button type="button" class="zt-na" id="zt-na">みんなの特活ひろば<small>（仮）</small></button></h1>
+    ue = '''<header class="zt" id="ue"><div class="zt-uchi"><div class="ue-migi"></div><h1 class="zt-h"><button type="button" class="zt-na" id="zt-na">みんなの特活ひろば<small>（仮）</small></button></h1><div class="zt-dai" id="zt-dai"></div>
 <nav class="zt-tab" aria-label="ページ">%s</nav><a class="zt-okuru" href="okuru.html#okuru">%s</a></div></header>''' % (
      ''.join('<button type="button" data-t="%s">%s%s</button>' % (k, ico(s), ji(n)) for k, s, n in TAB), ji('実践を送る'))
     # 最新情報（開いてすぐ見える大きな枠。PC は3件・スマホは2件。困りごとを押すと、ここが答えに変わる）

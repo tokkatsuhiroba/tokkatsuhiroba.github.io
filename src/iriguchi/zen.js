@@ -45,8 +45,14 @@ window.irHanashi=function(ks,k,m,ba){var h=$('zh'),l=[];(k?[k]:ks).forEach(funct
  if(m!=null){var r=D.manabi[m];g.appendChild(osu('zh-f zh-f--o',ko('manabu',String(m)),el('time','',hiduke(r.hi)),el('span','',r.m),el('i','','くわしく')))}
  l.slice(0,m!=null?2:3).forEach(function(i){var r=D.manabi[i];g.appendChild(osu('zh-f',ko('manabu',String(i)),el('time','',hiduke(r.hi)),el('b','',r.t)))});h.appendChild(g)};
 var ima={t:'gakkyu'};
+/* スマホ：何かを押したら、上の帯をサイトの名前から、いま見ているものの名前に入れかえる */
+window.ztDai=function(){var d=$('zt-dai'),r=ima.t==='gakkyu'?window.irDai:null;d.textContent='';
+ if(ima.t!=='gakkyu'){var h=V.querySelector('h1'),m=V.querySelector('.ir-modoru'),b=ima.v?0:document.querySelector('.zt-tab [data-t="'+ima.t+'"] svg');if(h)r=[h.textContent,b,m&&m.onclick]}
+ document.body.classList.toggle('zt-naka',!!r);document.body.classList.toggle('zt-nagai',!!r&&r[0].length>18);document.body.classList.toggle('zt-oku',ima.t==='jissen'&&!ima.v);if(!r)return;
+ if(r[2]){var k=osu('ir-modoru',r[2]);k.setAttribute('aria-label','もどる');d.appendChild(k)}if(r[1]){var s=r[1].cloneNode(true);s.removeAttribute('role');d.appendChild(s)}
+ var t=el('h1','',r[0]);t.tabIndex=-1;d.appendChild(t)};
 function kaku(){var g=ima.t==='gakkyu';G.hidden=!g;V.hidden=g;T.forEach(function(b){if(b.dataset.t===ima.t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- V.textContent='';if(!g)W[ima.t](ima.v).forEach(function(x){V.appendChild(x)})}
+ V.textContent='';if(!g)W[ima.t](ima.v).forEach(function(x){V.appendChild(x)});window.ztDai()}
 function iku(s){s.z=1;history.pushState(s,'',s.t==='gakkyu'?location.pathname+location.search:'#v='+s.t+(s.v?'/'+s.v:''));ima=s;kaku();if(s.t==='gakkyu')window.irIe();scrollTo({top:0,behavior:'instant'})}
 window.mieru=function(h){var p=decodeURIComponent(h.slice(3)).split('/');iku({t:p[0],v:p[1]||undefined})};
 T.forEach(function(b){b.onclick=function(){iku({t:b.dataset.t})}});$('zt-na').onclick=function(){iku({t:'gakkyu'})};
