@@ -11,7 +11,7 @@ sys.path.insert(0, K)
 from nayami import BAMEN, HANASHI
 esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 YAKU = {  # 決まった言葉の訳（英語, アラビア語）。先生から届いた文と、LINEの話は日本語のまま
- '困った': ('Help', 'مساعدة'), '道具': ('Tools', 'أدوات'), '実践': ('Practices', 'تجارب'), '相談': ('Ask', 'استشارة'), '学ぶ': ('Learn', 'تعلّم'),
+ 'お悩み': ('Help', 'مساعدة'), '道具': ('Tools', 'أدوات'), '実践': ('Practices', 'تجارب'), '相談': ('Ask', 'استشارة'), '学ぶ': ('Learn', 'تعلّم'),
  '実践を送る': ('Share yours', 'أرسل تجربتك'), '何で困っていますか？': ('What do you need help with?', 'بمَ تحتاج إلى مساعدة؟'),
  '学級会': ('Class', 'الصف'), '委員会': ('Committee', 'اللجان'), 'クラブ': ('Club', 'النوادي'), '縦割り': ('Mixed-age', 'مختلط'),
  'はじめる': ('Start', 'البداية'), '議題': ('Topics', 'المواضيع'), '司会・計画': ('Planning', 'التخطيط'), '話合い': ('Discussion', 'النقاش'), '振り返り': ('Reflection', 'التأمل'), 'みんなで': ('Together', 'معًا'),
@@ -27,8 +27,8 @@ def ji(t):
     return '<span data-en="%s" data-ar="%s">%s</span>' % (esc(y[0]), esc(y[1]), esc(t)) if y else '<span>%s</span>' % esc(t)
 
 
-TAB = (('gakkyu', 'about', '困った'), ('dogu', 'dogu', '道具'), ('jissen', 'bansho', '実践'), ('soudan', 'komari', '相談'), ('manabu', 'manabu', '学ぶ'))
-IMA = {'manabu.html': 'dogu', 'bansho.html': 'jissen', 'okuru.html': 'jissen', 'komari.html': 'soudan', 'shiru.html': 'manabu', 'news.html': 'manabu', 'atsumaru.html': 'manabu'}
+TAB = (('gakkyu', 'komari', 'お悩み'), ('dogu', 'dogu', '道具'), ('jissen', 'bansho', '実践'), ('manabu', 'manabu', '学ぶ'))
+IMA = {'manabu.html': 'dogu', 'bansho.html': 'jissen', 'okuru.html': 'jissen', 'komari.html': 'gakkyu', 'shiru.html': 'manabu', 'news.html': 'manabu', 'atsumaru.html': 'manabu'}
 
 
 def ico(k, B):
@@ -59,10 +59,13 @@ UGOKANAI = ':root{--f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans
 
 def obi5(html, B, f, ugokanai=False):
     """ほかのページの帯（8つ）を、ホームと同じ5つにする。行き先はホームの中のその入口。"""
-    i = html.index('<nav class="obi"'); j = html.index('</nav>', i) + 6
+    mae = '<nav class="obi"' in html      # 無ければ、もう新しい帯が入っているページ（みんなの学び・しらべ）。中身だけ入れかえる
+    i = html.index('<nav class="obi"' if mae else '<nav class="z5"'); j = html.index('</nav>', i) + 6
     nav = '<nav class="z5" aria-label="ページ"><div class="z5-l">%s</div></nav>' % ''.join(
         '<a href="index.html%s"%s>%s%s</a>' % ('' if k == 'gakkyu' else '#v=' + k, ' aria-current="true"' if IMA.get(f, 'manabu' if ugokanai else '') == k else '', ico(s, B), ji(n)) for k, s, n in TAB)
     html = html[:i] + nav + html[j:]
+    if not mae:
+        return html
     return html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + (UGOKANAI if ugokanai else '') + '</style></head>', 1)
 
 
@@ -121,13 +124,13 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
             x, z = x if isinstance(x, tuple) else (x, None)
             if x not in ban: return None
             m = M[ban[x]]
-            return {'t': q, 'm': ban[x], 'z': z or m['zu'], 's': 'くわしく', 'h': '#v=manabu/%d' % ban[x], 'kw': m['dai'] + m['toi'] + m['matome']}
+            return {'t': q, 'q': m['toi'], 'd': [m['matome']], 'm': ban[x], 'z': z or m['zu'], 's': 'くわしく', 'h': '#v=manabu/%d' % ban[x], 'kw': m['dai'] + m['toi'] + m['matome']}
         if shu == '道具':
             r = aru_d.get(x)
-            return r and r['e'] and {'t': q, 'e': r['e'][0], 'alt': r['t'] + 'の見本', 's': 'ダウンロードへ', 'h': '#v=dogu/' + x, 'kw': r['t'] + r['d']}
+            return r and r['e'] and {'t': q, 'd': [r['d']], 'e': r['e'][0], 'alt': r['t'] + 'の見本', 's': 'ダウンロードへ', 'h': '#v=dogu/' + x, 'kw': r['t'] + r['d']}
         x, z = x; r = aru_s.get(x)
         if not r or not r['k']: return None
-        o = {'t': q, 's': 'みんなの答えを見る', 'h': '#v=soudan/' + x, 'kw': ''}
+        o = {'t': q, 'q': r['d'], 'd': [a['d'] for a in r['k']], 's': 'お悩みのページを見る', 'h': '#v=soudan/' + x, 'kw': ''}
         if isinstance(z, dict): o['z'] = z
         else:
             g = [a['e'] for a in r['k'] if a['e']]
@@ -157,7 +160,7 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
     bun = ['学級会・話し合い']
     for m in M:
         if m['bunrui'] not in bun: bun.append(m['bunrui'])
-    manabi = [{'t': m['dai'], 'b': m['bunrui'], 'm': m['matome'], 'k': m['kuwashiku'], 'hi': m['hi'], 'sa': (m.get('sagasu') or {}).get('kotoba'), 'p': m['pointo'],
+    manabi = [{'t': m['dai'], 'b': m['bunrui'], 'm': m['matome'], 'k': m['kuwashiku'], 'hi': m['hi'], 'sa': (m.get('sagasu') or {}).get('kotoba'), 'p': m['pointo'], 'q': m['toi'],
                'z': m['zu'] if (m.get('zu') or {}).get('kata') in ('nagare', 'kurabe', 'eda', 'wa') else None} for m in M]
     hi = lambda d: '%d/%d' % (d.month, d.day)
     hon = lambda n: '\n\n'.join(x for x in (n.get('summary'), n.get('body')) if x)

@@ -94,3 +94,26 @@
  .ir-mihon img{max-height:330px}
 }
 @media (prefers-reduced-motion:reduce){.ir-6 button:hover{transform:none}}
+
+/* 読む順：お悩み → 答えの文 → 補足の図（2026-12-29） */
+.ir-nayami{margin:0 0 14px;padding:10px 14px 12px;border:2px solid var(--ink);border-radius:16px;background:#FBF2D8;color:var(--ink)}
+.ir-nayami b,.ir-kotae>b,.ir-zu-na{display:block;margin-bottom:4px;font:900 15px/1.4 var(--f-maru)}
+.ir-nayami p,.ir-kotae p{margin:0!important;font:400 17px/1.8 var(--f-hon);letter-spacing:0;text-align:start}
+.ir-nayami p{font-weight:700;line-height:1.6}
+.ir-kotae{margin-bottom:14px}.ir-kotae p+p{margin-top:10px!important}
+.ir-kotae div+div{margin-top:12px;padding-top:12px;border-top:1px solid #C9C6BA}
+.ir-zu{padding:12px 0 2px;border-top:1px solid #C9C6BA}.ir-zu-na{margin-bottom:8px}
+/* 補足の図は小さめに。枝の図は1つずつ1行の札にして、字を途中で折らない */
+.ir-eda{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.ir-eda b{flex:0 0 auto;padding:6px 16px;font-size:15px}
+.ir-eda b::after{content:"";display:none}
+.ir-eda span{display:block;min-height:0;padding:7px 12px;font-size:15px;white-space:nowrap}
+.ir-eda span:last-child:nth-child(even){grid-column:auto}
+.ir-nagare li{min-height:42px;font-size:15px}.ir-nagare li::before{width:30px;height:30px;font-size:15px}.ir-nagare li+li::after{left:14px}
+.ir-naka>.ir-mihon{flex:none;margin:0 0 4px}
+@media (max-width:374px){.ir-eda span{white-space:normal}}
+/* 質問の切りかえ（押したらすぐ1つ目の答えが出る） */
+.ir-era{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ir-erab{min-height:44px;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 15px/1.3 var(--f-maru);text-align:start;cursor:pointer}
+.ir-erab[aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:719px){.ir-era{gap:7px 6px}.ir-erab{padding:4px 11px;font-size:14px}}

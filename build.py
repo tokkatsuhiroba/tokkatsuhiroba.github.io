@@ -9044,7 +9044,7 @@ def yomu_utsusu(obi5=False):
                              % (os.path.basename(f), g))
         na = os.path.basename(f)
         saki = os.path.join(ROOT, '公開用', na)
-        if obi5 and '<nav class="obi"' in s:
+        if obi5 and ('<nav class="obi"' in s or '<nav class="z5"' in s):
             import iriguchi
             io.open(saki, 'w', encoding='utf-8', newline='\n').write(
                 iriguchi.obi5(s, sys.modules[__name__], na, ugokanai=True))

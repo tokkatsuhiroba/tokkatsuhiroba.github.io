@@ -29,9 +29,10 @@ manabu:function(v){if(!v){var k=el('div','zv-6');D.manabu.forEach(function(r){va
  if(D.list[v]){D.list[v].l.forEach(function(r){l.appendChild(r.id?gyo(ko('manabu',r.id),r.t,r.s,r.hi):r.h?soto('zv-g',r.h,r.hi?el('time','',r.hi):null,el('span','',r.t,r.s?el('small','',r.s):null)):gyo(null,r.t,r.s,r.hi))});return[modoru(D.list[v].t),l]}
  var n=sagasu(D.list.news.l,v);if(n){var o=el('div','zv-j',el('p','zn-hi',n.hi+'・'+n.s));dan(n.d).forEach(function(s){o.appendChild(el('p','zh-k',s))});n.f.forEach(function(x){o.appendChild(soto('ir-saki zn-f',x[1],x[0]))});o.appendChild(soto('ir-saki',n.u,'もとのページを見る'));return[modoru(n.t),el('div','zv-s zv-s--1',o)]}
  if(!D.manabi[+v])return W.manabu('news');
- var m=D.manabi[+v],s=el('div','zv-s'+(m.z?'':' zv-s--1')),j=el('div','zv-j'),u=el('ul','zv-ten');m.p.forEach(function(x){u.appendChild(el('li','',x))});if(m.p.length)j.appendChild(u);dan(m.k).forEach(function(s){j.appendChild(el('p','zh-k',s))});if(m.sa)j.appendChild(el('p','zh-sa','LINEのトークで元の話をさがすとき\n'+hiduke(m.hi)+'・「'+m.sa+'」'));j.appendChild(line('ir-saki zh-hanasu'));
- if(m.z){var z=window.irZu(m.z);z.style.setProperty('--ir-iro','#FBF2D8');s.appendChild(z)}s.appendChild(j);return[modoru(m.t),s]}
+ var m=D.manabi[+v],s=el('div','zv-s'+(m.z?'':' zv-s--1')),j=el('div','zv-j'),u=el('ul','zv-ten');if(m.q)j.appendChild(el('div','ir-nayami',el('b','','お悩み'),el('p','',m.q)));m.p.forEach(function(x){u.appendChild(el('li','',x))});if(m.p.length)j.appendChild(u);dan(m.k).forEach(function(s){j.appendChild(el('p','zh-k',s))});if(m.sa)j.appendChild(el('p','zh-sa','LINEのトークで元の話をさがすとき\n'+hiduke(m.hi)+'・「'+m.sa+'」'));j.appendChild(line('ir-saki zh-hanasu'));
+ if(m.z){var z=window.irZu(m.z);z.style.setProperty('--ir-iro','#FBF2D8');s.appendChild(el('div','ir-zu',el('b','ir-zu-na','図で見ると'),z))}s.insertBefore(j,s.firstChild);return[modoru(m.t),s]}
 };
+window.irDan=dan;
 function dan(t){return [].concat.apply([],t.split(/\n\s*\n/).map(function(k){return k.split(/(?<=。)(?![」』）])/).reduce(function(a,s){var n=a.length-1;if(n<0||a[n].length>85)a.push(s);else a[n]+=s;return a},[])}))}
 function hiduke(h){var p=h.split('-');return +p[1]+'月'+ +p[2]+'日'}
 function line(c){return soto(c,D.line,ico('hanashi'),'LINEで話す')}
@@ -39,11 +40,11 @@ function line(c){return soto(c,D.line,ico('hanashi'),'LINEで話す')}
 var BU=['学級会・話し合い','児童会・委員会','クラブ活動','児童会・委員会'];
 window.irHanashi=function(ks,k,m,ba){var h=$('zh'),l=[];(k?[k]:ks).forEach(function(x){(D.hana[x]||[]).forEach(function(i){if(i!==m&&l.indexOf(i)<0)l.push(i)})});
  if(!k)l.sort(function(a,b){return D.manabi[b].hi<D.manabi[a].hi?-1:1});
- h.textContent='';var u=el('div','zv-ue',el('h2','','LINEで出た話'));
- u.appendChild(osu('zh-hoka',function(){era.manabi=BU[ba];iku({t:'manabu',v:'manabi'})},'ほかの話も見る'));u.appendChild(line('zh-line'));h.appendChild(u);
+ h.textContent='';var u=el('div','zv-ue',el('h2','',m!=null?'ほかにも出た話':'LINEで出た話'));
+ u.appendChild(osu('zh-hoka',function(){era.manabi=BU[ba];iku({t:'manabu',v:'manabi'})},'ほかの話も見る'));h.appendChild(u);
  var g=el('div','zh-l');
- if(m!=null){var r=D.manabi[m];g.appendChild(osu('zh-f zh-f--o',ko('manabu',String(m)),el('time','',hiduke(r.hi)),el('span','',r.m),el('i','','くわしく')))}
- l.slice(0,m!=null?2:3).forEach(function(i){var r=D.manabi[i];g.appendChild(osu('zh-f',ko('manabu',String(i)),el('time','',hiduke(r.hi)),el('b','',r.t)))});h.appendChild(g)};
+ l.slice(0,3).forEach(function(i){var r=D.manabi[i];g.appendChild(osu('zh-f',ko('manabu',String(i)),el('time','',hiduke(r.hi)),el('b','',r.t)))});h.appendChild(g);
+ h.appendChild(el('div','zh-3',soto('',D.kiku,'お悩みを書く'),soto('',D.line,'LINEで聞く'),osu('',ko('soudan'),'みんなのお悩み')))};
 var ima={t:'gakkyu'};
 /* スマホ：何かを押したら、上の帯をサイトの名前から、いま見ているものの名前に入れかえる */
 window.ztDai=function(){var d=$('zt-dai'),r=ima.t==='gakkyu'?window.irDai:null;d.textContent='';
@@ -56,8 +57,8 @@ window.ztDai=function(){var d=$('zt-dai'),r=ima.t==='gakkyu'?window.irDai:null;d
  if(!d.offsetHeight||hairu(20))return;if(s)s.remove();if(hairu(18))return;
  document.body.classList.add('zt-nagai');t.textContent=ima.t==='gakkyu'?r[3]:ima.t==='manabu'?(/^n-/.test(ima.v)?'ニュース':'みんなの学び'):{dogu:'道具',jissen:'実践',soudan:'相談'}[ima.t];hairu(18)};
 addEventListener('resize',function(){window.ztDai()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){window.ztDai()});
-function kaku(){var g=ima.t==='gakkyu';G.hidden=!g;V.hidden=g;T.forEach(function(b){if(b.dataset.t===ima.t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- V.textContent='';if(!g)W[ima.t](ima.v).forEach(function(x){V.appendChild(x)});window.ztDai()}
+function kaku(){var g=ima.t==='gakkyu';G.hidden=!g;V.hidden=g;T.forEach(function(b){if(b.dataset.t===(ima.t==='soudan'?'gakkyu':ima.t))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ V.textContent='';if(!g)(W[ima.t](ima.v)).forEach(function(x){V.appendChild(x)});window.ztDai()}
 function iku(s){s.z=1;history.pushState(s,'',s.t==='gakkyu'?location.pathname+location.search:'#v='+s.t+(s.v?'/'+s.v:''));ima=s;kaku();if(s.t==='gakkyu')window.irIe();scrollTo({top:0,behavior:'instant'})}
 window.mieru=function(h){var p=decodeURIComponent(h.slice(3)).split('/');iku({t:p[0],v:p[1]||undefined})};
 T.forEach(function(b){b.onclick=function(){iku({t:b.dataset.t})}});$('zt-na').onclick=function(){iku({t:'gakkyu'})};
