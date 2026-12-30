@@ -251,6 +251,8 @@ def tsukuru(html, B, goods, jissen, komari, kotae, kiji, ken):
        ('答申の特別活動', '図解', 'toshin-an.html'),
        ('答申のほかの教科', '11の教科', 'toshin-an-kyouka.html')) if os.path.exists(os.path.join(B.YOMU, h))]}}
     manabu = [{'i': 'kai', 't': '特活しらべ', 's': '全国の先生の声', 'h': 'shirabe.html'}, {'i': 'hajime', 't': '特活とは', 's': 'はじめての人に', 'h': 'shiru.html#about'}]
+    if os.path.exists(os.path.join(B.YOMU, 'uta.html')):     # 曲が集まってページができた日から出す（uta.py）
+        manabu.append({'i': 'minna', 't': '卒業式の歌', 's': '曲をさがす・書く', 'h': 'uta.html'})
     chip = lambda l, jun: ['すべて'] + [x for x in jun if any(r['g'] == x for r in l)] + sorted({r['g'] for r in l} - set(jun))
     line = B.LINKS['LINE_OC']
     Z = {'hana': hana, 'dogu': dogu, 'jissen': ji_l, 'soudan': soudan, 'manabi': manabi, 'bun': bun, 'manabu': manabu, 'list': lists, 'kiku': 'komari.html#kiku', 'line': line,

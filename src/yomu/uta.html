@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業式の歌｜みんなの特活ひろば（仮）</title>
+<meta name="description" content="全国の先生から集めた、卒業式で歌った曲の一覧です。校種と歌った人でさがせます。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="みんなの特活ひろば（仮）">
+<meta property="og:url" content="https://tokkatsuhiroba.github.io/uta.html">
+<meta property="og:title" content="卒業式の歌｜みんなの特活ひろば（仮）">
+<meta property="og:description" content="全国の先生から集めた、卒業式で歌った曲の一覧です。校種と歌った人でさがせます。">
+<meta property="og:image" content="https://tokkatsuhiroba.github.io/ogp-hiroba2.png">
+<style>
+:root{
+  
+  --bg:#FCFBF7;
+  --ink:#1C1C1A;
+  --mute:#63625C;
+  --rule:#E3E2DC;
+  --accent:#1F5C3F;
+  --sora:#A9E1F5;
+  --midori:#2FBA68;
+  --shu:#D2552A;
+  --ki:#E8C547;
+  --kon:#3A6EA5;
+  --hada:#F6D8B8;
+
+  
+  --men-ki:#FBF2D8;
+  --men-sora:#EAF5FA;
+  --men-midori:#EDF5EC;
+  --men-hada:#F7E3D9;      
+
+  
+  --line-midori:#06C755;
+  --men-fuji:#EFEAF7;      
+
+  
+  
+  --f-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
+  --f-te:"Klee One","BIZ UDPMincho","Hiragino Mincho ProN",serif;
+  --f-en:"Jost","BIZ UDPGothic",sans-serif;
+  --f-hon:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic",system-ui,sans-serif;
+
+  --uchi:960px;                     
+
+  
+  --moji:1;
+  --pad:clamp(14px,3.2vw,32px);
+  --aki:clamp(40px,5.4vw,84px);
+}
+.obi{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);border-bottom:2.5px solid var(--ink);
+}
+.obi-uchi{
+  
+  max-width:1160px;margin:0 auto;padding-inline:var(--pad);
+  display:flex;align-items:center;gap:16px;min-height:58px;
+}
+.obi-na{
+  flex:none;font-family:var(--f-maru);font-weight:900;font-size:15px;
+  letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.obi-l{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  
+  min-width:0;
+}
+.obi-l::-webkit-scrollbar{display:none}
+.obi-l li{margin:0;flex:none}
+.obi-l a{
+  
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;
+  
+  font-family:var(--f-maru);font-weight:700;font-size:14.5px;letter-spacing:.04em;
+  color:var(--ink);text-decoration:none;
+  border:2.5px solid transparent;border-radius:999px;
+  white-space:nowrap;transition:background .14s ease,border-color .14s ease;
+}
+.obi-l a:hover{background:var(--men-ki);border-color:var(--ink)}
+.obi-l a:focus-visible{background:var(--men-ki)}
+@media (max-width:1023px){.obi-na{display:none}.obi-uchi{gap:0}.obi-l a{padding:6px 11px;font-size:13px}}
+@media (max-width:719px){.obi-uchi{padding-inline:12px;min-height:54px}}
+@media (prefers-reduced-motion:reduce){.obi-l a{transition:none}}
+.obi-l li + li{position:relative;padding-inline-start:10px;margin-inline-start:5px}
+.obi-l li + li::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;
+  transform:translateY(-50%);
+  width:2px;height:20px;background:#C4C2B9;
+}
+.obi-na{
+  padding-inline-end:16px;margin-inline-end:0;
+  border-inline-end:2.5px solid var(--ink);
+}
+.mz-obi{
+  margin:0;padding:14px 16px 16px;
+  background:var(--men-sora);border:2px dashed var(--ink);border-radius:16px;
+}
+.mz-obi-h{
+  margin:0 0 11px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:13.5px;line-height:1.8;color:var(--mute);
+}
+.mz-obi-h strong{color:var(--ink);font-family:var(--f-maru)}
+.obi-l a.obi-ima{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
+}
+.obi-l a.obi-ima:hover,.obi-l a.obi-ima:focus-visible{background:var(--ink)}
+.obi-s{position:relative}
+@media (min-width:720px){.obi-l a.obi-s::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+    border-radius:2px;background:#C4C2B9;
+  }.obi-l a.obi-ima::after{background:var(--bg);opacity:.5}}
+@media (max-width:719px){.obi-uchi{
+    display:block;padding-block:6px 7px;min-height:0;
+  }.obi-na{display:none}.obi-l{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    overflow:visible;
+  }.obi-l .o--manabu{grid-column:span 2}.obi-l li{min-width:0}.obi-l li + li{padding-inline-start:0;margin-inline-start:0}.obi-l li + li::before{display:none}.obi-l a{
+    width:100%;min-height:40px;padding:6px 3px;justify-content:center;
+    text-align:center;font-size:12.5px;letter-spacing:0;line-height:1.35;
+    border-width:2px;background:var(--bg);border-color:#C4C2B9;
+  }.obi-l a.obi-ima{background:var(--ink);border-color:var(--ink);color:var(--bg)}.obi-l a:hover,.obi-l a:focus-visible{border-color:var(--ink)}}
+.okuru-nobiru{
+  min-height:0;resize:none;overflow:hidden;
+  line-height:1.6;
+}
+.tobira-h,.tobira-m{
+  transform-box:fill-box;
+  animation:ug-tobira 60s linear 1 forwards;
+}
+.tobira-h{transform-origin:0% 50%}
+.tobira-m{transform-origin:100% 50%}
+@media (prefers-reduced-motion:reduce){.ug,.ukumo,.tobira-h,.tobira-m{animation:none}}
+.naoshi-obi{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:0 0 clamp(14px,2vw,20px);padding:12px 14px;
+  background:var(--men-midori);border:2.5px solid var(--accent);border-radius:14px;
+  font-size:13.5px;line-height:1.7;
+}
+.naoshi-obi b{font-family:var(--f-maru);color:var(--accent)}
+.naoshi-obi span{flex:1 1 160px;min-width:0;font-weight:700}
+.naoshi-obi .bansho-b{font-size:12.5px;padding:7px 14px;min-height:40px}
+:root[data-kotoba="en"] .obi-l a,
+:root[data-kotoba="ar"] .obi-l a{font-size:12.5px;padding-inline:11px;letter-spacing:0}
+:root[data-kotoba="en"] .obi-l li + li,
+:root[data-kotoba="ar"] .obi-l li + li{padding-inline-start:8px;margin-inline-start:3px}
+.obi-l a{gap:6px;padding-inline:10px}
+.obi-e{width:20px;height:20px;flex:none;line-height:0}
+.obi-e svg{display:block;width:100%;height:100%}
+@media (max-width:1099px){.obi-l a{gap:5px;padding-inline:9px}.obi-e{width:18px;height:18px}}
+@media (max-width:719px){.obi-l .o--manabu{grid-column:auto}}
+@media (max-width:719px){.obi-l .o--monka a{gap:2px;padding-inline:1px;font-size:11.5px}.obi-l .o--monka .obi-e{width:15px;height:15px}}
+/* ほかのページの帯（ホームと同じ5つ・頭に z5- を付ける） */
+.z5{position:sticky;top:0;z-index:40;background:#B4E8F4;border-bottom:2px solid var(--ink)}
+.z5-l{display:flex;justify-content:center;gap:4px;max-width:560px;margin:0 auto;padding:5px 12px}
+.z5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:1 1 0;min-width:0;height:58px;box-sizing:border-box;border:2px solid transparent;border-radius:14px;color:var(--ink);font:900 14px/1.2 var(--f-maru);text-decoration:none;white-space:nowrap}
+.z5 svg{width:32px;height:32px;display:block}
+.z5 a:hover{text-decoration:underline;text-underline-offset:3px}
+.z5 a[aria-current]{background:#fff;border-color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.z5 a:focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+@media (max-width:719px){
+ .z5{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:50;background:#fff;border-bottom:0;border-top:2px solid var(--ink)}
+ .z5-l{gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .z5 a[aria-current]{background:#B4E8F4}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media print{.z5{display:none}}
+
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--f-hon)}
+/* 卒業式の歌（頭に ut- を付ける） */
+.ut,.ut *{box-sizing:border-box}
+.ut{max-width:1000px;margin:0 auto;padding:12px 20px 32px}
+.ut-ue{display:flex;align-items:center;gap:8px 16px;margin-bottom:8px}
+.ut h1{flex:1;margin:0;font:700 24px/1.3 var(--f-hon);white-space:nowrap}
+.ut-okuru{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.ut-okuru:hover{text-decoration:underline;text-underline-offset:4px}
+.ut-mihon{margin:0 0 8px;padding:4px 12px;border:2px dashed var(--shu);border-radius:10px;color:#8a3214;font-size:14px}
+.ut-shibo{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ut-q{width:0;flex:1 1 0;min-width:0;min-height:44px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--f-hon)}
+.ut-q::placeholder{color:var(--mute);opacity:1}
+.ut-chip{display:flex;gap:6px}
+.ut-chip+.ut-chip{margin-left:8px}
+.ut-chip button{min-width:44px;min-height:44px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1.2 var(--f-hon);cursor:pointer}
+.ut-chip button[aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ut :focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+.ut table{width:100%;border-collapse:collapse}
+.ut th{padding:4px 8px;border-bottom:2px solid var(--ink);color:#4A4944;font-size:14px;text-align:left;white-space:nowrap}
+.ut td{padding:7px 8px;border-bottom:1px solid #C9C7BF;vertical-align:middle;overflow-wrap:anywhere}
+.ut td:first-child{width:46%;padding-block:0}
+.ut td a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ut td a::before{content:"";flex:none;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#B8431C}
+.ut td a:hover{text-decoration-thickness:3px}
+.ut td:last-child span{display:inline-block;margin-right:14px;white-space:nowrap}
+.ut-nashi{padding:16px 8px}
+@media (max-width:719px){
+ .ut{padding:8px 12px 20px}.ut-ue{gap:8px;margin-bottom:6px}.ut h1{font-size:20px}
+ .ut-okuru{padding:4px 14px;font-size:14px}.ut-okuru span{display:none}
+ body:has(.ks) .ut-ue{padding-right:52px}  /* 右上の共有ボタンの場所をあける */
+ .ut-shibo{flex-wrap:wrap}.ut-q{flex:1 0 100%}.ut-chip button{padding:4px 13px;font-size:14px}
+ .ut th,.ut td{padding-inline:4px}.ut td{padding-block:4px;line-height:1.4}
+ .ut td:first-child{width:auto}
+ .ut td:nth-child(2){width:27%;font-size:14px}.ut td:last-child{width:78px;font-size:14px}
+ .ut td:last-child span{display:block;margin:0}
+}
+@media (max-width:359px){.ut-okuru{padding:4px 10px}.ut h1{font-size:18px}.ut-chip button{padding:4px 9px}}
+</style>
+</head>
+<body>
+<nav class="z5" aria-label="ページ"><div class="z5-l"><a href="index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 66 18 86M70 66l8 20" fill="none" stroke-width="4"/>
+<rect x="10" y="14" width="76" height="52" rx="3" fill="#1F5C3F"/>
+<path d="M20 30h34M20 40h44M20 50h26" fill="none" stroke="#FCFBF7" stroke-width="3.4"/>
+<path d="M58 46l7 8 13-18" fill="none" stroke="#E8C547" stroke-width="5"/>
+<rect x="8" y="64" width="80" height="8" rx="3" fill="#E8C547"/>
+</g></svg><span data-en="Help" data-ar="مساعدة">困った</span></a><a href="index.html#v=dogu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m20 47-3-28 25-3 4 31z" fill="#FCFBF7"/>
+<path d="m24 27 12-1m-11 9 12-1" fill="none" stroke-width="2.4"/>
+<path d="m65 47 9-31 8 3-9 31z" fill="#E8C547"/>
+<path d="m74 16 6-6 2 9z" fill="#FCFBF7"/>
+<rect x="12" y="40" width="72" height="44" rx="4" fill="#D2552A"/>
+<path d="M36 40V29a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v11h-8v-7h-8v7z" fill="#A9E1F5"/>
+<path d="M16 40h64a4 4 0 0 1 4 4v13H12V44a4 4 0 0 1 4-4z" fill="#E8C547"/>
+<rect x="42" y="51" width="12" height="15" rx="2" fill="#FCFBF7"/>
+</g></svg><span data-en="Tools" data-ar="أدوات">道具</span></a><a href="index.html#v=jissen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 48 50)"><rect x="18" y="22" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<g transform="rotate(7 48 50)"><rect x="20" y="20" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<rect x="20" y="28" width="56" height="48" rx="4" fill="#FCFBF7"/>
+<rect x="26" y="34" width="44" height="26" rx="2" fill="#A9E1F5"/>
+<path d="M26 60 40 44l10 10 10-12 10 18z" fill="#1F5C3F" stroke-width="2.2"/>
+<circle cx="62" cy="39" r="4" fill="#E8C547" stroke-width="2.2"/>
+<path d="M28 67h30M28 72h20" fill="none" stroke-width="2.6"/>
+</g></svg><span data-en="Practices" data-ar="تجارب">実践</span></a><a href="index.html#v=soudan"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14h56a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H52L30 88l5-22H20a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#FCFBF7"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke-width="10"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke="#D2552A" stroke-width="5.6"/>
+<circle cx="48" cy="57" r="4.6" fill="#1C1C1A" stroke="none"/>
+<circle cx="48" cy="57" r="2.4" fill="#D2552A" stroke="none"/>
+</g></svg><span data-en="Ask" data-ar="استشارة">相談</span></a><a href="index.html#v=manabu" aria-current="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 43v25q24 18 48 0V43z" fill="#3A6EA5"/>
+<path d="m8 34 40-21 40 21-40 21z" fill="#A9E1F5"/>
+<path d="m48 34 32 9v25" fill="none" stroke="#1C1C1A" stroke-width="3"/>
+<path d="m80 66-5 16h10z" fill="#E8C547"/>
+<circle cx="80" cy="65" r="3" fill="#E8C547"/>
+</g></svg><span data-en="Learn" data-ar="تعلّم">学ぶ</span></a></div></nav>
+<main class="ut">
+  <div class="ut-ue"><h1>卒業式の歌</h1><a class="ut-okuru" href="https://docs.google.com/forms/d/e/1FAIpQLSfaWOe_Ys7DJKbuKcposYn9aNu8FjsTe-NPr8lCB1EmiCzbtg/viewform" target="_blank" rel="noopener noreferrer">歌った曲を書く<span>（1曲から）</span></a></div>
+  
+  <div class="ut-shibo"><input class="ut-q" id="ut-q" type="search" autocomplete="off" placeholder="曲名・作曲者でさがす" aria-label="曲名・作曲者でさがす">
+  <div class="ut-chip" role="group" aria-label="校種でしぼる" data-n="0"><button type="button" aria-label="小学校">小</button><button type="button" aria-label="中学校">中</button><button type="button" aria-label="高校">高</button></div>
+  <div class="ut-chip" role="group" aria-label="歌った人でしぼる" data-n="1"><button type="button">卒業生</button><button type="button">在校生</button></div></div>
+  <table><thead><tr><th scope="col">曲名（押すとYouTube）</th><th scope="col">作曲者</th><th scope="col">歌った人</th></tr></thead><tbody id="ut-l"></tbody></table>
+  <p class="ut-nashi" id="ut-nashi" role="status"></p>
+</main>
+<script>
+(function(){
+var D=[{"k": "With You Smile", "s": "水本誠", "d": ["小・卒業生"]}, {"k": "絆", "s": "不明", "d": ["小・卒業生"]}, {"k": "いのちの歌", "s": "村松崇継", "d": ["小・卒業生"]}, {"k": "ひろい世界へ", "s": "橋本祥路", "d": ["小・卒業生"]}, {"k": "旅立ちの日に", "s": "坂本浩美", "d": ["小・卒業生", "中・卒業生"]}, {"k": "変わらないもの", "s": "山崎朋子", "d": ["小・卒業生"]}, {"k": "大切なもの", "s": "山崎朋子", "d": ["小・在校生"]}, {"k": "最後のチャイム", "s": "若松歓", "d": ["小・卒業生"]}, {"k": "この星に生まれて", "s": "杉本竜一", "d": ["小・在校生"]}, {"k": "桜散る頃〜僕たちのLast song〜", "s": "山崎朋子", "d": ["小・卒業生"]}, {"k": "さよならは言わない", "s": "若松歓", "d": ["小・卒業生"]}, {"k": "明日の空へ", "s": "山崎朋子", "d": ["小・卒業生"]}, {"k": "旅立ちの日に…", "s": "川嶋あい", "d": ["小・卒業生"]}, {"k": "群青", "s": "小田美樹", "d": ["小・卒業生"]}, {"k": "正解", "s": "RADWIMPS", "d": ["小・卒業生"]}],L=document.getElementById('ut-l'),q=document.getElementById('ut-q'),N=document.getElementById('ut-nashi'),ima=['',''];
+/* 全角と半角・カタカナとひらがなのちがいは、同じ字として さがす */
+function yaku(s){return s.normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+function el(t,s){var e=document.createElement(t);if(s!=null)e.textContent=s;return e}
+/* 校種と歌った人は、同じ1つの答えの中でそろったものだけ */
+function au(d){var p=d.split('・');return(!ima[0]||p[0]===ima[0])&&(!ima[1]||p[1]===ima[1])}
+/* 曲名を押すと、YouTube でその曲をさがした画面が開く（動画を1本に決めて貼らない。消えたり、無断の動画だったりするため） */
+function kyoku(x){var c=el('td'),a=el('a',x.k);a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(x.k+(x.s==='不明'?'':' '+x.s)+' 卒業式 歌');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',x.k+'をYouTubeでさがす');c.appendChild(a);return c}
+function kaku(){var w=yaku(q.value);L.textContent='';
+ D.forEach(function(x){if(!x.d.some(au)||yaku(x.k+'\n'+x.s).indexOf(w)<0)return;var r=el('tr'),c=el('td');x.d.forEach(function(d){c.appendChild(el('span',d));c.appendChild(document.createTextNode(' '))});r.appendChild(kyoku(x));r.appendChild(el('td',x.s));r.appendChild(c);L.appendChild(r)});
+ N.textContent=L.children.length?'':'あてはまる曲は、まだありません。'}
+document.querySelectorAll('.ut-chip').forEach(function(g){var b=g.querySelectorAll('button');b.forEach(function(x){x.setAttribute('aria-pressed','false');x.onclick=function(){var n=+g.dataset.n,t=x.textContent;ima[n]=ima[n]===t?'':t;b.forEach(function(y){y.setAttribute('aria-pressed',String(y.textContent===ima[n]))});kaku()}})});
+q.oninput=kaku;kaku();
+})();
+</script>
+</body>
+</html>

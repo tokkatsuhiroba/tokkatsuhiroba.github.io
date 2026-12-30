@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業式の歌｜みんなの特活ひろば（仮）</title>
+<meta name="description" content="全国の先生から集めた、卒業式で歌った曲の一覧です。校種と歌った人でさがせます。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="みんなの特活ひろば（仮）">
+<meta property="og:url" content="https://tokkatsuhiroba.github.io/uta.html">
+<meta property="og:title" content="卒業式の歌｜みんなの特活ひろば（仮）">
+<meta property="og:description" content="全国の先生から集めた、卒業式で歌った曲の一覧です。校種と歌った人でさがせます。">
+<meta property="og:image" content="https://tokkatsuhiroba.github.io/ogp-hiroba2.png">
+<style>
+/*OBI_CSS*/
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--f-hon)}
+/* 卒業式の歌（頭に ut- を付ける） */
+.ut,.ut *{box-sizing:border-box}
+.ut{max-width:1000px;margin:0 auto;padding:12px 20px 32px}
+.ut-ue{display:flex;align-items:center;gap:8px 16px;margin-bottom:8px}
+.ut h1{flex:1;margin:0;font:700 24px/1.3 var(--f-hon);white-space:nowrap}
+.ut-okuru{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.ut-okuru:hover{text-decoration:underline;text-underline-offset:4px}
+.ut-mihon{margin:0 0 8px;padding:4px 12px;border:2px dashed var(--shu);border-radius:10px;color:#8a3214;font-size:14px}
+.ut-shibo{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ut-q{width:0;flex:1 1 0;min-width:0;min-height:44px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--f-hon)}
+.ut-q::placeholder{color:var(--mute);opacity:1}
+.ut-chip{display:flex;gap:6px}
+.ut-chip+.ut-chip{margin-left:8px}
+.ut-chip button{min-width:44px;min-height:44px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1.2 var(--f-hon);cursor:pointer}
+.ut-chip button[aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ut :focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+.ut table{width:100%;border-collapse:collapse}
+.ut th{padding:4px 8px;border-bottom:2px solid var(--ink);color:#4A4944;font-size:14px;text-align:left;white-space:nowrap}
+.ut td{padding:7px 8px;border-bottom:1px solid #C9C7BF;vertical-align:middle;overflow-wrap:anywhere}
+.ut td:first-child{width:46%;padding-block:0}
+.ut td a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ut td a::before{content:"";flex:none;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#B8431C}
+.ut td a:hover{text-decoration-thickness:3px}
+.ut td:last-child span{display:inline-block;margin-right:14px;white-space:nowrap}
+.ut-nashi{padding:16px 8px}
+@media (max-width:719px){
+ .ut{padding:8px 12px 20px}.ut-ue{gap:8px;margin-bottom:6px}.ut h1{font-size:20px}
+ .ut-okuru{padding:4px 14px;font-size:14px}.ut-okuru span{display:none}
+ body:has(.ks) .ut-ue{padding-right:52px}  /* 右上の共有ボタンの場所をあける */
+ .ut-shibo{flex-wrap:wrap}.ut-q{flex:1 0 100%}.ut-chip button{padding:4px 13px;font-size:14px}
+ .ut th,.ut td{padding-inline:4px}.ut td{padding-block:4px;line-height:1.4}
+ .ut td:first-child{width:auto}
+ .ut td:nth-child(2){width:27%;font-size:14px}.ut td:last-child{width:78px;font-size:14px}
+ .ut td:last-child span{display:block;margin:0}
+}
+@media (max-width:359px){.ut-okuru{padding:4px 10px}.ut h1{font-size:18px}.ut-chip button{padding:4px 9px}}
+</style>
+</head>
+<body>
+<!--OBI-->
+<main class="ut">
+  <div class="ut-ue"><h1>卒業式の歌</h1><a class="ut-okuru" href="https://docs.google.com/forms/d/e/1FAIpQLSfaWOe_Ys7DJKbuKcposYn9aNu8FjsTe-NPr8lCB1EmiCzbtg/viewform" target="_blank" rel="noopener noreferrer">歌った曲を書く<span>（1曲から）</span></a></div>
+  <!--MIHON-->
+  <div class="ut-shibo"><input class="ut-q" id="ut-q" type="search" autocomplete="off" placeholder="曲名・作曲者でさがす" aria-label="曲名・作曲者でさがす">
+  <div class="ut-chip" role="group" aria-label="校種でしぼる" data-n="0"><button type="button" aria-label="小学校">小</button><button type="button" aria-label="中学校">中</button><button type="button" aria-label="高校">高</button></div>
+  <div class="ut-chip" role="group" aria-label="歌った人でしぼる" data-n="1"><button type="button">卒業生</button><button type="button">在校生</button></div></div>
+  <table><thead><tr><th scope="col">曲名（押すとYouTube）</th><th scope="col">作曲者</th><th scope="col">歌った人</th></tr></thead><tbody id="ut-l"></tbody></table>
+  <p class="ut-nashi" id="ut-nashi" role="status"></p>
+</main>
+<script>
+(function(){
+var D=/*UTA*/[],L=document.getElementById('ut-l'),q=document.getElementById('ut-q'),N=document.getElementById('ut-nashi'),ima=['',''];
+/* 全角と半角・カタカナとひらがなのちがいは、同じ字として さがす */
+function yaku(s){return s.normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+function el(t,s){var e=document.createElement(t);if(s!=null)e.textContent=s;return e}
+/* 校種と歌った人は、同じ1つの答えの中でそろったものだけ */
+function au(d){var p=d.split('・');return(!ima[0]||p[0]===ima[0])&&(!ima[1]||p[1]===ima[1])}
+/* 曲名を押すと、YouTube でその曲をさがした画面が開く（動画を1本に決めて貼らない。消えたり、無断の動画だったりするため） */
+function kyoku(x){var c=el('td'),a=el('a',x.k);a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(x.k+(x.s==='不明'?'':' '+x.s)+' 卒業式 歌');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',x.k+'をYouTubeでさがす');c.appendChild(a);return c}
+function kaku(){var w=yaku(q.value);L.textContent='';
+ D.forEach(function(x){if(!x.d.some(au)||yaku(x.k+'\n'+x.s).indexOf(w)<0)return;var r=el('tr'),c=el('td');x.d.forEach(function(d){c.appendChild(el('span',d));c.appendChild(document.createTextNode(' '))});r.appendChild(kyoku(x));r.appendChild(el('td',x.s));r.appendChild(c);L.appendChild(r)});
+ N.textContent=L.children.length?'':'あてはまる曲は、まだありません。'}
+document.querySelectorAll('.ut-chip').forEach(function(g){var b=g.querySelectorAll('button');b.forEach(function(x){x.setAttribute('aria-pressed','false');x.onclick=function(){var n=+g.dataset.n,t=x.textContent;ima[n]=ima[n]===t?'':t;b.forEach(function(y){y.setAttribute('aria-pressed',String(y.textContent===ima[n]))});kaku()}})});
+q.oninput=kaku;kaku();
+})();
+</script>
+</body>
+</html>
