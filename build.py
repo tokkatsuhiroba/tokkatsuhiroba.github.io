@@ -3461,7 +3461,9 @@ def load_kenkyukai(kyou=None):
                         # 2026-09-21：ここから下は、押したときページの中で出すぶん。
                         #   app.js には前から入っていたのに、1つも画面に出していませんでした。
                         'seishiki': hiku('ja'), 'venue': hiku('venue'),
-                        'naka': hiku('about_ja'), 'moushikomi': hiku('apply_ja')})
+                        'naka': hiku('about_ja'), 'moushikomi': hiku('apply_ja'),
+                        # 申込みフォームに直接とべるとき（2026-12-30）。poster は src/iriguchi/poster/ の名前
+                        'form': hiku('form'), 'poster': hiku('poster')})
     out.sort(key=lambda a: a['d'])
     # ★ 原則③（単なるリンク集にしない）の検問。
     #   名前と日付だけ並べて外へ投げるのは、このサイトではやらないと決めています。
@@ -3606,7 +3608,7 @@ def ken_kao(a, kyara, buhin):
 #   ＋を押してもらっていました。いまは よこにスライドで、一度に見えるのは
 #   1〜2枚です。見える数が決まっているなら、中身は出しておいてよい、という
 #   ことになりました。＋（−）は残してあるので、たためます。
-KEN_T = """      <details class="gyo ken{tsugi}" id="ken-{ban}" open>
+KEN_T = """      <details class="gyo ken{tsugi}" id="ken-{ban}" data-mi="{mi}" open>
         <summary>
         <span class="hizuke"><b aria-hidden="true">{md}</b><i aria-hidden="true">{youbi}</i>\
 <span class="kakure">{ja_date}（{youbi}）</span></span>
@@ -3696,11 +3698,13 @@ def build_koyomi(ken, kyou):
     """ken は load_kenkyukai() の戻り（日付順）。kyou は今日。"""
     hi = {}
     for i, a in enumerate(ken):
-        hi.setdefault(a['d'], []).append((i, a))
+        if a['shurui'] == '当日':          # こよみは「この日にこの会」だけ（2026-12-30 依頼「申込締切もいらない」）
+            hi.setdefault(a['d'], []).append((i, a))
 
     # 出す月 … 今月から、予定のある最後の月まで（上限 KOYOMI_TSUKI_MAX）
     tsuki = []
-    y, m = kyou.year, kyou.month
+    ichi = min(hi) if hi else kyou       # 会のある最初の月から（空の月を先に見せない）
+    y, m = ichi.year, ichi.month
     owari = max(hi) if hi else kyou
     while len(tsuki) < KOYOMI_TSUKI_MAX:
         tsuki.append((y, m))
@@ -3753,20 +3757,11 @@ def build_koyomi(ken, kyou):
                ''.join('<th scope="col">%s</th>' % w for w in YOUBI),
                '\n'.join(gyo)))
 
-    hanrei = (
-        '      <ul class="hanrei">\n'
-        '        <li><i class="maru maru--gakkatsu">1</i>学活部</li>\n'
-        '        <li><i class="maru maru--gyoji">2</i>行事部</li>\n'
-        '        <li><i class="maru maru--jidokai">3</i>児童会部</li>\n'
-        '        <li><i class="maru maru--club">4</i>クラブ部</li>\n'
-        '        <li><i class="maru maru--shime">5</i>申込〆切（点線）</li>\n'
-        '      </ul>\n'
-        '      <p class="koyomi-chu">色のついた日を押すと、下の一覧のその1件にとびます。</p>')
     # 2026-09-21：月を縦に積むと、それだけで画面何枚ぶんにもなりました。
     #   よこに並べて、1月ずつスライドさせます（スワイプでも、‹ › でも動きます）。
     naka = yoko_ban(out, '研究会のこよみ。%dか月ぶんを、よこにスライドして見ます' % len(out),
                     mae='前の月を見る', tsugi='次の月を見る', ji=6)
-    return '    <div class="koyomi">\n' + naka + '\n' + hanrei + '\n    </div>'
+    return '    <div class="koyomi">\n' + naka + '\n    </div>'
 
 
 def ken_moto(a):
@@ -3789,7 +3784,8 @@ def build_kenkyukai(ken, kyara, buhin, kyou=None):
         # 押したとき、ページの中に出すぶん。空の行は出しません
         gyou = ''.join(
             KEN_GYOU.format(na=na, atai=esc_html(atai))
-            for na, atai in (('日にち', '%s（%s）・%s' % (ja_md(d), youbi, a['shurui'])),
+            for na, atai in (('会の名', a['seishiki'] if a['seishiki'] != a['ja'] else ''),
+                             ('日にち', '%s（%s）・%s' % (ja_md(d), youbi, a['shurui'])),
                              ('会　場', basho),
                              ('中　身', a['naka']),
                              ('主　催', a['org']),
@@ -3799,10 +3795,11 @@ def build_kenkyukai(ken, kyara, buhin, kyou=None):
                              #   確かさが違います。黙って混ぜません。
                              ('出どころ', ken_moto(a)))
             if atai)
-        soto = (KEN_SOTO.format(url=esc_html(a['url']),
-                                ji='申込み・くわしくは、この会のサイト')
+        soto = (KEN_SOTO.format(url=esc_html(a.get('form') or a['url']),
+                                ji='申込みフォーム' if a.get('form') else '申込み・会のサイト')
                 if a['url'] else '')
         return KEN_T.format(
+            mi=attr(a['ja']),          # スマホの1行に出す短い名前
             tsugi=(' gyo--tsugi' if i == 0 else ''), ban=i,
             ref=ref, kao=kao, win=win,
             md='%d/%d' % (d.month, d.day), youbi=youbi,
@@ -3811,8 +3808,9 @@ def build_kenkyukai(ken, kyara, buhin, kyou=None):
             nokori=a['nokori'], gyou=gyou, soto=soto, cal=ken_cal(a))
     # 2026-09-21：一覧も、こよみと同じ「よこにスライド」にしました。
     #   横に並ぶので、ぜんぶ出してもページは伸びません。ふたは要らなくなりました。
-    hyo = yoko_ban([gyo(a, i) for i, a in enumerate(ken)],
-                   '近い研究会の一覧。%d件を、よこにスライドして見ます' % len(ken),
+    kai = [(i, a) for i, a in enumerate(ken) if a['shurui'] == '当日']      # 番号（#ken-N）は前のまま
+    hyo = yoko_ban([gyo(a, i) for i, a in kai],
+                   '近い研究会の一覧。%d件を、よこにスライドして見ます' % len(kai),
                    mae='前の研究会を見る', tsugi='次の研究会を見る', ji=6,
                    haba='min(420px,92%)', cls='hyo hyo--ken')
     return ('    <div class="ima-2">\n'
@@ -5776,14 +5774,7 @@ def foot_fuki(f, jissen, komari, ken, kiji, goods, kotoba):
                      '%d ready-to-use tools are here.' % n,
                      'هنا %d أداة جاهزة للاستعمال.' % n)
     if f == 'atsumaru.html':
-        shime = [a for a in ken if a['shurui'] == '申込〆切']
-        if shime:
-            d = shime[0]['d']
-            return mitsu('いちばん近い申込〆切は %s（%s）です。'
-                         % (foot_hi(d), YOUBI_JA[d.weekday()]),
-                         'Nearest registration deadline: %s (%s).'
-                         % (foot_hi(d), YOUBI_EN[d.weekday()]),
-                         'أقرب موعد للتسجيل: %s.' % foot_hi(d))
+        ken = [a for a in ken if a['shurui'] == '当日']
         return mitsu('つぎの日程は %d件、各地の会は %d会です。' % (len(ken), len(KAI)),
                      '%d upcoming dates, %d societies.' % (len(ken), len(KAI)),
                      '%d موعدًا قادمًا و%d جمعية.' % (len(ken), len(KAI)))
@@ -6209,7 +6200,7 @@ HOME_FUDA = (
     ('bansho', 'bansho', 'jidokai-share', '先生方から届いた実践が、そのまま並びます。'),
     # 研究会 … つぎの日程（こよみ）と、各地の会の一覧。**1つの札にまとめました**
     #   （2026-09-23 依頼）。押すと こよみに着き、下へ行くと各地の会です。
-    ('ima',    'nittei', 'gyoji-calendar', 'つぎの研究会と申込の締切。各地の会も、ここに。'),
+    ('ima',    'nittei', 'gyoji-calendar', 'つぎの研究会。各地の会も、ここに。'),
     # komari（困っている → 学ぶ、の順に並べます。2026-09-22）
     ('komari', 'komari', 'gakkatsu-listen', '送られたお悩みが、そのまま並びます。'),
     # manabu（すぐ使える道具は、この「学ぶ」と同じページにあります）
@@ -7385,11 +7376,11 @@ KOTOBA = {
     '先生方から届いた実践が、そのまま並びます。':
         ('Practices sent in by teachers, shown just as they arrived.',
          'ممارسات أرسلها المعلمون، معروضة كما وصلت.'),
-    'つぎの研究会と申込の締切。各地の会も、ここに。':
+    'つぎの研究会。各地の会も、ここに。':
         ('The next meetings and their deadlines. The societies are here too.',
          'اللقاءات القادمة ومواعيدها. والجمعيات هنا أيضًا.'),
     '各地の研究会': ('Societies by region', 'الجمعيات حسب المنطقة'),
-    '研究会の当日と、申込の締切。<br>各地の会の一覧は、この下にあります。':
+    '研究会の日。<br>各地の会の一覧は、この下にあります。':
         ('The day of each meeting, and the registration deadline.<br>'
          'The list of societies is just below.',
          'يوم انعقاد كل لقاء وآخر موعد للتسجيل.<br>'
@@ -7676,7 +7667,7 @@ KOTOBA = {
          'الممارسات التي أرسلها المعلمون ليست هنا، بل في '
          '<strong>«ممارسات الجميع»</strong>.<br> '
          'تلك هي المائدة المشتركة، وهذا هو صندوق الأدوات.'),
-    '研究会の当日と、申込の締切。':
+    '研究会の日。':
         ('The day of each meeting, and the registration deadline.',
          'يوم انعقاد كل لقاء، وآخر موعد للتسجيل.'),
     '特別活動にかかわる一次情報だけ。要約はこちらの言葉です。<br>'

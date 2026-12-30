@@ -1,0 +1,11 @@
+/* 右上の共有ボタン（どのページでも同じ場所・頭に ks） */
+.ks{position:fixed;top:3px;right:8px;z-index:70;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:44px;height:44px;padding:0;border:2px solid #1C1C1A;border-radius:999px;background:#fff;color:#1C1C1A;font:900 15px/1 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;cursor:pointer}
+.ks svg{width:22px;height:22px;flex:none}.ks span{display:none}.ks:hover{background:#FBF2D8}.ks:focus-visible{outline:3px solid #1B5FA8;outline-offset:2px}
+.ks-t{position:fixed;top:56px;right:8px;z-index:71;margin:0;padding:10px 16px;border-radius:12px;background:#1C1C1A;color:#fff;font:700 15px/1.5 "Hiragino Sans","BIZ UDPGothic",sans-serif}
+.foot [data-copy-shokai]{display:none!important}
+.zt .zt-uchi,.ko .uchi{padding-inline-end:58px!important}[dir=rtl] .zt .zt-uchi,[dir=rtl] .ko .uchi{padding-right:58px!important;padding-left:12px!important}
+@media (max-width:719px){.gb .gb-ue select{margin-right:46px;flex:0 1 170px}.zt .zt-uchi{gap:6px}.zt .zt-okuru{padding-inline:11px}}
+@media (min-width:720px){.ks{top:12px;right:16px;width:auto;padding:0 16px}.ks span{display:inline}.zt .zt-uchi,.ko .uchi{padding-inline-end:120px!important}}
+@media (max-width:359px){.zt .zt-uchi{gap:3px;padding-inline-start:8px!important}.zt .zt-na{font-size:14px}.zt .zt-okuru{padding-inline:7px}}
+@media print{.ks,.ks-t{display:none}}
+@media (max-width:719px){.ms-title,.mn-title{display:flex!important;align-items:center;min-height:42px;margin:0!important;padding-right:52px!important}}

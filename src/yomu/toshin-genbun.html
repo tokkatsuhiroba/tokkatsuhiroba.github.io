@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中教審の答申（令和8年12月24日）本文の原文を、じてんのように言葉で引けるページ。特別活動の章も、ほかの教科の章も。">
+<title>答申の原文をことばで引く</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@400;600&family=Jost:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  
+  --bg:#FCFBF7;
+  --ink:#1C1C1A;
+  --mute:#63625C;
+  --rule:#E3E2DC;
+  --accent:#1F5C3F;
+  --sora:#A9E1F5;
+  --midori:#2FBA68;
+  --shu:#D2552A;
+  --ki:#E8C547;
+  --kon:#3A6EA5;
+  --hada:#F6D8B8;
+
+  
+  --men-ki:#FBF2D8;
+  --men-sora:#EAF5FA;
+  --men-midori:#EDF5EC;
+  --men-hada:#F7E3D9;      
+
+  
+  --line-midori:#06C755;
+  --men-fuji:#EFEAF7;      
+
+  
+  
+  --f-maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
+  --f-te:"Klee One","BIZ UDPMincho","Hiragino Mincho ProN",serif;
+  --f-en:"Jost","BIZ UDPGothic",sans-serif;
+  --f-hon:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+
+  --uchi:960px;                     
+
+  
+  --moji:1;
+  --pad:clamp(14px,3.2vw,32px);
+  --aki:clamp(40px,5.4vw,84px);
+}
+.obi{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);border-bottom:2.5px solid var(--ink);
+}
+.obi-uchi{
+  
+  max-width:1160px;margin:0 auto;padding-inline:var(--pad);
+  display:flex;align-items:center;gap:16px;min-height:58px;
+}
+.obi-na{
+  flex:none;font-family:var(--f-maru);font-weight:900;font-size:15px;
+  letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.obi-l{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:4px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  
+  min-width:0;
+}
+.obi-l::-webkit-scrollbar{display:none}
+.obi-l li{margin:0;flex:none}
+.obi-l a{
+  
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;
+  
+  font-family:var(--f-maru);font-weight:700;font-size:14.5px;letter-spacing:.04em;
+  color:var(--ink);text-decoration:none;
+  border:2.5px solid transparent;border-radius:999px;
+  white-space:nowrap;transition:background .14s ease,border-color .14s ease;
+}
+.obi-l a:hover{background:var(--men-ki);border-color:var(--ink)}
+.obi-l a:focus-visible{background:var(--men-ki)}
+@media (max-width:1023px){.obi-na{display:none}.obi-uchi{gap:0}.obi-l a{padding:6px 11px;font-size:13px}}
+@media (max-width:719px){.obi-uchi{padding-inline:12px;min-height:54px}}
+@media (prefers-reduced-motion:reduce){.obi-l a{transition:none}}
+.obi-l li + li{position:relative;padding-inline-start:10px;margin-inline-start:5px}
+.obi-l li + li::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;
+  transform:translateY(-50%);
+  width:2px;height:20px;background:#C4C2B9;
+}
+.obi-na{
+  padding-inline-end:16px;margin-inline-end:0;
+  border-inline-end:2.5px solid var(--ink);
+}
+.mz-obi{
+  margin:0;padding:14px 16px 16px;
+  background:var(--men-sora);border:2px dashed var(--ink);border-radius:16px;
+}
+.mz-obi-h{
+  margin:0 0 11px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:13.5px;line-height:1.8;color:var(--mute);
+}
+.mz-obi-h strong{color:var(--ink);font-family:var(--f-maru)}
+.obi-l a.obi-ima{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);
+}
+.obi-l a.obi-ima:hover,.obi-l a.obi-ima:focus-visible{background:var(--ink)}
+.obi-s{position:relative}
+@media (min-width:720px){.obi-l a.obi-s::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+    border-radius:2px;background:#C4C2B9;
+  }.obi-l a.obi-ima::after{background:var(--bg);opacity:.5}}
+@media (max-width:719px){.obi-uchi{
+    display:block;padding-block:6px 7px;min-height:0;
+  }.obi-na{display:none}.obi-l{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+    overflow:visible;
+  }.obi-l .o--manabu{grid-column:span 2}.obi-l li{min-width:0}.obi-l li + li{padding-inline-start:0;margin-inline-start:0}.obi-l li + li::before{display:none}.obi-l a{
+    width:100%;min-height:40px;padding:6px 3px;justify-content:center;
+    text-align:center;font-size:12.5px;letter-spacing:0;line-height:1.35;
+    border-width:2px;background:var(--bg);border-color:#C4C2B9;
+  }.obi-l a.obi-ima{background:var(--ink);border-color:var(--ink);color:var(--bg)}.obi-l a:hover,.obi-l a:focus-visible{border-color:var(--ink)}}
+.okuru-nobiru{
+  min-height:0;resize:none;overflow:hidden;
+  line-height:1.6;
+}
+.tobira-h,.tobira-m{
+  transform-box:fill-box;
+  animation:ug-tobira 60s linear 1 forwards;
+}
+.tobira-h{transform-origin:0% 50%}
+.tobira-m{transform-origin:100% 50%}
+@media (prefers-reduced-motion:reduce){.ug,.ukumo,.tobira-h,.tobira-m{animation:none}}
+.naoshi-obi{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:0 0 clamp(14px,2vw,20px);padding:12px 14px;
+  background:var(--men-midori);border:2.5px solid var(--accent);border-radius:14px;
+  font-size:13.5px;line-height:1.7;
+}
+.naoshi-obi b{font-family:var(--f-maru);color:var(--accent)}
+.naoshi-obi span{flex:1 1 160px;min-width:0;font-weight:700}
+.naoshi-obi .bansho-b{font-size:12.5px;padding:7px 14px;min-height:40px}
+:root[data-kotoba="en"] .obi-l a,
+:root[data-kotoba="ar"] .obi-l a{font-size:12.5px;padding-inline:11px;letter-spacing:0}
+:root[data-kotoba="en"] .obi-l li + li,
+:root[data-kotoba="ar"] .obi-l li + li{padding-inline-start:8px;margin-inline-start:3px}
+.obi-l a{gap:6px;padding-inline:10px}
+.obi-e{width:20px;height:20px;flex:none;line-height:0}
+.obi-e svg{display:block;width:100%;height:100%}
+@media (max-width:1099px){.obi-l a{gap:5px;padding-inline:9px}.obi-e{width:18px;height:18px}}
+@media (max-width:719px){.obi-l .o--manabu{grid-column:auto}}
+@media (max-width:719px){.obi-l .o--monka a{gap:2px;padding-inline:1px;font-size:11.5px}.obi-l .o--monka .obi-e{width:15px;height:15px}}
+.obi, .obi *, .kb-wrap, .kb-wrap * { box-sizing: border-box; }  /* 帯がスマホの幅からはみ出さないように（2026-12-14） */
+body { margin: 0; background: #fff; color: #1a1f2b; font-family: "BIZ UDPGothic", "Hiragino Sans", sans-serif; font-size: 16px; line-height: 1.6; }
+.kb-wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+.kb-wrap h1 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 24px; margin: 0 0 4px; }
+.kb-sub { color: #4a5566; margin: 0 0 14px; font-size: 15px; }
+.kb-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.kb-list li { display: flex; gap: 8px; align-items: stretch; }
+.kb-list a { text-decoration: none; color: inherit; border: 2px solid #1a1f2b; border-radius: 14px; min-height: 44px; display: flex; align-items: center; background: #fff; }
+.kb-ka { flex: 1; padding: 6px 14px; gap: 14px; }
+.kb-ka:hover, .kb-pdf:hover, .kb-ka:focus-visible, .kb-pdf:focus-visible { background: #fff3b0; }
+.kb-ka b { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 17px; min-width: 9.5em; }
+.kb-ka span { font-size: 15px; }
+.kb-pdf { padding: 0 12px; font-size: 14px; white-space: nowrap; }
+.kb-tokkatsu { margin-top: 12px; font-size: 15px; }
+.kb-tokkatsu a { color: #1a1f2b; }
+.kb-chui { background: #faf0e1; color: #7a4a0e; border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 15px; }
+@media (max-width: 600px) { .kb-ka { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 12px; } .kb-ka b { min-width: 0; } }
+</style>
+<style>
+/* 答申の原文を、じてんのように引くページ（頭に gb-） */
+*{box-sizing:border-box}.gb{max-width:1080px;margin:0 auto;padding:0 16px 24px;font-family:var(--f-hon)}
+.gb-ue{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;background:var(--bg)}
+.gb-ue h1{flex:1;margin:0;font:900 17px/1.3 var(--f-maru);white-space:nowrap}@media (max-width:359px){.gb-ue{column-gap:4px!important}.gb-ue h1{font-size:15px}}
+.gb-mo{display:grid;place-items:center;width:44px;height:44px;margin:0 -6px 0 -10px;color:var(--ink);text-decoration:none}.gb-mo::before{content:"←";font-size:22px}
+.gb-ue select{min-width:0;max-width:210px;height:44px;padding:0 8px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 15px var(--f-hon)}
+.gb-f{flex:1 1 100%;margin:0}.gb-f input{width:100%;height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:700 17px var(--f-hon);-webkit-appearance:none;appearance:none}.gb-f input::placeholder{color:#63625C;font-weight:400}
+.gb :focus-visible{outline:3px solid #1B5FA8;outline-offset:1px}
+.gb-n{margin:4px 0 8px;font-size:15px;line-height:1.6}
+.gb-l{list-style:none;margin:0;padding:0;border-top:1px solid #C9C7BE}.gb-l li{margin:0}
+.gb-a{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:46px;padding:7px 4px;border-bottom:1px solid #C9C7BE;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
+.gb-a>b{flex:none;width:46px;font-size:14px;color:#4F4E49}.gb-t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gb-a>i{flex:none;font-style:normal;font-size:14px;color:#4F4E49}
+.gb-s{flex:0 0 100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+.gb-a:hover{background:#FBF2D8}.gb-a[aria-current]{background:#EAF5FA;box-shadow:inset 0 0 0 2px var(--ink)}.gb-ho{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gb-h{padding:2px 0 8px}.gb-h p{margin:0 0 6px;font-size:15px;line-height:1.6}.gb-h div{display:flex;flex-wrap:wrap;gap:6px}.gb-h a{display:grid;place-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:#FFF3C4;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}@media (max-width:719px){.gb-h a{padding:0 10px}}.gb-h .gb-zu{background:#fff}
+.gb mark{background:#FFE36E;color:inherit;font-weight:700;padding:0 1px}
+.gb-y{min-width:0}.gb-y:focus{outline:0}.gb-yu{position:sticky;top:108px;z-index:4;display:flex;align-items:center;gap:6px;padding:4px 0;background:var(--bg)}.gb-yu b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb-ic,.gb-ka a,.gb-ka button{display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 15px var(--f-hon);text-decoration:none;white-space:nowrap;cursor:pointer}.gb-ic:not([href]){opacity:.35}
+.gb-y h3{margin:18px 0 6px;font-size:16.5px;line-height:1.6}.gb-y p{margin:0 0 12px;font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}.gb-y .gb-b{padding-left:1.1em;position:relative}.gb-b::before{content:"";position:absolute;left:.15em;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--ink)}.gb-y .gb-n{margin:0 0 8px;font-size:14px;line-height:1.75;color:#4F4E49}
+.gb-y .gb-ka{display:flex;gap:8px;margin:16px 0}.gb-e{overflow:auto;border:1.5px solid var(--ink);border-radius:12px;scroll-margin-top:170px;-webkit-overflow-scrolling:touch}.gb-e .gb-dan{min-width:820px;border:0}
+.gb-kami{display:grid;gap:8px;max-width:560px}.gb-kami:has(.gb-e){max-width:none}.gb-kami>*{min-width:0}.gb-dan{position:relative;overflow:hidden;background:#fff}.gb-kami>.gb-dan{margin:0 -8px}.gb-dan img{position:absolute;display:block;max-width:none;height:auto}.gb-iro{position:absolute;background:#FFD21F;mix-blend-mode:multiply;border-radius:2px;scroll-margin:180px}.gb-ji{scroll-margin-top:170px}
+@media (min-width:860px){.gb-e .gb-dan{min-width:0}}
+.gb-y mark{scroll-margin:180px}
+.gb-yo .gb-l,.gb-yo>.gb-n{display:none!important}
+/* PC・タブレットは、上の1行だけ。読んでいる時は紙面を画面の横いっぱいに（2026-12-30 依頼「PCも全画面で」） */
+body:has(.gb) .z5,.gb-ic[hidden]{display:none}
+@media (min-width:720px){
+ .gb{max-width:none}.gb-ue{flex-wrap:nowrap;min-height:56px;padding:6px 124px 6px 0}body:has(.gb) .ks{top:6px}
+ .gb-f{display:contents}.gb-ue h1{order:1;flex:none;margin-right:6px}.gb-f input{order:2;flex:0 1 460px;width:auto;min-width:0;height:44px}.gb-ue select{order:3;flex:0 1 auto}.gb-p{order:4;flex:none;margin-left:auto;font-size:15px}.gb-f .gb-ic{order:5}
+ .gb-yo .gb-ue h1,.gb-yu,.gb-p:empty{display:none}.gb-yo .gb-kami{max-width:none}.gb-y .gb-ji{max-width:760px}
+}
+@media (min-width:860px){.gb-l{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+@media (max-width:719px){.gb{padding:0 12px 16px}}
+/* スマホは紙面を広く。探す所・もどる・前・次は、下の1行だけ（2026-12-30 依頼「じてんのように」） */
+@media (max-width:719px){
+ .gb-p{display:none}body:has(.gb){padding-bottom:62px!important}body:has(.gb) .ks{position:absolute}
+ .gb-ue{position:static;min-height:52px;padding:4px 0}.gb-yo .gb-ue>:not(.gb-f){display:none}.gb-yo .gb-ue{min-height:0;padding:0}
+ .gb-f{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-top:2px solid var(--ink)}
+ .gb-f input{flex:1;min-width:0;width:0;height:46px;padding:0 10px 0 14px}
+ .gb-f .gb-ic{flex:none}.gb-f .gb-mo{margin:0 -4px 0 -6px}.gb-f .gb-ic{padding:0}
+ .gb-yu{position:static;min-height:50px;padding:0 52px 0 0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ill-m-okuru" data-vb="0 0 96 96"><title>封筒と、上を向いた矢印</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="44" width="72" height="40" rx="5" fill="#FCFBF7"/>
+<path d="M12 49 48 72 84 49" fill="#3A6EA5"/>
+<path d="M12 82 38 62M84 82 58 62" fill="none" stroke-width="2.2"/>
+<path d="M42 40V22H32L48 6l16 16H54v18z" fill="#D2552A"/>
+</g></g><g id="ill-m-bansho" data-vb="0 0 96 96"><title>重なった実践の写真</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 48 50)"><rect x="18" y="22" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<g transform="rotate(7 48 50)"><rect x="20" y="20" width="56" height="50" rx="4" fill="#FCFBF7"/></g>
+<rect x="20" y="28" width="56" height="48" rx="4" fill="#FCFBF7"/>
+<rect x="26" y="34" width="44" height="26" rx="2" fill="#A9E1F5"/>
+<path d="M26 60 40 44l10 10 10-12 10 18z" fill="#1F5C3F" stroke-width="2.2"/>
+<circle cx="62" cy="39" r="4" fill="#E8C547" stroke-width="2.2"/>
+<path d="M28 67h30M28 72h20" fill="none" stroke-width="2.6"/>
+</g></g><g id="ill-m-nittei" data-vb="0 0 96 96"><title>日づけに印のついたカレンダー</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 10v14M68 10v14" fill="none" stroke-width="5"/>
+<rect x="12" y="20" width="72" height="66" rx="5" fill="#FCFBF7"/>
+<path d="M17 20h62a5 5 0 0 1 5 5v13H12V25a5 5 0 0 1 5-5z" fill="#D2552A"/>
+<rect x="21" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="61" y="46" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="21" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<rect x="41" y="64" width="14" height="10" rx="2" fill="#E8C547" stroke-width="2.2"/>
+<rect x="61" y="64" width="14" height="10" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<circle cx="48" cy="69" r="11" fill="none" stroke="#D2552A" stroke-width="3.4"/>
+</g></g><g id="ill-m-komari" data-vb="0 0 96 96"><title>はてなの入った、ふきだし</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14h56a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10H52L30 88l5-22H20a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#FCFBF7"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke-width="10"/>
+<path d="M39 33q0-9 9-9t9 8q0 6-6 9-3 2-3 6" fill="none" stroke="#D2552A" stroke-width="5.6"/>
+<circle cx="48" cy="57" r="4.6" fill="#1C1C1A" stroke="none"/>
+<circle cx="48" cy="57" r="2.4" fill="#D2552A" stroke="none"/>
+</g></g><g id="ill-m-hajime" data-vb="0 0 96 96"><title>5段の階段と、いちばん上の旗</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M77 24V8" fill="none" stroke-width="4"/>
+<path d="M77 6 92 12 77 18z" fill="#E8C547"/>
+<rect x="8" y="74" width="16" height="10" rx="2" fill="#A9E1F5"/>
+<rect x="23" y="61" width="16" height="23" rx="2" fill="#E8C547"/>
+<rect x="38" y="48" width="16" height="36" rx="2" fill="#2FBA68"/>
+<rect x="53" y="35" width="16" height="49" rx="2" fill="#3A6EA5"/>
+<rect x="68" y="22" width="16" height="62" rx="2" fill="#D2552A"/>
+<path d="M6 86h84" fill="none" stroke-width="3"/>
+</g></g><g id="ill-m-about" data-vb="0 0 96 96"><title>黒板</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 66 18 86M70 66l8 20" fill="none" stroke-width="4"/>
+<rect x="10" y="14" width="76" height="52" rx="3" fill="#1F5C3F"/>
+<path d="M20 30h34M20 40h44M20 50h26" fill="none" stroke="#FCFBF7" stroke-width="3.4"/>
+<path d="M58 46l7 8 13-18" fill="none" stroke="#E8C547" stroke-width="5"/>
+<rect x="8" y="64" width="80" height="8" rx="3" fill="#E8C547"/>
+</g></g><g id="ill-m-news" data-vb="0 0 96 96"><title>新聞</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(5 48 50)"><rect x="22" y="16" width="58" height="60" rx="3" fill="#FCFBF7"/></g>
+<rect x="12" y="24" width="62" height="58" rx="3" fill="#FCFBF7"/>
+<rect x="18" y="30" width="50" height="12" rx="2" fill="#D2552A"/>
+<rect x="18" y="48" width="22" height="18" rx="2" fill="#A9E1F5" stroke-width="2.2"/>
+<path d="M46 51h22M46 57h22M46 63h16M18 72h50M18 77h32" fill="none" stroke-width="2.4"/>
+</g></g><g id="ill-m-monka" data-vb="0 0 96 96"><title>表紙に「文」の字がある緑の冊子</title><g stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(8 52 50)"><rect x="30" y="14" width="50" height="66" rx="3" fill="#A9E1F5"/></g>
+<rect x="18" y="14" width="54" height="70" rx="3" fill="#2FBA68"/>
+<path d="M26 14v70" fill="none" stroke-width="2.4"/>
+<rect x="33" y="26" width="32" height="34" rx="3" fill="#FCFBF7"/>
+<path d="M49 30v4M38 36h22M42 38c3 9 8 15 16 18M56 38c-3 9-8 15-16 18" fill="none" stroke-width="3"/>
+<path d="M34 70h30M34 76h18" fill="none" stroke="#FCFBF7" stroke-width="3"/>
+</g></g></defs></svg><nav class="obi" aria-label="みんなの特活ひろば（仮）の中の、8 の行き先">
+  <div class="obi-uchi">
+    <ul class="obi-l">
+      <li class="o--okuru"><a class="obi-s p--okuru s--okuru" href="okuru.html#okuru"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-okuru"/></svg></span><span class="obi-ji" data-en="Send" data-ar="أرسل">送る</span></a></li>
+      <li class="o--bansho"><a class="obi-s p--bansho s--bansho" href="bansho.html#bansho"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-bansho"/></svg></span><span class="obi-ji" data-en="Practices" data-ar="الممارسات">実践集</span></a></li>
+      <li class="o--ima"><a class="obi-s p--atsumaru s--ima" href="atsumaru.html#ima"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-nittei"/></svg></span><span class="obi-ji" data-en="Societies" data-ar="الجمعيات">研究会</span></a></li>
+      <li class="o--komari"><a class="obi-s p--komari s--komari" href="komari.html#komari"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-komari"/></svg></span><span class="obi-ji" data-en="Questions" data-ar="الأسئلة">お悩み</span></a></li>
+      <li class="o--manabu"><a class="obi-s p--manabu s--manabu" href="manabu.html#manabu"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-hajime"/></svg></span><span class="obi-ji" data-en="Tools" data-ar="أدوات">グッズ</span></a></li>
+      <li class="o--about"><a class="obi-s p--shiru s--about" href="shiru.html#about"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-about"/></svg></span><span class="obi-ji" data-en="About Tokkatsu" data-ar="عن توكاتسو">特活とは</span></a></li>
+      <li class="o--news"><a class="obi-s p--news s--news obi-ima" href="news.html" aria-current="page"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-news"/></svg></span><span class="obi-ji" data-en="News" data-ar="الأخبار">ニュース</span></a></li>
+      <li class="o--monka"><a class="obi-s p--shiru s--monka" href="shiru.html#monka"><span class="obi-e" aria-hidden="true"><svg viewBox="0 0 96 96" focusable="false"><use href="#ill-m-monka"/></svg></span><span class="obi-ji" data-en="MEXT documents" data-ar="وثائق وزارة التعليم">文科省資料</span></a></li>
+    </ul>
+  </div>
+</nav>
+<div class="gb" id="gb">
+<div class="gb-ue"><h1>答申の原文</h1><select id="gb-c" aria-label="章をえらぶ"></select>
+<form class="gb-f" id="gb-f" role="search"><a class="gb-mo" id="gb-m" href="index.html#v=manabu" aria-label="資料へもどる"></a><input id="gb-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ことばで引く（例：合意形成）" aria-label="原文をことばで引く"><b class="gb-p" id="gb-p"></b><a class="gb-ic" id="gb-1" aria-label="前のページ" hidden>前</a><a class="gb-ic" id="gb-2" aria-label="次のページ" hidden>次</a></form></div>
+<p class="gb-n" id="gb-n" role="status">読みこんでいます。</p>
+<div class="gb-h" id="gb-h" hidden><p>聞こえたことばを入れると、原文のページが出ます。</p><div><a class="gb-zu" href="toshin-an.html">図解を見る</a></div></div>
+<div class="gb-2"><ol class="gb-l" id="gb-l"></ol><article class="gb-y" id="gb-y" tabindex="-1" hidden></article></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D,S={k:'tokkatsu',q:'',p:null},PDF='https://www.mext.go.jp/content/20261224-mxt_kyoiku01-000054339_01.pdf';
+/* 子ども→子供 のように、原文の書き方でも引く */
+var KAE=[['子ども','子供'],['こども','子供'],['特活','特別活動'],['話し合い','話合い'],['話し合う','話し合'],['キャリアパスポート','キャリア・パスポート'],['学活','学級活動'],['委員会','児童会'],['総合的な学習','総合的な探究'],['めあて','目標'],['学級会','学級活動']];
+var KOTOBA=['合意形成','意思決定','話合い','学級活動','児童会','クラブ活動','学校行事'];
+function nor(s){return s.replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).toLowerCase()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* ことばを分け、1つのことばに言いかえを付ける */
+function go(q){return nor(q).split(/[\s　]+/).filter(Boolean).map(function(w){var r=[w];KAE.forEach(function(k){if(w.indexOf(k[0])>=0&&w.indexOf(k[1])<0)r.push(w.split(k[0]).join(k[1]))});return r})}
+function aru(s,g){return g.some(function(w){return s.indexOf(w)>=0})}
+function iro(e,t,G){var n=nor(t),i=0,L=[].concat.apply([],G);while(i<t.length){var b=-1,l=0;L.forEach(function(w){var j=n.indexOf(w,i);if(j>=0&&(b<0||j<b||(j===b&&w.length>l))){b=j;l=w.length}});if(b<0)break;if(b>i)e.appendChild(document.createTextNode(t.slice(i,b)));e.appendChild(el('mark','',t.slice(b,b+l)));i=b+l}e.appendChild(document.createTextNode(t.slice(i)));return e}
+function sagasu(G,k){var c=D.sho.findIndex(function(x){return x[0]===k});return D.p.filter(function(x){return(c<0||x.c===c)&&G.every(function(g){return aru(x.n,g)})}).map(function(x){return[x,G.length&&G.some(function(g){return aru(x.h,g)})?0:1]}).sort(function(a,b){return a[1]-b[1]||a[0].p-b[0].p}).map(function(a){return a[0]})}
+function kaki(o){var h='#k='+o.k+(o.q?'&q='+encodeURIComponent(o.q):'')+(o.p!=null?'&p='+o.p:'');return h}
+function yomu(){var o={k:'tokkatsu',q:'',p:null};location.hash.slice(1).split('&').forEach(function(x){var a=x.split('=');try{if(a[0]==='q')o.q=decodeURIComponent(a[1]||'');if(a[0]==='k')o.k=a[1];if(a[0]==='p'&&/^\d+$/.test(a[1]))o.p=+a[1]}catch(e){}});return o}
+function ichiran(){var G=go(S.q),R=sagasu(G,S.k),k=S.k,t='';
+ if(G.length&&!R.length&&k!=='zenbu'){R=sagasu(G,'zenbu');if(R.length)t='この章にはないので、ほかの章から出しています。'}
+ $('gb-n').textContent=t||(G.length&&!R.length?'「'+S.q+'」は見つかりません。短いことばで引いてみてください。':'');$('gb-n').hidden=!$('gb-n').textContent;
+ /* 何も入れていない時だけ、使い方の一言と、よく出ることば */
+ var H=$('gb-h');H.hidden=!!S.q||S.p!=null;if(H.lastChild.children.length<2)KOTOBA.forEach(function(w){H.lastChild.insertBefore(el('a','gb-kt',w),H.lastChild.lastChild)});[].forEach.call(H.querySelectorAll('.gb-kt'),function(a){a.href=kaki({k:S.k,q:a.textContent})});
+ var l=$('gb-l');l.textContent='';
+ R.forEach(function(x){var li=el('li'),a=el('a','gb-a');a.href=kaki({k:S.k,q:S.q,p:x.p});if(x.p===S.p)a.setAttribute('aria-current','true');
+  a.appendChild(el('b','','p.'+x.p));var s=el('span','gb-t');iro(s,x.t,G);a.appendChild(s);
+  if(k==='zenbu'||t)a.appendChild(el('i','',D.sho[x.c][1]));
+  if(G.length){var d=x.d.filter(function(r){return r[0]!=='h'&&aru(nor(r[1]),G[0])})[0]||x.d.filter(function(r){return aru(nor(r[1]),G[0])})[0];if(d){var n=nor(d[1]),j=Math.min.apply(0,G[0].map(function(w){var v=n.indexOf(w);return v<0?1e9:v})),z=Math.max(0,j-10);a.appendChild(iro(el('span','gb-s'),(z?'…':'')+d[1].slice(z,z+90),G))}}
+  li.appendChild(a);l.appendChild(li)});
+ if(G.length&&R.length&&k!=='zenbu'&&!t){var li=el('li'),a=el('a','gb-a gb-ho','ほかの章からも引く');a.href=kaki({k:'zenbu',q:S.q});li.appendChild(a);l.appendChild(li)}
+}
+/* 紙面：2段組みは、左の段・右の段に分けて幅いっぱいに。引いたことばの場所に色を重ねる */
+var HIRO=matchMedia('(min-width:860px)');HIRO.addEventListener('change',function(){if(D)hon()});
+function haba(c){var v=D.hb[c];return v==null?1:v}
+function basho(x,G){var L=[].concat.apply([],G),O=[];x.d.forEach(function(r){var n=nor(r[1]);L.forEach(function(w){for(var i=n.indexOf(w);i>=0;i=n.indexOf(w,i+w.length)){var o=0;r[2].forEach(function(h){var a=Math.max(i,o),b=Math.min(i+w.length,o+h[4]);if(a<b){var s=0,p=0,q=0;for(var c=o;c<o+h[4];c++){var v=haba(r[1][c]||'');if(c<a)p+=v;if(c<b)q+=v;s+=v}var z=(h[2]-h[0])/s;O.push([h[0]+p*z,h[1],h[0]+q*z,h[3]])}o+=h[4]})}})});return O}
+function kami(x,G){var K=el('div','gb-kami'),I=basho(x,G);(x.w?(HIRO.matches?[x.w.reduce(function(a,b){return[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]})]:x.w):[[0,0,780,540]]).forEach(function(w,n){var W=w[2]-w[0],H=w[3]-w[1],d=el('div','gb-dan'),i=new Image();d.style.aspectRatio=W+'/'+H;
+ i.src='downloads/'+x.e;i.alt=n?'':'答申 本文 p.'+x.p+' の紙面。文字は下の「文字だけで読む」で読めます';i.style.cssText='width:'+780/W*100+'%;left:'+-w[0]/W*100+'%;top:'+-w[1]/H*100+'%';d.appendChild(i);
+ I.forEach(function(h){if(h[0]<w[0]-2||h[0]>=w[2]||h[1]<w[1]-2||h[1]>=w[3])return;var m=el('i','gb-iro');m.style.cssText='left:'+(h[0]-w[0])/W*100+'%;top:'+(h[1]-w[1])/H*100+'%;width:'+(h[2]-h[0])/W*100+'%;height:'+(h[3]-h[1])/H*100+'%';d.appendChild(m)});
+ if(x.w)K.appendChild(d);else{var o=el('div','gb-e');o.tabIndex=0;o.appendChild(d);K.appendChild(o)}});return K}
+function hon(){var y=$('gb-y'),x=S.p!=null&&D.p[S.p];$('gb').classList.toggle('gb-yo',!!x);y.hidden=!x;y.textContent='';
+ /* 下の1行：読んでいる時の ← は一覧へ、一覧の時の ← は資料へ */
+ $('gb-m').href=x?kaki({k:S.k,q:S.q}):'index.html#v=manabu';$('gb-m').setAttribute('aria-label',x?'一覧へもどる':'資料へもどる');
+ [['gb-1',-1],['gb-2',1]].forEach(function(v){var a=$(v[0]);a.hidden=!x;a.removeAttribute('href');if(x&&D.p[x.p+v[1]])a.href=kaki({k:S.k,q:S.q,p:x.p+v[1]})});
+ $('gb-p').textContent=x?'p.'+x.p:'';
+ if(!x)return;var G=go(S.q);
+ var u=el('div','gb-yu');u.appendChild(el('b','','p.'+x.p+'　'+D.sho[x.c][1]));y.appendChild(u);
+ var f=el('p','gb-ka'),t=el('div','gb-ji');
+ y.appendChild(kami(x,G));
+ x.d.forEach(function(r){t.appendChild(iro(el(r[0]==='h'?'h3':'p','gb-'+r[0]),r[1],G))});t.hidden=true;
+ var b=el('button','','文字だけで読む');b.type='button';b.setAttribute('aria-expanded','false');b.onclick=function(){var a=t.hidden;t.hidden=!a;b.setAttribute('aria-expanded',a);b.textContent=a?'文字をとじる':'文字だけで読む';if(a)t.scrollIntoView({block:'start'})};f.appendChild(b);
+ var a=el('a','','文科省のPDF');a.href=PDF+'#page='+(x.p+1);a.target='_blank';a.rel='noopener';f.appendChild(a);y.appendChild(f);y.appendChild(t);
+ var z=D.p[x.p+1];if(z)setTimeout(function(){(new Image()).src='downloads/'+z.e},600);
+ var k=y.querySelector('.gb-iro');scrollTo(0,0);if(k)k.scrollIntoView({block:'center'})}
+function dasu(){S=yomu();if(!D)return;if(S.k!=='zenbu'&&!D.sho.some(function(x){return x[0]===S.k}))S.k='tokkatsu';$('gb-c').value=S.k;if(document.activeElement!==$('gb-q'))$('gb-q').value=S.q;ichiran();hon()}
+var T;$('gb-q').oninput=function(){clearTimeout(T);T=setTimeout(function(){history.replaceState(null,'',kaki({k:S.k,q:$('gb-q').value.trim()}));dasu();scrollTo(0,0)},160)};
+/* 押したら前のことばを選んだ形に（すぐ次のことばを打てる）。字を打つ板が出たら、その上へ */
+$('gb-q').onfocus=function(){var q=this;setTimeout(function(){q.select()},0)};
+var V=window.visualViewport;if(V){var ue=function(){var k=V.scale>1.01?0:Math.max(0,innerHeight-V.height-V.offsetTop);document.documentElement.style.setProperty('--kb',k+'px')};V.addEventListener('resize',ue);V.addEventListener('scroll',ue)}
+$('gb-f').onsubmit=function(e){e.preventDefault();clearTimeout(T);history.replaceState(null,'',kaki({k:S.k,q:$('gb-q').value.trim()}));$('gb-q').blur();dasu()};
+$('gb-c').onchange=function(){location.hash=kaki({k:this.value,q:S.q})};
+addEventListener('hashchange',dasu);
+S=yomu();$('gb-q').value=S.q;
+fetch('downloads/toshin-genbun.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;
+ d.p.forEach(function(x){x.n=nor(x.d.map(function(r){return r[1]}).join('\n'));x.h=nor(x.d.filter(function(r){return r[0]==='h'}).map(function(r){return r[1]}).join('\n'))});
+ var c=$('gb-c');d.sho.concat([['zenbu','ぜんぶの章']]).forEach(function(x){var o=el('option','',x[1]);o.value=x[0];c.appendChild(o)});c.insertBefore(c.lastChild,c.children[1]);dasu();if(HIRO.matches&&S.p==null)$('gb-q').focus()
+}).catch(function(){$('gb-n').textContent='原文を読みこめませんでした。電波のよい所で、もう一度開いてください。'});
+})();
+</script>
+</body>
+</html>

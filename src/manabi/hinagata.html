@@ -52,15 +52,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .ms-hanrei i { width: 20px; height: 20px; }
 .ms-kenlist { margin: 2px 0; font-size: 15px; }
 @media (max-width: 600px) { .ms-ken { font-size: 10px; border-radius: 3px; } .ms-chizu { gap: 2px; } }
-.mn-bar { background: var(--bg); padding: 8px 0 10px; border-bottom: 1.5px solid #d9d4c7; margin-bottom: 12px; }
-.mn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.mn-chips button { min-height: 44px; font: inherit; font-family: var(--f-maru); font-weight: 700; font-size: 14px; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 14px; cursor: pointer; }
-.mn-chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.mn-chips2 button { border-width: 1.5px; font-size: 14px; }
-.mn-chips2 { margin-top: 6px; }
-.mn-chips { align-items: center; }
-.mn-chips-mi { font-size: 14px; color: var(--mute); width: 2.5em; }
-.mn-kensaku { margin-top: 8px; width: 100%; max-width: 420px; min-height: 44px; font: inherit; font-size: 16px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-sizing: border-box; }
+.mn-bar { display: flex; gap: 8px; padding: 6px 0 10px; border-bottom: 1.5px solid #d9d4c7; margin-bottom: 12px; }
+.mn-erabu { flex: 0 1 300px; min-width: 0; height: 44px; font: 700 16px/1.3 var(--f-maru); color: var(--ink); -webkit-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/18px; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 34px 4px 12px; text-overflow: ellipsis; }
+.mn-kensaku { flex: 1 1 0; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-sizing: border-box; }
 .mn-h { font-family: var(--f-maru); font-weight: 900; font-size: 20px; margin: 22px 0 8px; scroll-margin-top: 80px; }
 .mn-card { background: #fff; border: 2px solid var(--ink); border-radius: 14px; margin-bottom: 10px; }
 .mn-card summary { list-style: none; cursor: pointer; padding: 12px 16px; min-height: 44px; }
@@ -68,7 +62,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .mn-dai { font-family: var(--f-maru); font-weight: 700; font-size: 17px; display: block; }
 .mn-tag { display: inline-block; font-size: 14px; border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; margin-right: 6px; }
 .mn-tag.mn-qa { background: var(--men-ki); }
-.mn-mijika { display: block; font-size: 15px; color: #3d3c38; margin-top: 4px; }
 .mn-moto { font-size: 14px; color: var(--mute); }
 .mn-hiraku { font-family: var(--f-maru); font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--ink); float: right; margin-left: 8px; }
 .mn-card[open] .mn-hiraku .mn-k1, .mn-hiraku .mn-k2 { display: none; }
@@ -76,12 +69,16 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .mn-naka { padding: 0 16px 14px; border-top: 1.5px dashed #d9d4c7; }
 .mn-toi { background: var(--men-ki); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; font-size: 15px; }
 .mn-naka ul { margin: 8px 0 4px 1.2em; padding: 0; font-size: 15px; line-height: 1.8; }
+.mn-toi b { display: block; font-size: 14px; }
+.mn-card:not([open]) .mn-tag { display: none; }
+.mn-motto { margin: 12px 0 8px; } .mn-motto summary { list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:700 15px var(--f-maru)} .mn-motto[open] summary { margin-bottom: 8px; } .mn-motto summary::-webkit-details-marker { display: none; }
+@media (min-width: 720px) { .mn-narabi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } .mn-card { margin: 0; } .mn-card[open] { grid-column: 1 / -1; } .mn-card summary { display: flex; align-items: center; gap: 10px; } .mn-card .mn-dai { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; } .mn-card .mn-hiraku { order: 9; float: none; flex: none; } .mn-card:not([open]) .mn-hiraku { font-size: 0; border: 0; width: 10px; height: 10px; margin: 0 6px 5px 0; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(45deg); } .mn-kuwa, .mn-naka ul { max-width: 44em; } .mn-motto summary { max-width: 260px; } }
 .mn-sagasu { font-size: 14px; color: var(--ink); background: var(--men-sora); border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; }
 .mn-nashi { color: var(--mute); }
 /* 2026-12-28 依頼：ミトリと同じ角ゴシックに（前は BIZ UDPゴシック） */
 .ms-wrap, .ms-wrap * { font-family: var(--f-hon) !important; }
 .ms-title, .mn-h, .mn-dai, .mn-zu-dai { font-weight: 700; }
-.mn-kuwa { font-size: 16px; line-height: 1.9; margin: 10px 0 4px; }
+.mn-kuwa { font-size: 16px; line-height: 1.8; margin: 10px 0 0; }
 .mn-lb { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 12px; }
 .mn-zu { margin: 12px 0 6px; padding: 12px; background: var(--bg); border: 1.5px solid #d9d4c7; border-radius: 12px; }
 .mn-zu-dai { font-size: 15px; margin: 0 0 8px; }
@@ -125,9 +122,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
   <p class="ms-sub">オープンチャット「みんなの特活ひろば（仮）」で先生たちが教えあったことを、内容ごとに整理しました。名前・学校名は出していません。（<span id="mn-kikan"></span>）</p>
   <!--MIHON-->
   <div class="mn-bar">
-    <div class="mn-chips" id="mn-bun" role="group" aria-label="内容で分ける"></div>
-    <div class="mn-chips mn-chips2" id="mn-kata" role="group" aria-label="形でしぼる"></div>
-    <input class="mn-kensaku" id="mn-q" type="search" placeholder="ことばでさがす（例：議題・板書・司会）" aria-label="ことばでさがす">
+    <select class="mn-erabu" id="mn-bun" aria-label="内容をえらぶ"><option value="">すべての内容</option></select>
+    <input class="mn-kensaku" id="mn-q" type="search" placeholder="ことばでさがす" aria-label="ことばでさがす">
   </div>
   <div id="mn-list"></div>
   <p class="ms-chu">まとめはサイトの係が要点をまとめ直したものです。元の話は、LINE のオープンチャットの右上の虫めがね（トーク内検索）に、各まとめの「探すとき」のことばを入れると見つかります。</p>
@@ -136,25 +132,16 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 (function () {
   var D = /*MANABI*/[];
   var BUN = ['学級会・話し合い', '学級活動(2)(3)・キャリア', '児童会・委員会', 'クラブ活動', '学校行事', '学級経営・集団づくり', '評価・指導計画', '学習指導要領・答申', '研究・授業づくり', '板書・ICT・道具'];
-  var KATA = ['実践の紹介', '質問と答え', '考え方', '資料・本の紹介', '研究会の学び'];
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function hi(s) { var m = String(s).match(/^(\d+)-(\d+)-(\d+)/); return m ? (+m[2]) + '月' + (+m[3]) + '日' : ''; }
-  var ima = { bun: '', kata: '' };
+  var ima = { bun: '' };
   var hs = D.map(function (x) { return x.hi; }).sort();
   if (hs.length) $('mn-kikan').textContent = hi(hs[0]) + '〜' + hi(hs[hs.length - 1]) + 'のトークから';
-  function chips(box, list, key) {
-    box.appendChild(el('span', 'mn-chips-mi', key === 'bun' ? '内容' : '形'));
-    [''].concat(list).forEach(function (v) {
-      var f = key === 'bun' ? 'bunrui' : 'katachi';
-      if (v && !D.some(function (x) { return x[f] === v; })) return;
-      var b = el('button', null, v || 'すべて'); b.type = 'button'; b.dataset.v = v;
-      b.onclick = function () { ima[key] = v; kaku(); if (key === 'bun') { var h = $('mn-list').querySelector('.mn-h'); if (h) h.scrollIntoView({ block: 'start' }); } };
-      box.appendChild(b);
-    });
-  }
   var hq = decodeURIComponent(location.hash.slice(1)); if (BUN.indexOf(hq) >= 0) ima.bun = hq;
-  chips($('mn-bun'), BUN, 'bun'); chips($('mn-kata'), KATA, 'kata');
+  BUN.forEach(function (v) { if (!D.some(function (x) { return x.bunrui === v; })) return; var o = el('option', null, v); o.value = v; $('mn-bun').appendChild(o); });
+  $('mn-bun').value = ima.bun; if ($('mn-bun').selectedIndex < 0) { ima.bun = ''; $('mn-bun').value = ''; }
+  $('mn-bun').onchange = function () { ima.bun = this.value; kaku(); };
   $('mn-q').oninput = kaku;
   function zu(z) {
     var w = el('div', 'mn-zu'); w.setAttribute('role', 'img');
@@ -188,19 +175,20 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     w.setAttribute('aria-label', (z.dai || '図') + '。' + ji.join('。'));
     return w;
   }
+  function dan(t) { return t.split(/(?<=。)(?![」』）])/).reduce(function (a, s) { var n = a.length - 1; if (n < 0 || a[n].length > 60) a.push(s); else a[n] += s; return a; }, []); }
   function card(x) {
     var d = el('details', 'mn-card'), s = el('summary');
     var hk = el('span', 'mn-hiraku'); hk.appendChild(el('span', 'mn-k1', 'くわしく')); hk.appendChild(el('span', 'mn-k2', 'とじる')); s.appendChild(hk);
     s.appendChild(el('span', 'mn-tag' + (x.katachi === '質問と答え' ? ' mn-qa' : ''), x.katachi));
     s.appendChild(el('span', 'mn-dai', x.dai));
-    s.appendChild(el('span', 'mn-mijika', x.matome));
     d.appendChild(s);
     var n = el('div', 'mn-naka');
-    if (x.toi) n.appendChild(el('p', 'mn-toi', '質問：' + x.toi));
-    if (x.kuwashiku) n.appendChild(el('p', 'mn-kuwa', x.kuwashiku));
+    /* お悩み → 答え → 図 → まねできるところ。長い文は、押した人だけに出す（2026-12-31） */
+    if (x.toi) { var ty = el('div', 'mn-toi'); ty.appendChild(el('b', null, 'お悩み')); ty.appendChild(el('span', null, x.toi)); n.appendChild(ty); }
+    dan(x.matome).forEach(function (t) { n.appendChild(el('p', 'mn-kuwa', t)); });
     if (x.zu) n.appendChild(zu(x.zu));
-    if (x.pointo && x.pointo.length) n.appendChild(el('div', 'mn-lb', 'まねできるところ'));
-    if (x.pointo && x.pointo.length) { var u = el('ul'); x.pointo.forEach(function (p) { u.appendChild(el('li', null, p)); }); n.appendChild(u); }
+    if (x.pointo && x.pointo.length) { n.appendChild(el('div', 'mn-lb', 'まねできるところ')); var u = el('ul'); x.pointo.forEach(function (p) { u.appendChild(el('li', null, p)); }); n.appendChild(u); }
+    if (x.kuwashiku) { var mo = el('details', 'mn-motto'); mo.appendChild(el('summary', null, 'もっとくわしく')); dan(x.kuwashiku).forEach(function (t) { mo.appendChild(el('p', 'mn-kuwa', t)); }); n.appendChild(mo); }
     n.appendChild(el('div', 'mn-moto', (x.dare || 'グループの先生') + '・' + hi(x.hi)));
     if (x.sagasu) {
       var sg = el('p', 'mn-sagasu');
@@ -212,22 +200,20 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     return d;
   }
   function kaku() {
-    [].forEach.call($('mn-bun').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ima.bun)); });
-    [].forEach.call($('mn-kata').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === ima.kata)); });
     var q = $('mn-q').value.trim(), L = $('mn-list'); L.innerHTML = '';
     var aru = 0;
     BUN.forEach(function (bn) {
       if (ima.bun && ima.bun !== bn) return;
       var xs = D.filter(function (x) {
-        return x.bunrui === bn && (!ima.kata || x.katachi === ima.kata) &&
+        return x.bunrui === bn &&
           (!q || (x.dai + x.matome + (x.kuwashiku || '') + (x.toi || '') + (x.pointo || []).join('')).indexOf(q) >= 0);
       }).sort(function (a, b) { return a.hi < b.hi ? 1 : -1; });
       if (!xs.length) return;
       aru += xs.length;
       L.appendChild(el('h2', 'mn-h', bn));
-      xs.forEach(function (x) { L.appendChild(card(x)); });
+      var g = el('div', 'mn-narabi'); xs.forEach(function (x) { g.appendChild(card(x)); }); L.appendChild(g);
     });
-    if (!aru) L.appendChild(el('p', 'mn-nashi', 'あてはまる学びはありません。しぼりを「すべて」にもどしてみてください。'));
+    if (!aru) L.appendChild(el('p', 'mn-nashi', 'あてはまる学びはありません。「すべての内容」にもどすか、ことばを変えてみてください。'));
   }
   kaku();
 })();

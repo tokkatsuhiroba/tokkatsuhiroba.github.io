@@ -350,7 +350,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
       B.appendChild(el('span', 'ms-n', b[1] + '校' + (b[1] === mx && mx > 0 ? '（最多）' : '')));
     });
     c.appendChild(B);
-    c.appendChild(el('p', 'ms-chu', 'いちばん多い所は、緑の棒と「（最多）」の字で示しています。' + (k.yomenai ? '回数が読みとれなかった答え ' + k.yomenai + '件は、数に入れていません。' : '')));
+    if (k.yomenai) c.appendChild(el('p', 'ms-chu', '回数が読みとれなかった答え ' + k.yomenai + '件は、数に入れていません。'));
     N.appendChild(c);
     c = card('答えのあった都道府県');
     var KT = [['北海道',12,0],['青森',12,1],['秋田',11,2],['岩手',12,2],['石川',8,3],['富山',9,3],['新潟',10,3],['山形',11,3],['宮城',12,3],
@@ -386,7 +386,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
     if (s.toshin && s.toshin.length) {
       c = card('答申では'); c.className += ' ms-toshin';
       s.toshin.forEach(function (x) { var q = el('blockquote', null, '「' + x.q + '」'); q.appendChild(el('cite', null, x.p)); c.appendChild(q); });
-      var a = el('a', 'ms-a', '答申を原文で読む'); a.href = 'toshin-an.html'; c.appendChild(a);
+      var a = el('a', 'ms-a', '答申を図解で読む'); a.href = 'toshin-an.html'; c.appendChild(a);
       N.appendChild(c);
     }
     if (s.yarikata) { c = card('少ない回数でも工夫しているやり方'); c.className += ' ms-kore'; var p = el('p', null, s.yarikata); p.style.margin = '0 0 8px'; c.appendChild(p); if (s.yarikata_saki) { var ya = el('a', 'ms-a', 'みんなの学びで読む'); ya.href = s.yarikata_saki; c.appendChild(ya); } N.appendChild(c); }

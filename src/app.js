@@ -190,6 +190,7 @@
       org_ja:'全国道徳特別活動研究会', org_ar:'الجمعية الوطنية لبحوث التربية الأخلاقية والأنشطة الخاصة',
       venue:'葛飾区立幸田小学校', place_ja:'東京都葛飾区', place_ar:'كاتسوشيكا، طوكيو',
       about_ja:'9:30〜16:45（受付9:00）。道徳と特別活動の公開授業／講演：文部科学省 教科調査官 堀田竜次 先生（道徳）・和久井伸彦 先生（特活）／6つから選べる研究部会。参加費2,000円（当日払い）',
+      form:'https://docs.google.com/forms/d/e/1FAIpQLSfUY6H7UkWgq8llK8zGKe5xV4kOGEyO9poexGm10hCbEo1R5w/viewform', poster:'48',
       days:['2027-01-30'], deadline:'2027-01-08', apply_ja:'公式サイトから（締切 1月8日）', url:'https://doutokutokkatukatarukai.jimdofree.com/%E5%85%A8%E5%9B%BD%E5%A4%A7%E4%BC%9A%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/' },
 
     { ja:'北九州市小学校特別活動研究会 冬季研修会', ar:'الدورة الشتوية — جمعية كيتاكيوشو لبحوث الأنشطة الخاصة (الابتدائي)',
