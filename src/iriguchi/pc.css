@@ -1,0 +1,61 @@
+/* PC：長いカードを題だけの2列にして、押したら横いっぱいに開く（2026-12-31 依頼「より使いやすく」。頭に cs- / pc-）
+   しくみ（cs-k・cs-o・cs-h・cs-n）は chiisai.js がスマホと同じものを付けている。スマホと印刷には当てない。 */
+@media screen and (min-width:720px){
+ /* 帯は1段：左に ← と題、まん中に5つ、右に共有（ホームと同じ並び） */
+ .ko{position:sticky!important;top:0;z-index:39;background:#B4E8F4!important;border-bottom:2px solid var(--ink)!important}
+ .ko .uchi{max-width:none!important;padding-inline:14px!important}.ko .uchi::after{display:none!important}
+ .ko-h{font-size:21px!important}
+ .cs-k,.ken,.sec,.naiyo{scroll-margin-top:84px}
+ .sec{padding-block:16px 18px!important}.sec::before,.sec::after{display:none!important}
+ /* 閉じたカード */
+ .cs-k{position:relative}
+ .cs-k>.cs-o{display:block!important;position:absolute;inset-block-start:0;inset-inline-end:0;width:52px;height:48px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+ .cs-k>.cs-o::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:8px;height:8px;margin-top:2px;border:solid var(--ink);border-width:2px 0 0 2px;transform:translateY(-50%) rotate(45deg)}
+ .cs-k:not(.cs-ake)>.cs-o{inset:-1.5px;width:auto;height:auto}.cs-k:not(.cs-ake)>.cs-o::after{margin-top:-3px;transform:translateY(-50%) rotate(225deg)}
+ .cs-k:not(.cs-ake)>.cs-o:hover{background:#1c1c1a0d;border-radius:12px}.cs-o:focus-visible{outline:3px solid #1B5FA8;outline-offset:-3px;border-radius:12px}
+ .bfuda.cs-k,.kotoba.cs-k,.komari-fuda.cs-k,.gt.cs-k,.monka-k.cs-k,.manabu-box.cs-k,.okuru-f.cs-k{margin:0!important;border:1.5px solid var(--ink)!important;border-radius:12px!important;box-shadow:none!important;background:#fff;min-width:0}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;height:50px!important;min-height:0!important;padding:0 40px 0 14px!important;overflow:hidden}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh)>*{display:none!important}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh)>.cs-o,.cs-k:not(.cs-ake,.okuru-g,.gyo--sh)>.cs-n{display:block!important}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh) .cs-h{display:block!important;flex:1;min-width:0;margin:0!important;padding:0!important;font:700 17px/1.4 var(--f-maru)!important;letter-spacing:0!important;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh) .cs-h *{display:inline;font:inherit!important}
+ .cs-k:not(.cs-ake,.okuru-g,.gyo--sh)>.cs-n{flex:none;font-size:15px;color:#4A4944}
+ .cs-ake:not(.okuru-g){grid-column:1/-1}.cs-ake>.cs-h,.cs-ake>.bfuda-me,.cs-ake>.gt-hon>.gt-na{padding-inline-end:44px}
+ /* 2列の入れもの */
+ .bantana,.gtl,.kotoba-ran,.monka-l,.pc-2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important;align-items:start}
+ .kotoba-ran{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .pc-2>:not(.cs-k,.manabu-box){grid-column:1/-1}
+ /* 左の小さい絵（道具・実践） */
+ .gt.cs-k:not(.cs-ake),.bfuda.cs-k:not(.cs-ake){padding-inline-start:0!important}
+ .gt.cs-k:not(.cs-ake)>.gt-hidari,.gt.cs-k:not(.cs-ake)>.gt-hon{display:block!important;margin:0!important}.gt.cs-k:not(.cs-ake)>.gt-hidari{flex:none;width:64px}.gt.cs-k:not(.cs-ake)>.gt-hon{flex:1;min-width:0}
+ .gt.cs-k:not(.cs-ake) .gt-mi{width:64px!important;height:47px!important;padding:0!important;border:0!important;border-inline-end:1.5px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}.gt.cs-k:not(.cs-ake) .gt-mi img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:top}.gt.cs-k:not(.cs-ake) .gt-mi-shita,.gt.cs-k:not(.cs-ake)>.gt-hon>:not(.gt-na){display:none!important}
+ .bfuda.cs-k:not(.cs-ake)>.cs-h{order:2}.bfuda.cs-k:not(.cs-ake)>.bfuda-mado{display:block!important;order:1;flex:none;width:64px;height:47px;min-height:0;margin:0!important;padding:0!important;border:0!important;border-inline-end:1.5px solid var(--ink)!important;border-radius:0!important;overflow:hidden!important}
+ .bfuda.cs-k:not(.cs-ake)>.bfuda-mado>*{display:none!important}.bfuda.cs-k:not(.cs-ake)>.bfuda-mado>figure:first-of-type{display:block!important;margin:0;width:64px}.bfuda.cs-k:not(.cs-ake)>.bfuda-mado figure>:not(img){display:none!important}.bfuda.cs-k:not(.cs-ake)>.bfuda-mado img{width:64px!important;height:47px!important;max-height:none!important;object-fit:cover}
+ .bfuda.cs-k:not(.cs-ake):not(:has(>.bfuda-mado)){padding-inline-start:14px!important}
+ .cs-ake.manabu-box,.cs-ake.komari-fuda,.cs-ake.bfuda{max-width:none!important;padding:16px 20px!important}
+ .cs-ake .btn,.cs-ake .bansho-b,#news .btn,#kiku .btn,.okuru-f,.motto>summary,.hiraku>summary{box-shadow:none!important}
+ .manabu-box.cs-k>.hiraku:only-of-type>summary{display:none!important}.cs-ake>.manabu-h{font-size:21px!important;margin:0 0 6px!important}
+ /* 実践：さがす所は1行。地図は押したら開く */
+ #sagasu{display:grid;grid-template-columns:minmax(0,1fr);padding:0!important;margin:0 0 10px!important;border:0!important;background:none!important;box-shadow:none!important;gap:0!important}#sagasu[hidden]{display:none}
+ #sagasu .sagasu-gyo--eranbu{display:grid!important;grid-template-columns:minmax(0,1fr) 190px 150px 130px;gap:10px!important}#sagasu .sagasu-e{margin:0!important;width:auto!important;max-width:none!important;min-width:0}#sagasu .sagasu-i,#sagasu .sagasu-s{width:100%!important;min-height:46px!important;height:46px;font-size:16px!important}
+ #sagasu .sagasu-l{font-size:14px!important;margin:0!important}#sagasu .sagasu-kazu,#bansho #sagasu .sagasu-hidari:has(details:not([open])) .chizu{display:none!important}
+ #sagasu:has(.chizu-futa[open]){display:block}#sagasu .chizu-futa[open] .chizu{width:320px;max-width:none;margin:0 auto 14px}
+ .chizu-futa>summary{display:flex!important;align-items:center;min-height:44px;width:max-content;font-size:15px!important}.chizu-futa>summary *{margin:0!important}.chizu-futa>summary .pm{display:none}.chizu-futa>summary::before{content:"";width:8px;height:8px;margin:-4px 8px 0 2px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}.chizu-futa[open]>summary::before{margin-top:4px;transform:rotate(225deg)}
+ /* 特活とは：4つの内容は横に4つ。題の下のくり返しの説明は出さない */
+ .midashi{margin:0 0 10px!important}.midashi .ja{font-size:20px!important}
+ #kai .yomi,#kotoba .yomi,#yotsu .yomi,#monka .yomi,#about .yomi:not(:first-of-type),.kai-ue{display:none!important}
+ #about .yomi{margin:0 auto 12px!important}
+ .yotsu{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}.naiyo{margin:0!important;box-shadow:none!important;border-width:1.5px!important;border-radius:12px!important}.naiyo-e{height:120px!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden}.naiyo-kao{width:46px!important}
+ .naiyo-t{padding:8px 12px 10px!important}.naiyo-t .na,.naiyo-okuru{display:none!important}.naiyo-t h3{font-size:18px!important;margin:0!important}.naiyo-t p{font-size:14px!important;line-height:1.5!important;margin:2px 0 0!important}
+ /* 各地の研究会：1行ずつの2列 */
+ .kaigumi{margin-top:10px!important}.kaigumi-h{margin:0 0 6px!important}.kaiban{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important}
+ .kai{min-height:48px!important;padding:0 14px!important;border-width:1.5px!important;border-radius:12px!important;box-shadow:none!important}.kai-na{font-size:16px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .kaichizu{margin:0 0 6px!important;max-width:none}
+ /* お悩みを書く・道具を送る */
+ #kiku .okuru-f,#komari .okuru-f{max-width:760px;border-width:1.5px!important;padding:16px 20px!important;border-radius:14px!important}#goods-f{margin-top:0!important}#minna-goods{margin:18px 0 8px!important}
+}
+/* しぼりこみで かくした物は、かならず消す（スマホも） */
+.cs-k[hidden],.kotoba[hidden],.bfuda[hidden],.komari-fuda[hidden]{display:none!important}
+/* 帯を1段にするのは、題と5つのボタンがならぶ幅から。それより細いタブレットは、題の下に帯 */
+@media screen and (min-width:960px){.ko+.z5{margin-top:-70px;background:none;border:0;pointer-events:none}.ko+.z5 .z5-l{max-width:400px;transform:translateX(34px);height:70px;align-items:center;box-sizing:border-box;padding:0}.ko+.z5 a{pointer-events:auto}}
+@media screen and (min-width:720px) and (max-width:959px){.z5-l{max-width:470px}.ko{position:static!important}}

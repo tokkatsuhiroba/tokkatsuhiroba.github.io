@@ -70,7 +70,7 @@ KYOYU = '<button type="button" class="ks" aria-label="このページを共有">
 def chiisai(html, js=True):
     """スマホの字・ボタンを小さくし、長いカードを題だけにする（2026-12-29 依頼「画面数もスクロールも減らす」）。最後に当てる。"""
     rd = lambda f: io.open(os.path.join(K, f), encoding='utf-8').read()
-    html = html.replace('</head>', '<style>' + rd('chiisai.css') + '</style></head>', 1)
+    html = html.replace('</head>', '<style>' + rd('chiisai.css') + rd('pc.css') + '</style></head>', 1)
     # 右上の共有ボタン（2026-12-30 依頼「常時、1ボタンで右上に」）
     html = html.replace('</head>', '<style>' + rd('kyoyu.css') + '</style></head>', 1)
     a, z = html.rsplit('</body>', 1)
@@ -103,7 +103,9 @@ def genbun_e(html, f):
 # ホームのいちばん上から、答申の原文をすぐ引く（2026-12-31 依頼「答申を勉強したい人の道具にも」）。欄を押した時に、先に原文の字を取っておく
 HIKU = ('<div class="hk"><p><b>答申を調べる</b><span>ことばを入れると、原文が出ます</span></p><form class="gh ir-hiku" role="search" onsubmit="location.href=\'toshin-genbun.html#k=tokkatsu&q=\'+encodeURIComponent(this.q.value.trim());return false">'
         '<input name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ことばを入れる" aria-label="答申の原文をことばで引く" onfocus="this.onfocus=null;fetch(\'downloads/toshin-genbun.json\').catch(function(){})">'
-        '<button>引く</button></form><p class="hk-r"><i>例</i>' + ''.join('<a href="%s#k=tokkatsu&amp;q=%s">%s</a>' % (GEN, w, w) for w in ('合意形成', '話合い', '学校行事')) + '</p></div>')
+        '<button>引く</button></form><p class="hk-r"><i>例</i>' + ''.join('<a href="%s#k=tokkatsu&amp;q=%s">%s</a>' % (GEN, w, w) for w in ('合意形成', '話合い', '学校行事')) + '</p>'
+        # 前に引いたことばがあれば、例の代わりに出す（この端末の中だけ）
+        '<script>(function(){try{var L=JSON.parse(localStorage.getItem("tk-hiita")||"[]"),r=document.querySelector(".hk-r");if(!L.length)return;r.textContent="";var i=document.createElement("i");i.textContent="前に引いた";r.appendChild(i);L.slice(0,3).forEach(function(w){var a=document.createElement("a");a.textContent=w;a.href="%s#k=tokkatsu&q="+encodeURIComponent(w);r.appendChild(a)})}catch(e){}})()</script></div>' % GEN)
 # 出典は、ここ1か所にまとめる（2026-12-30 依頼「出典はどこかにまとめて」）
 SHUTTEN = '''<section class="sd" id="shutten"><style>.sd{max-width:1080px;margin:0 auto;padding:20px 16px 28px}.sd h2{margin:0 0 6px;font:900 18px/1.4 var(--f-maru)}.sd p{margin:0;font-size:15px;line-height:1.8}</style>
 <h2>このサイトの出典</h2><p>答申の原文：中央教育審議会 答申（令和8年12月24日）本文（文部科学省）。紙面を画面に合わせて切り分け、引いたことばに色を付けています。</p></section>
@@ -124,6 +126,9 @@ def obi5(html, B, f, ugokanai=False):
         html = html.replace('<footer class="foot"', SHUTTEN + '<footer class="foot"', 1)
     html = genbun_e(html, f)
     if not mae:
+        # ほかのページと同じ所に「もどる」を置く
+        if re.search(r'<h1 class="ms-title">|<div class="ut-ue"><h1>', html):
+            html = re.sub(r'(<h1 class="ms-title">|<div class="ut-ue"><h1>)', r'\1<a class="pc-mo" href="index.html#v=manabu" aria-label="資料へもどる"></a>', html, count=1)
         return chiisai(html, False)
     return chiisai(html.replace('</head>', '<style>' + io.open(os.path.join(K, 'obi5.css'), encoding='utf-8').read() + (UGOKANAI if ugokanai else '') + '</style></head>', 1), not ugokanai)
 

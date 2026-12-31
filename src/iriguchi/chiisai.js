@@ -1,4 +1,4 @@
-/* スマホでは、長いカードを題だけにして並べ、押したら開く（見た目は chiisai.css。PC では何も変わらない） */
+/* 長いカードを題だけにして並べ、押したら開く（見た目は、スマホ＝chiisai.css・PC＝pc.css） */
 (function(){
 var sp=matchMedia('(max-width:719px)').matches;
 /* ニュース：日付と「外部」を分ける（スマホは日付だけ）。研究会：スマホは閉じて1行ずつ */
@@ -8,6 +8,10 @@ var sp=matchMedia('(max-width:719px)').matches;
 var K=[].slice.call(document.querySelectorAll('#news .gyo--sh,.okuru-g:has(>.okuru-l .okuru-nin),.bantana>.bfuda,.kotoba-ran>.kotoba,#manabu #goods-f,.gtl>.gt,.komari-fuda,.monka-l>.monka-k,.manabu-box'));if(!K.length)return;
 function ake(k,a){k.classList.toggle('cs-ake',a);k.querySelector('.cs-o').setAttribute('aria-expanded',a);var d=k.matches('.manabu-box')&&k.querySelector(':scope>details.hiraku');if(d&&a)d.open=true}
 K.forEach(function(k,i){var h=k.matches('.okuru-g')?k.querySelector('.okuru-l'):k.querySelector('.sh-na,.bfuda-h,.kotoba-go,.okuru-midashi,.gt-na,.komari-dai,.monka-h,.manabu-h')||k.querySelector('.komari-hon'),b=document.createElement('button');if(!h)return;h.id=h.id||'cs-h'+i;h.classList.add('cs-h');var n=k.matches('.komari-fuda')&&k.querySelector('.kotae-kazu');if(n){n=n.cloneNode(true);n.className='cs-n';k.insertBefore(n,k.firstChild)}b.type='button';b.className='cs-o';b.setAttribute('aria-labelledby',h.id);b.setAttribute('aria-expanded','false');b.onclick=function(){ake(k,!k.classList.contains('cs-ake'))};k.insertBefore(b,k.firstChild);k.classList.add('cs-k')});
+/* PC：お悩み・特活とは の題を2列にならべる入れもの */
+[].forEach.call(document.querySelectorAll('.komari-fuda.cs-k,.manabu-box.cs-k'),function(k){k.parentNode.classList.add('pc-2')});
+/* PC：実践と研究会の地図は、押したら開く */
+if(!sp)[].forEach.call(document.querySelectorAll('#sagasu details,#kaichizu details,details#kaichizu'),function(d){d.open=false});
 /* 行き先が閉じたカードのときは、開いてから見せる */
 function saki(id){try{id=decodeURIComponent(id)}catch(e){}var e=id&&document.getElementById(id),k=e&&e.closest('.cs-k');if(k)ake(k,true);return k}
 saki(location.hash.slice(1));

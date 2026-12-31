@@ -210,7 +210,7 @@ div.zv-g{cursor:auto}div.zv-g::after{display:none}
  .ir-app[data-er="0"][data-s=ie] .ir-ba{gap:6px}.ir-app[data-er="0"][data-s=ie] .ir-ba button{height:76px;gap:2px;border-width:1.5px!important;border-radius:12px;font-size:15px}.ir-app[data-er="0"][data-s=ie] .ir-ba img{width:42px;height:42px}}
 /* 「答申を調べる」の札 */
 .hk{padding:8px 14px 0;margin:0 0 12px;border:2px solid var(--ink);border-radius:18px;background:#fff}.hk p{display:flex;align-items:center;gap:10px;margin:0 0 6px;white-space:nowrap}.hk b{font:900 20px/1.3 var(--f-maru)}.hk span{font-size:14px;line-height:1.4}.hk .ir-hiku{margin:0}
-.hk p.hk-r{gap:0;margin:0}.hk-r i{font-style:normal;font-size:14px;margin-inline-end:4px}.hk-r a{display:grid;place-items:center;min-height:44px;padding:0 9px;color:#1B4F8F;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.hk p.hk-r{gap:0;margin:0}.hk-r i{flex:none}.hk p.hk-r{flex-wrap:wrap;height:44px;overflow:hidden}.hk .hk-r a{display:block;max-width:100%;box-sizing:border-box;line-height:44px;overflow:hidden;text-overflow:ellipsis}.hk-r i{line-height:44px}.hk-r i{font-style:normal;font-size:14px;margin-inline-end:4px}.hk-r a{display:grid;place-items:center;min-height:44px;padding:0 9px;color:#1B4F8F;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 /* 大会のお知らせ（チラシの上・PCはチラシの左） */
 .zp-g{flex-wrap:wrap;border-top:0}.zp-g b,.zp-g p,.zp-g small{margin:0}.zp-g p{font:900 16px/1.4 var(--f-maru)}.zp-g small{font-size:14px;font-weight:700}
 @media (max-width:719px){.hk{order:-3;margin:0;padding:6px 10px 0;border-width:1.5px;border-radius:14px}.hk b{font-size:18px}.hk .ir-hiku{order:0}.ir-app[data-s=ato] .hk{display:none}
