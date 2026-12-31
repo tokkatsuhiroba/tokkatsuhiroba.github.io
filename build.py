@@ -8876,6 +8876,60 @@ def kanri_kaku(html):
 #                     写真の重いページを読ませずに済むほうが確かです）
 #   どちらも .github/workflows/build.yml で _site へ写します。
 
+def yomu_kensaku():
+    """読みもの（src/yomu）のうち、検索に出すページ。noindex のものと、約束のページは入れません。"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(YOMU, '*.html'))):
+        na = os.path.basename(f)
+        if na == 'privacy.html':
+            continue
+        if re.search(r'name="robots"[^>]*noindex', io.open(f, encoding='utf-8').read()):
+            continue
+        out.append(na)
+    return out
+
+
+# 読みものを LINE に貼ったときの絵（2026-12-31）。ここに無いページは、答申の絵にします。
+YOMU_E = {
+    'toshin-genbun.html': ('ogp-genbun1.png', '考えているキャラクターと「答申を、ことばで引く。」の字'),
+    'manabi.html': ('ogp-manabi1.png', '4人のキャラクターと「みんなの学び」の字'),
+    'uta.html': ('ogp-uta1.png', '応援しているキャラクターと「卒業式の歌」の字'),
+}
+YOMU_E_TOSHIN = ('ogp-toshin1.png', '案内しているキャラクターと「答申を、図解で読む。」の字')
+
+
+def yomu_atama(s, na):
+    """読みものの頭に、本物の住所と LINE の札を足す。もうある札は、絵だけ差しかえます。"""
+    if na not in yomu_kensaku():
+        return s
+    e = YOMU_E.get(na) or (YOMU_E_TOSHIN if na.startswith('toshin-') else None)
+    if e and not os.path.exists(os.path.join(OGP_DIR, e[0])):
+        raise Tomeru('src/ogp/%s がありません（作り方は src/ogp/tsukuru.py）' % e[0])
+    i = s.index('</title>') + len('</title>')
+    atama, ato = s[:i], s[i:]
+    j = ato.index('</head>')
+    kashira, nokori = ato[:j], ato[j:]
+    tasu = ''
+    if 'rel="canonical"' not in atama + kashira:
+        tasu += '\n<link rel="canonical" href="%s%s">' % (SITE_URL, na)
+    if 'property="og:image"' in atama + kashira:
+        if e:
+            kae = lambda t: t.replace(SITE_URL + OGP_MOTO, SITE_URL + e[0])
+            atama, kashira = kae(atama), kae(kashira)
+    elif e:
+        dai = re.search(r'<title>(.*?)</title>', atama).group(1)
+        m = re.search(r'<meta name="description" content="([^"]*)"', atama + kashira)
+        if not m:
+            raise Tomeru('src/yomu/%s に説明（description）がありません' % na)
+        for k, v in (('type', 'article'), ('url', SITE_URL + na), ('title', dai),
+                     ('description', m.group(1)), ('site_name', 'みんなの特活ひろば（仮）'),
+                     ('image', SITE_URL + e[0]), ('image:width', '1200'),
+                     ('image:height', '630'), ('image:alt', e[1])):
+            tasu += '\n<meta property="og:%s" content="%s">' % (k, v)
+        tasu += '\n<meta name="twitter:card" content="summary_large_image">'
+    return atama + tasu + kashira + nokori
+
+
 def sitemap_kaku(pages):
     dasu = [f for f in pages if f not in DASANAI]
     hi = kyou_jst().isoformat()
@@ -8883,6 +8937,9 @@ def sitemap_kaku(pages):
         '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n'
         % (SITE_URL, '' if f == HOME else f, hi)
         for f in dasu)
+    # 読みものは、いつ中身が変わったかを ここでは知らないので、日づけを書きません
+    yomu = [f for f in yomu_kensaku() if f not in pages]
+    url += ''.join('  <url><loc>%s%s</loc></url>\n' % (SITE_URL, f) for f in yomu)
     io.open(os.path.join(ROOT, '公開用', 'sitemap.xml'), 'w',
             encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -8903,7 +8960,7 @@ def sitemap_kaku(pages):
         + 'Disallow: /e/\n'
         + '\nSitemap: %ssitemap.xml\n' % SITE_URL)
     print('  検索　　　　… %d枚を sitemap.xml に。管理画面は そもそも公開しません。'
-          % len(dasu))
+          % (len(dasu) + len(yomu)))
     print('  　　　　　　　 %s は 字だけ出します（写真は画像検索に載せません）'
           % '・'.join(KAKUSU_E))
 
@@ -9037,9 +9094,9 @@ def yomu_utsusu(obi5=False):
         if obi5 and ('<nav class="obi"' in s or '<nav class="z5"' in s):
             import iriguchi
             io.open(saki, 'w', encoding='utf-8', newline='\n').write(
-                iriguchi.obi5(s, sys.modules[__name__], na, ugokanai=True))
+                yomu_atama(iriguchi.obi5(s, sys.modules[__name__], na, ugokanai=True), na))
         else:
-            shutil.copyfile(f, saki)
+            io.open(saki, 'w', encoding='utf-8', newline='\n').write(yomu_atama(s, na))
         n += 1
     print('  読みもの　… %d枚を 公開用/ に写しました' % n)
 

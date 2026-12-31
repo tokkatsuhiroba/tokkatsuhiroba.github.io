@@ -79,3 +79,20 @@ kaku('ogp-komari2', svg('gakkatsu-think',
                        'お悩みBOX', '答えを、待っています。',
                        'みんなの特活ひろば（仮）｜特別活動',
                        '#E1EAF3', '#3A6EA5', dai_size=80, haba=460.0))
+# 読みもの（2026-12-31）。答申のページは LINE に貼っても絵が出ませんでした。
+kaku('ogp-genbun1', svg('gakkatsu-think',
+                       '答申を、ことばで引く。', '講演を聞きながら、すぐ原文。',
+                       'みんなの特活ひろば（仮）',
+                       '#E1EAF3', '#3A6EA5', dai_size=80, haba=390.0))
+kaku('ogp-toshin1', svg('gakkatsu-guide',
+                       '答申を、図解で読む。', '特別活動も、ほかの教科も。',
+                       'みんなの特活ひろば（仮）',
+                       '#E1EAF3', '#3A6EA5', dai_size=80, haba=390.0))
+kaku('ogp-manabi1', svg('group-welcome',
+                       'みんなの学び', '先生たちが教えあったことを、内容ごとに。',
+                       'みんなの特活ひろば（仮）',
+                       '#FBF2D8', '#D2552A', dai_size=80, haba=1000.0))
+kaku('ogp-uta1', svg('gyoji-cheer',
+                    '卒業式の歌', '全国の先生から集めた、歌った曲。',
+                    'みんなの特活ひろば（仮）',
+                    '#FCFBF7', '#2FBA68', dai_size=80, haba=390.0))
