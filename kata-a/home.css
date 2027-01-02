@@ -65,6 +65,7 @@ body{ margin:0; background:var(--ha-bg); color:var(--ha-ink); font:17px/1.6 var(
 .hj-tenb[aria-current="step"] i{ width:28px; border-radius:6px; background:var(--ha-accent); }
 
 /* ひろば（一覧） */
+.hb-ue-s{ padding:12px max(20px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 0 max(20px, max(env(safe-area-inset-left), var(--ha-sl,0px))); }
 .hb-ue{ position:sticky; top:calc(var(--ha-bar-h) + max(env(safe-area-inset-top), var(--ha-st,0px))); z-index:8000; background:var(--ha-bg);
   padding:12px max(20px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 0 max(20px, max(env(safe-area-inset-left), var(--ha-sl,0px))); border-bottom:1px solid var(--ha-rule); }
 .hb-sagasu{ display:flex; align-items:center; gap:8px; border:var(--ha-waku); background:#fff; border-radius:10px; padding:0 12px; color:var(--ha-mute); }
@@ -104,6 +105,23 @@ body:not(.ha-shin) h2{ font-size:20px; margin:0 0 10px; }
 .a-4 button{appearance:none;min-height:46px;border:var(--ha-waku);border-radius:12px;background:#fff;color:var(--ha-ink);font:700 15px/1.2 var(--ha-maru);padding:0}
 .a-4 button[aria-pressed=true]{background:var(--ha-accent);color:#fff;box-shadow:2px 2px 0 var(--ha-ink);text-decoration:underline;text-underline-offset:4px}
 #atarashii-l .ha-gyo{padding-top:12px;padding-bottom:12px}
+/* 小さいチラシは、しるし（44＋枠2×2）と同じ48px。字の始まりがそろう */
+.h-chirashi{flex:none;width:48px;height:48px;box-sizing:border-box;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background:#fff}
+.h-chirashi img{width:100%;height:100%;object-fit:cover;display:block}
 
-.n-sam{flex:none;width:92px;height:92px;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background:#fff}
+/* 学ぶの上の段＝場面（ホームの5つの絵と同じ）。えらんだ所は 太い輪・太い字・下線で示す */
+.hb-ba{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -10px}
+.hb-ba button{appearance:none;border:0;background:transparent;padding:4px 0;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ha-ink);font:500 14px/1.3 var(--ha-maru);letter-spacing:-.3px;white-space:nowrap}
+.hb-ba i{width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ha-rule);overflow:hidden;display:grid;place-items:center;background:#fff;color:var(--ha-accent)}
+.hb-ba img{width:100%;height:100%;display:block}
+.hb-ba button[aria-pressed=true]{font-weight:700;color:var(--ha-accent)}
+.hb-ba button[aria-pressed=true] i{border-color:var(--ha-accent);box-shadow:0 0 0 2px var(--ha-accent)}
+.hb-ba button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#a-hozon[hidden]{display:none!important}
+.hb-list .hb-midashi{font:700 18px/1.4 var(--ha-maru);margin:20px 0 0}
+/* 写真がない行＝場面の色とマーク */
+.ha-mark img{width:36px;height:36px;border-radius:50%;background:#fff;display:block}
+.ha-mark-0{background:#EDF5EC}.ha-mark-1{background:#FCF0D6}.ha-mark-2{background:#E6F4FA}.ha-mark-3{background:#F8E3DA}.ha-mark-4{background:#EFEAF8}
+.hb-list .hb-dai .ha-gyo-e{width:88px;height:88px;border-radius:10px}.hb-list .hb-dai .ha-mark img{width:64px;height:64px}
+.n-sam{flex:none;box-sizing:border-box;width:92px;height:92px;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background:#fff}
 .n-sam img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}

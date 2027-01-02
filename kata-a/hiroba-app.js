@@ -151,10 +151,11 @@
     if (!a) return b; if (!b) return a;
     if (!(a.tsukutta > b.tsukutta)) return b;
     (a.items || []).forEach(function (t) { if (t.shu === 'news' && t.url === 'news.html') t.url = 'news.html#n-' + t.id; });   // 前の道具で作った一覧でも、押した記事へ
-    // サイトから取りこんだ一覧に申込みの締切が無いときは、アプリに入っている分で補う（サイト側の道具が新しくなるまで）
+    // サイトから取りこんだ一覧に申込みの締切やチラシの絵が無いときは、アプリに入っている分で補う（サイト側の道具が新しくなるまで）
     (a.nittei || []).forEach(function (e) {
-      if (!e.shime) (b.nittei || []).some(function (x) { if (x.title === e.title && x.day === e.day && x.shime) { e.shime = x.shime; return true; } return false; });
+      (b.nittei || []).some(function (x) { if (x.title !== e.title || x.day !== e.day) return false; if (!e.shime && x.shime) e.shime = x.shime; if (!e.e && x.e) e.e = x.e; return true; });
     });
+    (a.items || []).forEach(function (t) { if (!t.e && t.shu === 'jissen') (b.items || []).some(function (x) { if (x.id !== t.id) return false; if (x.e) t.e = x.e; return true; }); });
     return a;
   };
   g.HirobaApp = { hiraku: hiraku, pageUrl: pageUrl, shirase: shirase, tou: tou };
@@ -176,7 +177,7 @@
   document.addEventListener('error', function (ev) {
     var e = ev.target;
     if (WEB || !e || e.tagName !== 'IMG' || e.dataset.haDashinaoshi) return;
-    var s = e.src || '', m = /^capacitor:\/\/localhost\/site\/((?:e|downloads)\/[^?#]+)/.exec(s);
+    var s = e.src || '', m = /^capacitor:\/\/localhost\/site\/((?:e|downloads|a\/s)\/[^?#]+)/.exec(s);
     var tsugi = m ? SITE + m[1] : s.indexOf(SITE + 'downloads/') === 0 ? '/site/' + s.slice(SITE.length) : '';
     if (!tsugi) return;
     e.dataset.haDashinaoshi = '1';
@@ -260,6 +261,7 @@
   // 取りこんだページにも、この部品を差しこむ（make-www.mjs と同じ形）
   function sashikomu(t) {
     t = t.replace(/<!--KA-->[\s\S]*?<!--\/KA-->/g, '');   // サイトの「A」の形の部品は外す（アプリの部品と2重にしない）
+    t = t.replace(/(<img\b[^>]*?\bsrc=")a\/s\//g, '$1/site/a/s/');   // 分けた写真は、アプリの中の絵を先に（無ければ上の「出し直す」がサイトから）
     // 差しこむ部品は make-www.mjs と同じ1つ（build.js の HIROBA_TAG）。無いとき（古い build.js）だけ最低限
     var tag = g.HIROBA_TAG || '<link rel="stylesheet" href="/app/app.css"><script src="/app/build.js"></script><script src="/app/feed.js"></script><script src="/app/icons.js"></script><script src="/app/hiroba-app.js"></script>';
     return /<head[^>]*>/i.test(t) ? t.replace(/<head[^>]*>/i, function (m) { return m + tag; }) : tag + t;
@@ -815,6 +817,7 @@
     d.documentElement.classList.add('ha-hitotsu');
     el.classList.add('ha-h-naka', 'cs-ake');
     dakeMiseru(el);
+    [].forEach.call(el.querySelectorAll('.shot img'), function (x) { x.loading = 'eager'; });   // 見る1つぶんの写真は、すぐ全部取りに行く（印刷で抜けないように）
     ueKara();
   }
   // サイトの「#の場所まで流れて行く」動きを、指でさわるまで止めて、いつも題から見せる

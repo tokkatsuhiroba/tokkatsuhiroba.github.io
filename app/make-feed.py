@@ -41,6 +41,11 @@ def hon1(body, n=80):
     return s[:n] + ('…' if len(s) > n else '')
 
 
+def chirashi(src, moto, na):
+    """チラシの絵があるものだけ、小さい絵の名前を付ける（絵は eda.py が作る）"""
+    return {'e': 'chirashi-' + na} if na and os.path.exists(os.path.join(src, moto)) else {}
+
+
 def files(src, d):
     return sorted(f for f in glob.glob(os.path.join(src, d, '*.md'))
                   if not os.path.basename(f).startswith('_'))
@@ -48,6 +53,9 @@ def files(src, d):
 
 def main(site, out):
     src = os.path.join(site, 'src')
+    sys.path.insert(0, HERE)
+    import eda
+    shashin = eda.jissen_ok(site)   # 名前や顔が無いと確かめた写真だけ
     an = json.load(open(os.path.join(HERE, 'jiki-an.json'), encoding='utf-8'))
     items = []
 
@@ -57,7 +65,8 @@ def main(site, out):
             continue
         items.append({'shu': 'news', 'id': os.path.basename(f)[:-3], 'date': d.get('date', ''),
                       'title': d.get('home') or d.get('title', ''), 'desc': d.get('source', ''),
-                      'url': 'news.html#n-' + os.path.basename(f)[:-3], 'tsuki': tsuki(d, {}, '')})
+                      'url': 'news.html#n-' + os.path.basename(f)[:-3], 'tsuki': tsuki(d, {}, ''),
+                      **chirashi(src, 'downloads/%s-zen-1.webp' % d.get('annai1', '-'), d.get('annai1', ''))})
 
     for f in files(src, 'jissen'):
         d, b = fm(f)
@@ -66,7 +75,8 @@ def main(site, out):
         items.append({'shu': 'jissen', 'id': d['bansho'], 'date': d.get('date', ''),
                       'title': d.get('title', ''), 'desc': hon1(b), 'nen': d.get('grade', ''),
                       'scene': d.get('scene', ''), 'url': 'bansho.html#b-' + d['bansho'],
-                      'tsuki': tsuki(d, an.get('jissen', {}), d['bansho'])})
+                      'tsuki': tsuki(d, an.get('jissen', {}), d['bansho']),
+                      **({'e': 'j-' + d['bansho']} if d['bansho'] in shashin else {})})
 
     for f in files(src, 'goods'):
         d, b = fm(f)
@@ -106,10 +116,12 @@ def main(site, out):
             days = re.search(r"days:\[([^\]]*)\]", blk)
             url = re.search(r"\burl:'([^']*)'", blk)
             shime = re.search(r"\bdeadline:'(\d{4}-\d\d-\d\d)'", blk)   # 申込みの締切（ホームに出す）
+            po = re.search(r"\bposter:'([\w-]+)'", blk)
             if na and days:
                 ds = re.findall(r"'(\d{4}-\d\d-\d\d)'", days.group(1))
                 if ds:
-                    nittei.append({'title': na.group(1), 'day': ds[0], 'day2': ds[-1], 'url': url.group(1) if url else '', **({'shime': shime.group(1)} if shime else {})})
+                    nittei.append({'title': na.group(1), 'day': ds[0], 'day2': ds[-1], 'url': url.group(1) if url else '', **({'shime': shime.group(1)} if shime else {}),
+                                   **(chirashi(src, 'iriguchi/poster/%s.webp' % po[1], po[1]) if po else {})})
     except OSError:
         pass
     for f in files(src, 'nittei'):

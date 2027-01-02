@@ -33,10 +33,10 @@
     var al = document.getElementById('atarashii-l'); al.textContent = '';
     var nx = U.tsugiNittei(feed, hi), km = U.kongetsu(feed, hi).filter(function (x) { return !k || x.id !== k.id; })[0], a3 = [];
     var sm = U.shimekiri(feed, hi);   // 申込みの締切が近い会は、いちばん上に
-    if (sm) a3.push({ shu: 'nittei', icon: 'calendar', title: sm.title, desc: '申込みは ' + (+sm.shime.slice(5, 7)) + '月' + (+sm.shime.slice(8)) + '日まで', url: '/app/nittei.html' });
-    if (nx && !(sm && sm.title === nx.e.title)) a3.push({ shu: 'nittei', icon: 'calendar', title: nx.e.title, desc: nx.tsuki + '月' + nx.hi + '日（' + nx.youbi + '）・あと' + nx.ato + '日', url: '/app/nittei.html' });
+    if (sm) a3.push({ shu: 'nittei', icon: 'calendar', title: sm.title, desc: '申込みは ' + (+sm.shime.slice(5, 7)) + '月' + (+sm.shime.slice(8)) + '日まで', url: '/app/nittei.html', e: sm.e });
+    if (nx && !(sm && sm.title === nx.e.title)) a3.push({ shu: 'nittei', icon: 'calendar', title: nx.e.title, desc: nx.tsuki + '月' + nx.hi + '日（' + nx.youbi + '）・あと' + nx.ato + '日', url: '/app/nittei.html', e: nx.e.e });
     if (km) a3.push({ shu: 'neta', icon: 'print', title: km.title, desc: m + '月に使える' + U.SHU[km.shu], url: km.url });
-    a3.concat(U.atarashii(feed, 1)).forEach(function (t) { al.appendChild(U.gyo(t)); });
+    a3.concat(U.atarashii(feed, 1)).forEach(function (t) { al.appendChild(/^chirashi-/.test(t.e || '') ? U.sam(U.gyo(t), t.e, 'h-chirashi') : U.gyo(t)); });
   }
 
   /* はじめに（3枚）。見たら二度と出さない */

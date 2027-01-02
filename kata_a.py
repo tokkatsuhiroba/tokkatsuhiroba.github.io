@@ -26,6 +26,9 @@ kaku(os.path.join(A, 'home.css'), yomu(os.path.join(K, 'home.css')))
 subprocess.run([sys.executable, os.path.join(H, 'app', 'make-feed.py'), H, os.path.join(A, 'feed.json')], check=True)
 kaku(os.path.join(A, 'feed.js'), 'window.HIROBA_FEED_BUNDLE=' + yomu(os.path.join(A, 'feed.json')).strip() + ';\n'); os.remove(os.path.join(A, 'feed.json'))
 
+sys.path.insert(0, os.path.join(H, 'app')); import eda
+print('実践の写真 %d枚を分けた・チラシの小さい絵 %d枚' % (eda.wakeru(O), eda.chirashi(H, os.path.join(A, 't'))))
+
 import hashlib
 BAN = hashlib.sha1(b''.join(open(os.path.join(A, f), 'rb').read() for f in sorted(os.listdir(A)) if f.endswith(('.js', '.css')))).hexdigest()[:8]   # 中身が変わったら、古い控えを使わせない
 v = lambda f: f'a/{f}?{BAN}'

@@ -129,13 +129,19 @@
     if (g.HA_ICONS && !g.HA_ICONS[name]) name = 'hiroba';   // まだ無いアイコンは、代わりの形で
     return g.haIcon(name, size);
   }
+  // 「2年・3年・4年・5年・6年」→「2〜6年」（3つ以上つづくときだけ）
+  function nenMijika(s) {
+    var n = (s.match(/[1-6](?=年)/g) || []).map(Number);
+    if (n.length < 3 || s.replace(/[1-6]年|[・,、\s]/g, '') || n.some(function (x, i) { return i && x !== n[i - 1] + 1; })) return s;
+    return n.length === 6 ? '全学年' : n[0] + '〜' + n[n.length - 1] + '年';
+  }
   // 一覧の1行（LINE のトーク一覧のように：左に印・題名・1行・右に日付）
   function gyo(t) {
     var a = mk('a', 'ha-gyo');
     a.setAttribute('href', t.url);
     var m = mk('span', 'ha-gyo-e'); m.innerHTML = icon(t.icon || ICON[t.shu] || 'hiroba');
     var c = mk('span', 'ha-gyo-naka');
-    c.appendChild(mk('span', 'ha-gyo-shu', (SHU[t.shu] || '') + (t.nen ? '・' + t.nen : '')));
+    c.appendChild(mk('span', 'ha-gyo-shu', (SHU[t.shu] || '') + (t.nen ? '・' + nenMijika(t.nen) : '')));
     c.appendChild(mk('span', 'ha-gyo-t', t.title));
     if (t.desc) c.appendChild(mk('span', 'ha-gyo-d', t.desc));
     a.appendChild(m); a.appendChild(c);
@@ -143,7 +149,31 @@
     return a;
   }
 
-  g.HirobaUI = { SHU: SHU, ICON: ICON, YOUBI: YOUBI, DOUGA: DOUGA, kyonoHitotsu: kyonoHitotsu, KATSUDO: KATSUDO, katsudoNo: katsudoNo, kongetsu: kongetsu,
+  // しるしの代わりに小さい絵（2027-01-02）。アプリにまだ無い絵はサイトから、それも無ければ元のしるしのまま
+  function sam(a, e, cls) {
+    var w = a.querySelector('.ha-gyo-e'), moto = w.innerHTML, mc = w.className, im = new Image(), soto = !g.HIROBA_WEB;
+    w.className = cls; w.textContent = '';
+    im.onerror = function () {
+      if (soto) { soto = false; im.src = 'https://tokkatsuhiroba.github.io/a/t/' + e + '.webp'; return; }
+      w.className = mc; w.innerHTML = moto;
+    };
+    im.alt = ''; im.src = '/app/t/' + e + '.webp'; w.appendChild(im);
+    return a;
+  }
+  // どの場面のものか（KATSUDO の番目。分からなければ -1）。写真がない行に、場面の色とマークを出すのに使う
+  function bamenNo(t) {
+    if (t.shu === 'news' || t.shu === 'shiryo' || t.shu === 'nittei') return -1;
+    for (var i = 0; i < KATSUDO.length; i++) if (katsudoNo(KATSUDO[i][0], { items: [t] }).indexOf(t) >= 0) return i;
+    return -1;
+  }
+  function mark(a, no) {
+    if (no < 0) return a;
+    var w = a.querySelector('.ha-gyo-e'), im = mk('img', ''); w.className += ' ha-mark ha-mark-' + no; w.textContent = '';
+    im.alt = ''; im.src = '/app/e/f-' + no + '.svg'; w.appendChild(im);
+    return a;
+  }
+
+  g.HirobaUI = { sam: sam, mark: mark, bamenNo: bamenNo, nenMijika: nenMijika, SHU: SHU, ICON: ICON, YOUBI: YOUBI, DOUGA: DOUGA, kyonoHitotsu: kyonoHitotsu, KATSUDO: KATSUDO, katsudoNo: katsudoNo, kongetsu: kongetsu,
     atarashii: atarashii, tsugiNittei: tsugiNittei, shimekiri: shimekiri, tsukiNoNittei: tsukiNoNittei, hiNoNittei: hiNoNittei, ymd: ymd,
     gyo: gyo, mk: mk, icon: icon };
 })(window);
