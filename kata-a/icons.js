@@ -19,6 +19,8 @@ window.HA_ICONS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3m-10 3h3"/>',
   search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
   timer: '<circle cx="12" cy="14" r="7"/><path d="M9 2h6M12 2v5m7-1 2 2M12 10v5l3 2"/>',
+  mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/>',
+  memo: '<path d="M4 20h4L20 8l-4-4L4 16zM13 7l4 4"/>',
   filter: '<path d="M3 6h18M3 12h18M3 18h18M7 3v6m10 0v6M9 15v6"/>'
 };
 window.haIcon = (name, size) => `<svg class="ha-icon" viewBox="0 0 24 24" width="${size||24}" height="${size||24}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${window.HA_ICONS[name]||''}</svg>`;

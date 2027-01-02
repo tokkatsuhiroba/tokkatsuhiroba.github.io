@@ -4,8 +4,8 @@
  */
 (function (g) {
   'use strict';
-  var SHU = { jissen: '実践', goods: 'グッズ', komari: 'お悩み', kotae: '答え', news: 'ニュース', nittei: '研究会', neta: '今月のネタ', shiryo: '文科省資料', douga: '動画' };   // 呼び名はサイトと同じ「お悩み」（2027-01-02）
-  var ICON = { jissen: 'hiroba', goods: 'print', komari: 'komari', kotae: 'komari', news: 'bell', shiryo: 'manabu', douga: 'douga' };
+  var SHU = { jissen: '実践', goods: 'グッズ', komari: 'お悩み', kotae: '答え', news: 'ニュース', nittei: '研究会', neta: '今月のネタ', shiryo: '文科省資料', douga: '動画', manabi: 'みんなの学び' };   // 呼び名はサイトと同じ「お悩み」（2027-01-02）
+  var ICON = { jissen: 'hiroba', goods: 'print', komari: 'komari', kotae: 'komari', news: 'bell', shiryo: 'manabu', douga: 'douga', manabi: 'hiroba' };
   var YOUBI = ['日', '月', '火', '水', '木', '金', '土'];
   // 文部科学省 公式チャンネル（mextchannel）の特別活動の動画（2026-12-20 依頼「すぐ出るように」「アプリで見たい」）。
   //   元は国立教育政策研究所の「小学校特別活動映像資料」2ページ。番号と題名は YouTube で確かめた（30本）。
@@ -42,7 +42,7 @@
     ['J1i22H6DmLI', 'クラブ活動の指導のポイント（実践編）', '先生向け', 10],
     ['u3Bj6rroYpM', 'クラブ活動の指導のポイント（設置・所属編）', '先生向け', 7]
   ].map(function (d) {
-    return { shu: 'douga', id: 'yt-' + d[0], v: d[0], title: d[1], desc: d[2] + '・' + d[3] + '分', url: '/app/douga.html?v=' + d[0] };
+    return { shu: 'douga', id: 'yt-' + d[0], v: d[0], title: d[1], desc: d[2] + '・' + d[3] + '分', e: 'https://i.ytimg.com/vi/' + d[0] + '/mqdefault.jpg', url: '/app/douga.html?v=' + d[0] };
   });
 
   /* 5つの活動（2027-01-02。サイトのホームと同じ並び）。決まりはここ1か所
@@ -58,7 +58,8 @@
   function katsudoNo(k, feed) {
     var x = KATSUDO.filter(function (y) { return y[0] === k; })[0];
     if (!x) return [];
-    return ((feed && feed.items) || []).concat(DOUGA).filter(function (t) {
+    return ((feed && feed.items) || []).concat(DOUGA, (feed && feed.manabi) || []).filter(function (t) {
+      if (t.shu === 'manabi') return t.k === k || (k === 'tate' && x[3].test(t.title + ' ' + t.desc));   // 場面は「みんなの学び」の内容の分け方から
       if (t.shu === 'news' || t.shu === 'kotae') return false;
       // 実践は先生が選んだ分類を先に見る。縦割りだけは分類に無いので、ことばで
       if (t.shu === 'jissen' && t.scene && k !== 'tate') return t.scene === x[2];
@@ -151,14 +152,43 @@
 
   // しるしの代わりに小さい絵（2027-01-02）。アプリにまだ無い絵はサイトから、それも無ければ元のしるしのまま
   function sam(a, e, cls) {
-    var w = a.querySelector('.ha-gyo-e'), moto = w.innerHTML, mc = w.className, im = new Image(), soto = !g.HIROBA_WEB;
+    var w = a.querySelector('.ha-gyo-e'), moto = w.innerHTML, mc = w.className, im = new Image(), soto = !g.HIROBA_WEB && !/^https:/.test(e);
     w.className = cls; w.textContent = '';
     im.onerror = function () {
       if (soto) { soto = false; im.src = 'https://tokkatsuhiroba.github.io/a/t/' + e + '.webp'; return; }
       w.className = mc; w.innerHTML = moto;
     };
-    im.alt = ''; im.src = '/app/t/' + e + '.webp'; w.appendChild(im);
+    im.alt = ''; im.loading = 'lazy'; im.src = /^https:/.test(e) ? e : '/app/t/' + e + '.webp'; w.appendChild(im);
     return a;
+  }
+  // チラシのある1行：押すと、チラシを画面いっぱいに出す（2027-01-02「押したらチラシがバーンって出るように」）
+  function chirashi(t, chiisai) {
+    var a = sam(gyo(t), t.e, chiisai ? 'h-chirashi' : 'n-sam');
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('click', function (ev) { ev.preventDefault(); ookiku(t, a); });
+    return a;
+  }
+  function ookiku(t, moto) {
+    var d = mk('div', 'h-oo'), ue = mk('div', 'h-oo-ue'), naka = mk('div', 'h-oo-naka'), im = new Image(), soto = !g.HIROBA_WEB;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', t.title + 'のチラシ');
+    var toji = mk('button', 'ha-b', 'とじる'); toji.type = 'button';
+    var iku = mk('a', 'ha-b', '研究会を見る'); iku.setAttribute('href', t.url);
+    ue.appendChild(toji); ue.appendChild(iku); naka.appendChild(im); d.appendChild(ue); d.appendChild(naka);
+    im.alt = t.title + 'のチラシ';
+    im.onerror = function () {
+      if (soto) { soto = false; im.src = 'https://tokkatsuhiroba.github.io/a/t/' + t.e + '-dai.webp'; return; }
+      location.href = t.url;   // 大きい絵が無いときは、これまでどおり研究会の画面へ
+    };
+    im.src = '/app/t/' + t.e + '-dai.webp';
+    im.addEventListener('click', function (ev) {   // 押した所を中心に、大きく・もどす
+      var r = im.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height, z = naka.classList.toggle('h-oo-zoom');
+      if (z) { naka.scrollLeft = x * naka.scrollWidth - naka.clientWidth / 2; naka.scrollTop = y * naka.scrollHeight - naka.clientHeight / 2; }
+    });
+    function owaru() { document.removeEventListener('keydown', key); document.documentElement.classList.remove('h-oo-aki'); d.remove(); moto.focus({ preventScroll: true }); }
+    function key(ev) { if (ev.key === 'Escape') owaru(); else if (ev.key === 'Tab') { ev.preventDefault(); (document.activeElement === toji ? iku : toji).focus(); } }
+    toji.addEventListener('click', owaru); document.addEventListener('keydown', key);
+    naka.addEventListener('click', function (ev) { if (ev.target === naka) owaru(); });
+    document.body.appendChild(d); document.documentElement.classList.add('h-oo-aki'); toji.focus({ preventScroll: true });
   }
   // どの場面のものか（KATSUDO の番目。分からなければ -1）。写真がない行に、場面の色とマークを出すのに使う
   function bamenNo(t) {
@@ -173,7 +203,125 @@
     return a;
   }
 
-  g.HirobaUI = { sam: sam, mark: mark, bamenNo: bamenNo, nenMijika: nenMijika, SHU: SHU, ICON: ICON, YOUBI: YOUBI, DOUGA: DOUGA, kyonoHitotsu: kyonoHitotsu, KATSUDO: KATSUDO, katsudoNo: katsudoNo, kongetsu: kongetsu,
+  /* どの1行にも、左に小さい絵（2027-01-02「サムネイルは基本全部に」）。決まりはここ1か所
+       写真・表紙・グッズの絵 → 無ければ 場面の色とマーク → 研究会とニュースは日付 → 種類のしるし */
+  function fuda(a, t) {
+    var w = a.querySelector('.ha-gyo-e'), no = bamenNo(t), hi = t.shu === 'nittei' ? t.day : t.shu === 'news' ? t.date : '';
+    if (t.men) {   // 4つの内容：場面の絵を4つ
+      w.className += ' ha-mark ha-yotsu'; w.textContent = '';
+      [0, 1, 2, 3].forEach(function (i) { var im = mk('img', ''); im.alt = ''; im.src = '/app/e/f-' + i + '.svg'; w.appendChild(im); });
+    } else if (no >= 0) mark(a, no);
+    else if (hi) { w.className += ' ha-hi'; w.textContent = ''; w.appendChild(mk('small', '', +hi.slice(5, 7) + '月')); w.appendChild(mk('b', '', String(+hi.slice(8, 10)))); }
+    else w.className += ' ha-shirushi';
+    return a;
+  }
+  function samune(t, chiisai) { var a = samune1(t, chiisai); a.haT = t.moto || t; return a; }   // haT＝長押しのときに使う中身
+  function samune1(t, chiisai) {
+    if (/^chirashi-/.test(t.e || '') && t.shu === 'nittei') return chirashi(t, chiisai);
+    var a = fuda(gyo(t), t), e = t.shu === 'goods' ? t.id : t.e;
+    return e ? sam(a, e, chiisai ? 'h-chirashi' : 'n-sam') : a;
+  }
+  function soto(a) { if (g.HIROBA_WEB && /^https?:/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }   // 外の資料は新しいタブ
+  /* 横に指で流せる棚（2027-01-02「縦に長く並んで使いにくい」）。tate＝縦長の表紙 */
+  function tanaE(t) {
+    var a = soto(samune(t)); a.className = 'tn-1'; return a;
+  }
+  function tana(midashi, l, tate, zenbu) {
+    var s = mk('section', 'tn' + (tate ? ' tn-tate' : '')), ue = mk('div', 'tn-ue'), r = mk('div', 'tn-r');
+    ue.appendChild(mk('h2', '', midashi)); s.setAttribute('aria-label', midashi);
+    if (zenbu) { var z = mk('a', 'tn-z', 'ぜんぶ見る'); z.setAttribute('href', zenbu); ue.appendChild(z); }
+    [['前へ', -1], ['次へ', 1]].forEach(function (x) {   // マウスで使うとき用（指のときは出さない）
+      var b = mk('button', 'tn-b' + (x[1] > 0 ? ' tn-tsugi' : '')); b.type = 'button'; b.innerHTML = icon('back'); b.setAttribute('aria-label', midashi + 'の' + x[0]);
+      b.addEventListener('click', function () { r.scrollBy({ left: x[1] * r.clientWidth * .8, behavior: 'smooth' }); }); ue.appendChild(b);
+    });
+    l.forEach(function (t) { r.appendChild(tanaE(t)); });
+    s.appendChild(ue); s.appendChild(r);
+    return s;
+  }
+
+  /* ── 下から出る紙（長押し・メモとフォルダで同じもの）── */
+  function kami(na, naka) {
+    var m = mk('div', 'ha-mado'), n = mk('div', 'ha-mado-naka ha-kami'), mae = document.activeElement;
+    n.setAttribute('role', 'dialog'); n.setAttribute('aria-modal', 'true'); n.setAttribute('aria-label', na); n.tabIndex = -1;
+    function toji() { document.removeEventListener('keydown', key); m.remove(); if (mae && mae.focus) mae.focus({ preventScroll: true }); }
+    function key(ev) { if (ev.key === 'Escape') toji(); }
+    m.addEventListener('click', function (ev) { if (ev.target === m) toji(); });
+    document.addEventListener('keydown', key);
+    naka(n, toji); m.appendChild(n); document.body.appendChild(m); n.focus({ preventScroll: true });
+    return toji;
+  }
+  function botan(ic, ji, f, shu) { var b = mk('button', 'ha-b' + (shu ? ' ha-b--shu' : '')); b.type = 'button'; b.innerHTML = (ic ? icon(ic, 20) : '') + '<span>' + ji + '</span>'; b.addEventListener('click', f); return b; }
+  // みんなに送れる住所（サイトの住所。動画は YouTube）
+  function sotoUrl(t) {
+    if (t.v) return 'https://youtu.be/' + t.v;
+    return /^https?:/.test(t.url) ? t.url : 'https://tokkatsuhiroba.github.io/' + t.url.replace(/^\/app\/nittei/, 'nittei').replace(/^\/(site\/)?/, '');
+  }
+  function kyoyu(t) {
+    var d = { title: t.title, url: sotoUrl(t) }, S = g.Capacitor && g.Capacitor.Plugins && g.Capacitor.Plugins.Share;
+    (S ? S.share(d) : navigator.share ? navigator.share(d) : Promise.reject())['catch'](function () {});
+  }
+  /* 長押し（2027-01-02）：中身を少し見せて、保存・カレンダー・共有。アプリだけ。
+       同じことは、押して開いた画面の［保存］や研究会の画面でもできる */
+  function nagaoshi(t) {
+    var A = g.HirobaApp, moto = t.shu === 'nittei' && !t.id ? Object.assign({ id: 'nt-' + t.day + '-' + t.title }, t) : t;
+    A.buru();
+    kami(t.title, function (n, toji) {
+      var e = samune1(t).firstChild; e.classList.add('ha-k-e'); n.appendChild(e);
+      n.appendChild(mk('p', 'ha-k-shu', (SHU[t.shu] || '') + (t.nen ? '・' + nenMijika(t.nen) : '')));
+      n.appendChild(mk('p', 'ha-mado-h', t.title));
+      if (t.desc) n.appendChild(mk('p', 'ha-mado-b', t.desc));
+      var te = mk('div', 'ha-k-te');
+      te.appendChild(botan('save', A.hozon.aru(moto.id) ? '保存を外す' : '保存', function () { var on = A.hozon.kaeru(moto); toji(); A.shirase(on ? '保存しました。「学ぶ」の左上の［保存］に入ります。' : '保存を外しました。'); }));
+      if (t.shu === 'nittei' && t.day && A.calendar) te.appendChild(botan('calendar', 'カレンダー', function () { toji(); A.calendar(t)['catch'](function () {}); }));
+      te.appendChild(botan('share', '共有', function () { toji(); kyoyu(t); }));
+      n.appendChild(te);
+      n.appendChild(botan('', '開く', function () { toji(); if (/^https?:/.test(t.url)) g.open(t.url, '_blank'); else A.hiraku(t.url); }, true));
+      n.appendChild(botan('', 'とじる', toji));
+    });
+  }
+  (function () {
+    if (g.HIROBA_WEB || !g.HirobaApp || !g.HirobaApp.hozon) return;
+    document.documentElement.classList.add('ha-naga');   // iPhone のリンクの見本を出さない
+    var t0 = 0, x = 0, y = 0, tome = false, mati = null, hajime = 0;   // mati：まだ紙を出していない、押されている物
+    function dasu() { var t = mati; yameru(); tome = true; nagaoshi(t); }
+    function yameru() { clearTimeout(t0); mati = null; }
+    addEventListener('touchstart', function (ev) {
+      yameru(); tome = false;
+      var a = ev.target.closest && ev.target.closest('a'); if (!a || !a.haT || ev.touches.length > 1) return;
+      x = ev.touches[0].clientX; y = ev.touches[0].clientY;
+      mati = a.haT; hajime = ev.timeStamp; t0 = setTimeout(dasu, 450);
+    }, { passive: true });
+    addEventListener('touchmove', function (ev) { var p = ev.touches[0]; if (Math.abs(p.clientX - x) > 10 || Math.abs(p.clientY - y) > 10) yameru(); }, { passive: true });
+    // はなしたときに、下の行も紙のボタンも押されないように
+    // iPhone が重いと、はなした知らせが時計より先に来る。そのときは押していた長さで決める
+    addEventListener('touchend', function (ev) { if (mati && ev.timeStamp - hajime >= 450) dasu(); yameru(); if (tome) { ev.preventDefault(); tome = false; } }, { passive: false });
+    addEventListener('touchcancel', function () { yameru(); tome = false; });
+  })();
+
+  /* 保存したものの、ひとことメモとフォルダ。フォルダは入れなくてよい */
+  function memoKami(h, owattara) {
+    var A = g.HirobaApp, f = h.f || '';
+    kami('メモとフォルダ', function (n, toji) {
+      n.appendChild(mk('p', 'ha-mado-h', h.title));
+      var l1 = mk('label', 'ha-k-l', 'ひとことメモ'), t = mk('textarea', 'ha-k-i'); t.maxLength = 100; t.rows = 2; t.value = h.m || ''; t.placeholder = '例：来月の学級会で使う'; l1.appendChild(t); n.appendChild(l1);
+      n.appendChild(mk('p', 'ha-k-l', 'フォルダ（入れなくてもよい）'));
+      var r = mk('div', 'ha-k-f'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', 'フォルダ'); n.appendChild(r);
+      var s = mk('input', 'ha-k-i'); s.type = 'text'; s.maxLength = 12; s.placeholder = '新しいフォルダの名前'; s.setAttribute('aria-label', '新しいフォルダの名前'); n.appendChild(s);
+      function narabe() {
+        r.textContent = '';
+        [''].concat(A.hozon.folda()).forEach(function (x) {
+          var b = mk('button', 'hb-chip', x || 'なし'); b.type = 'button'; b.setAttribute('aria-pressed', String(!s.value.trim() && x === f));
+          b.addEventListener('click', function () { f = x; s.value = ''; narabe(); }); r.appendChild(b);
+        });
+      }
+      s.addEventListener('input', narabe); narabe();
+      n.appendChild(mk('p', 'ha-k-chu', g.HIROBA_WEB ? 'このブラウザの中だけに残ります' : 'この iPhone の中だけに残ります'));
+      n.appendChild(botan('', 'できた', function () { A.hozon.kaku(h.id, t.value.trim(), s.value.trim() || f); A.buru('ok'); toji(); owattara(); }, true));
+      n.appendChild(botan('', 'とじる', toji));
+    });
+  }
+
+  g.HirobaUI = { memoKami: memoKami, samune: samune, soto: soto, tana: tana, tanaE: tanaE, sam: sam, chirashi: chirashi, mark: mark, bamenNo: bamenNo, nenMijika: nenMijika, SHU: SHU, ICON: ICON, YOUBI: YOUBI, DOUGA: DOUGA, kyonoHitotsu: kyonoHitotsu, KATSUDO: KATSUDO, katsudoNo: katsudoNo, kongetsu: kongetsu,
     atarashii: atarashii, tsugiNittei: tsugiNittei, shimekiri: shimekiri, tsukiNoNittei: tsukiNoNittei, hiNoNittei: hiNoNittei, ymd: ymd,
     gyo: gyo, mk: mk, icon: icon };
 })(window);

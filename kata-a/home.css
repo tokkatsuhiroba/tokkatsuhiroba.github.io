@@ -97,17 +97,30 @@ body:not(.ha-shin) h2{ font-size:20px; margin:0 0 10px; }
 
 .ha-shin .h-sec{padding-top:18px;padding-bottom:16px}
 .ha-shin h2{margin-bottom:10px}
-.a-komattara{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 18px;border:var(--ha-waku);border-radius:16px;box-shadow:var(--ha-kage);background:var(--ha-ki);color:var(--ha-ink);text-decoration:none;font:700 20px/1.4 var(--ha-maru)}
-.a-komattara svg{width:34px;height:34px;stroke-width:1.6;flex:none}
+/* お悩みのボタンは小さく、見出しと同じ行に（2027-01-02「やたら大きい」） */
+.h-koma{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ha-shin .h-koma h2{margin:0}
+.a-komattara{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--ha-waku);border-radius:999px;background:var(--ha-ki);color:var(--ha-ink);text-decoration:none;font:700 15px/1.3 var(--ha-maru)}
+.a-komattara svg{width:20px;height:20px;stroke-width:1.8;flex:none}
 .h-rail{margin-top:14px}.h-kado{min-height:0;flex-basis:230px;padding:14px}
 .h-tema{margin:-4px 0 12px}
-.a-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0}
+.a-4{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:12px 0}
 .a-4 button{appearance:none;min-height:46px;border:var(--ha-waku);border-radius:12px;background:#fff;color:var(--ha-ink);font:700 15px/1.2 var(--ha-maru);padding:0}
 .a-4 button[aria-pressed=true]{background:var(--ha-accent);color:#fff;box-shadow:2px 2px 0 var(--ha-ink);text-decoration:underline;text-underline-offset:4px}
 #atarashii-l .ha-gyo{padding-top:12px;padding-bottom:12px}
-/* 小さいチラシは、しるし（44＋枠2×2）と同じ48px。字の始まりがそろう */
-.h-chirashi{flex:none;width:48px;height:48px;box-sizing:border-box;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background:#fff}
-.h-chirashi img{width:100%;height:100%;object-fit:cover;display:block}
+/* 小さいチラシは、切らずに全部見せる。幅はしるしと同じ48pxで、字の始まりがそろう */
+.h-chirashi{flex:none;width:48px;box-sizing:border-box}
+.h-chirashi img,.n-sam img{display:block;box-sizing:border-box;border:2px solid var(--ha-ink);border-radius:8px;background:#fff}
+.h-chirashi img{width:100%;height:auto}
+/* チラシを画面いっぱいに */
+.h-oo{position:fixed;inset:0;z-index:9900;background:var(--ha-bg);display:flex;flex-direction:column;padding:max(env(safe-area-inset-top), var(--ha-st,0px)) 0 max(env(safe-area-inset-bottom), var(--ha-sb,0px));animation:h-oo .16s ease-out}
+.h-oo-ue{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 10px;border-bottom:2px solid var(--ha-ink)}
+.h-oo-ue .ha-b{margin:0;min-height:44px;padding:6px 16px;display:flex;align-items:center;text-decoration:none}
+.h-oo-naka{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:10px;-webkit-overflow-scrolling:touch}
+.h-oo-naka img{max-width:100%;max-height:100%;min-height:0;display:block;object-fit:contain;cursor:zoom-in}
+.h-oo-zoom{display:block}.h-oo-zoom img{max-width:none;max-height:none;width:240%;cursor:zoom-out}
+.h-oo-aki{overflow:hidden}
+@keyframes h-oo{from{opacity:0;transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){.h-oo{animation:none}}
 
 /* 学ぶの上の段＝場面（ホームの5つの絵と同じ）。えらんだ所は 太い輪・太い字・下線で示す */
 .hb-ba{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -10px}
@@ -121,7 +134,47 @@ body:not(.ha-shin) h2{ font-size:20px; margin:0 0 10px; }
 .hb-list .hb-midashi{font:700 18px/1.4 var(--ha-maru);margin:20px 0 0}
 /* 写真がない行＝場面の色とマーク */
 .ha-mark img{width:36px;height:36px;border-radius:50%;background:#fff;display:block}
-.ha-mark-0{background:#EDF5EC}.ha-mark-1{background:#FCF0D6}.ha-mark-2{background:#E6F4FA}.ha-mark-3{background:#F8E3DA}.ha-mark-4{background:#EFEAF8}
-.hb-list .hb-dai .ha-gyo-e{width:88px;height:88px;border-radius:10px}.hb-list .hb-dai .ha-mark img{width:64px;height:64px}
-.n-sam{flex:none;box-sizing:border-box;width:92px;height:92px;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background:#fff}
-.n-sam img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hb-list .hb-dai .ha-gyo-e{width:80px;height:80px;margin:0 10px;border-radius:10px}.hb-list .hb-dai .ha-mark img{width:60px;height:60px}
+/* 写真は切らずに全部見せる（2027-01-02「サムネイルが切れちゃってる」）。横長は幅いっぱい、縦長は高さ112まで */
+.n-sam{flex:none;width:104px;display:grid;justify-items:center}
+.n-sam img{max-width:100%;max-height:112px;width:auto;height:auto}
+
+/* どの行にも小さい絵（2027-01-02）：日付の札・4つの絵・種類のしるし */
+.ha-hi{background:#fff!important;align-content:center;gap:0;color:var(--ha-ink)}
+.ha-hi small{font:700 14px/1.2 var(--ha-maru);color:var(--ha-accent)}.ha-hi b{font:700 20px/1.1 var(--ha-maru)}
+.ha-yotsu{grid-template-columns:auto auto;align-content:center;justify-content:center;gap:4px;background:var(--ha-soft)}
+.ha-hi ~ .ha-gyo-hi{display:none}   /* 左の札が日付なので、右には出さない */
+.hb-list .hb-dai .ha-hi small{font-size:16px}.hb-list .hb-dai .ha-hi b{font-size:30px}
+.hb-list .hb-dai .ha-yotsu img{width:30px;height:30px}
+.hb-list .hb-dai .ha-shirushi svg{width:36px;height:36px}
+.h-chirashi img{max-height:68px;object-fit:contain}
+.h-e-aru{flex-direction:row!important;align-items:center;gap:14px!important}
+.h-e-naka{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.h-e-aru .h-chirashi{width:56px}.h-e-aru .h-kyo-t{font-size:20px}
+/* 横に流せる棚。次の1つが少し見える幅にして、流せることが分かるように */
+.tn{margin:20px 0 0}.tn:first-child{margin-top:12px}
+.tn-ue{display:flex;align-items:center;gap:8px;min-height:44px}
+.ha-shin .tn-ue h2{flex:1;margin:0;font:700 19px/1.4 var(--ha-maru)}
+.tn-z{display:inline-flex;align-items:center;min-height:44px;color:var(--ha-accent);font:700 15px/1.3 var(--ha-maru)}
+.tn-b{display:none;appearance:none;width:44px;height:44px;border:var(--ha-waku);border-radius:50%;background:#fff;color:var(--ha-ink);place-items:center;padding:0}
+.tn-b svg{width:20px;height:20px}.tn-tsugi svg{transform:scaleX(-1)}
+@media (hover:hover) and (pointer:fine){.tn-b{display:grid}}
+.tn-r{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -20px;padding:4px 20px 8px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
+.tn-r::-webkit-scrollbar{display:none}
+.tn-1{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ha-ink);min-width:0}
+.tn-r .tn-1{flex:0 0 min(58vw,220px);scroll-snap-align:start}.tn-tate .tn-r .tn-1{flex-basis:132px}
+.tn-1 .n-sam,.tn-1 .ha-gyo-e{width:100%;height:auto;margin:0;aspect-ratio:16/10;box-sizing:border-box;border:2px solid var(--ha-ink);border-radius:10px;overflow:hidden;background-color:#fff;display:grid;place-items:center}
+.tn-tate .n-sam,.tn-tate .ha-gyo-e{aspect-ratio:595/842!important}
+.tn-1 .ha-shirushi{background:var(--ha-soft)}.tn-1 .ha-mark-0{background:#EDF5EC}
+.tn-1 .n-sam img{width:100%;height:100%;max-height:none;object-fit:contain;border:0;border-radius:0}
+.tn-1 .ha-shirushi svg{width:44px;height:44px}.tn-1 .ha-mark img{width:68px;height:68px}.tn-1 .ha-yotsu img{width:46px;height:46px}
+.tn-1 .ha-hi small{font-size:16px}.tn-1 .ha-hi b{font-size:36px}
+.tn-1 .ha-gyo-shu,.tn-1 .ha-gyo-hi{display:none}.tn-1 .ha-gyo-naka{flex:none}
+.tn-1 .ha-gyo-t{font-size:16px;line-height:1.45}.tn-1 .ha-gyo-d{font-size:14px}
+.tn-mas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;padding-top:16px}
+/* 保存：行の下のメモ */
+.ha-shin .hb-memo-ue{border-bottom:0;padding-bottom:4px}
+.hb-memo{display:flex;align-items:center;gap:12px;padding:0 0 10px;border-bottom:1px solid var(--ha-rule)}
+.hb-memo p{flex:1;min-width:0;margin:0;font:500 16px/1.5 var(--ha-font);overflow-wrap:anywhere}
+.hb-memo p:not(:empty){background:var(--ha-ki);border-radius:8px;padding:6px 12px}
+.hb-memo-b{flex:none;appearance:none;border:0;background:transparent;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:var(--ha-accent);font:700 15px/1.3 var(--ha-maru)}.hb-memo-b svg{width:20px;height:20px}

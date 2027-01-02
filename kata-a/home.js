@@ -4,6 +4,9 @@
   'use strict';
   var A = window.HirobaApp, U = window.HirobaUI, feedOf = window.HirobaFeed;
 
+  // 今日の1つ・今月のカードの左にも、一覧と同じ小さい絵
+  function chiisaiE(a, t) { a.haT = t; a.classList.add('h-e-aru'); a.appendChild(U.samune(t, true).firstChild); }
+
   function kaku() {
     var feed = feedOf && feedOf(), hi = new Date();
     var st = document.getElementById('h-settei'); if (st) st.innerHTML = U.icon('settei');   // サイトには設定が無い
@@ -16,16 +19,17 @@
     document.getElementById('koma').innerHTML = U.icon('komari') + '<span>お悩みを見る・相談する</span>';
     if (!feed) return;
     var k = U.kyonoHitotsu(feed, hi), ky = document.getElementById('kyo'); ky.textContent = '';
-    if (k) { ky.setAttribute('href', k.url); ky.appendChild(U.mk('span', 'h-kyo-shu', (U.SHU[k.shu] || '') + (k.nen ? '・' + k.nen : ''))); ky.appendChild(U.mk('span', 'h-kyo-t', k.title)); }
+    if (k) { ky.setAttribute('href', k.url); chiisaiE(ky, k); var kn = U.mk('span', 'h-e-naka'); kn.appendChild(U.mk('span', 'h-kyo-shu', (U.SHU[k.shu] || '') + (k.nen ? '・' + U.nenMijika(k.nen) : ''))); kn.appendChild(U.mk('span', 'h-kyo-t', k.title)); ky.appendChild(kn); }
 
     var m = hi.getMonth() + 1, tema = (feed.tema || {})[String(m)];
     document.getElementById('jiki-tema').textContent = m + '月 · ' + (tema ? tema.midashi : '特活のいま');
     var jl = document.getElementById('jiki-l'); jl.textContent = '';
     U.kongetsu(feed, hi).filter(function (x) { return !k || x.id !== k.id; }).forEach(function (t) {
       var a = U.mk('a', 'h-kado'); a.setAttribute('href', t.url);
-      a.appendChild(U.mk('span', 'h-kado-shu', U.SHU[t.shu] || ''));
-      a.appendChild(U.mk('span', 'h-kado-t', t.title));
-      if (t.nen) a.appendChild(U.mk('span', 'h-kado-d', t.nen));
+      chiisaiE(a, t); var n = U.mk('span', 'h-e-naka'); a.appendChild(n);
+      n.appendChild(U.mk('span', 'h-kado-shu', U.SHU[t.shu] || ''));
+      n.appendChild(U.mk('span', 'h-kado-t', t.title));
+      if (t.nen) n.appendChild(U.mk('span', 'h-kado-d', t.nen));
       jl.appendChild(a);
     });
     jl.closest('section').hidden = !jl.children.length;
@@ -33,10 +37,10 @@
     var al = document.getElementById('atarashii-l'); al.textContent = '';
     var nx = U.tsugiNittei(feed, hi), km = U.kongetsu(feed, hi).filter(function (x) { return !k || x.id !== k.id; })[0], a3 = [];
     var sm = U.shimekiri(feed, hi);   // 申込みの締切が近い会は、いちばん上に
-    if (sm) a3.push({ shu: 'nittei', icon: 'calendar', title: sm.title, desc: '申込みは ' + (+sm.shime.slice(5, 7)) + '月' + (+sm.shime.slice(8)) + '日まで', url: '/app/nittei.html', e: sm.e });
-    if (nx && !(sm && sm.title === nx.e.title)) a3.push({ shu: 'nittei', icon: 'calendar', title: nx.e.title, desc: nx.tsuki + '月' + nx.hi + '日（' + nx.youbi + '）・あと' + nx.ato + '日', url: '/app/nittei.html', e: nx.e.e });
-    if (km) a3.push({ shu: 'neta', icon: 'print', title: km.title, desc: m + '月に使える' + U.SHU[km.shu], url: km.url });
-    a3.concat(U.atarashii(feed, 1)).forEach(function (t) { al.appendChild(/^chirashi-/.test(t.e || '') ? U.sam(U.gyo(t), t.e, 'h-chirashi') : U.gyo(t)); });
+    if (sm) a3.push({ shu: 'nittei', icon: 'calendar', title: sm.title, desc: '申込みは ' + (+sm.shime.slice(5, 7)) + '月' + (+sm.shime.slice(8)) + '日まで', url: '/app/nittei.html', e: sm.e, day: sm.day });
+    if (nx && !(sm && sm.title === nx.e.title)) a3.push({ shu: 'nittei', icon: 'calendar', title: nx.e.title, desc: nx.tsuki + '月' + nx.hi + '日（' + nx.youbi + '）・あと' + nx.ato + '日', url: '/app/nittei.html', e: nx.e.e, day: nx.e.day });
+    if (km) a3.push({ shu: 'neta', icon: 'print', title: km.title, desc: m + '月に使える' + U.SHU[km.shu], url: km.url, moto: km, e: km.shu === 'goods' ? km.id : km.e });
+    a3.concat(U.atarashii(feed, 1)).forEach(function (t) { al.appendChild(U.samune(t, true)); });
   }
 
   /* はじめに（3枚）。見たら二度と出さない */
@@ -97,4 +101,5 @@
   machi();
   hajimeni();
   if (A && A.torikomi) A.torikomi(false).then(kaku);
+  if (A && A.hippari) A.hippari(kaku);
 })();

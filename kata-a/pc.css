@@ -21,6 +21,7 @@ html.ha-site .sh-dl a.btn, html.ha-site .sh-dl .btn{ background:var(--ha-accent)
   .st-home .h-sec:nth-of-type(3){ grid-column:2; grid-row:1; } .st-home .h-sec:nth-of-type(4){ grid-column:2; grid-row:2; }
   .st-home .ka-sonota{ grid-column:1/3; grid-row:3; padding:0; }
   .st-home .ha-gyo{ padding:9px 0 !important; min-height:0; } .st-home .h-tema{ margin-bottom:8px; }
+  .st-home .h-kado{ flex-basis:340px; padding-block:8px; } .st-home .h-kado .h-chirashi img{ max-height:52px; margin:auto; }
   .st-home .h-rail{ margin-right:0; padding-right:4px; }
   .st-home .a-komattara, .st-home .h-kyo{ min-height:64px; box-sizing:border-box; padding-block:8px; }
   .st-home .h-kyo{ gap:2px; justify-content:center; } .st-home .h-kyo-t{ font-size:20px; }
@@ -37,3 +38,5 @@ html.ha-site .sh-dl a.btn, html.ha-site .sh-dl .btn{ background:var(--ha-accent)
   .st-home .ka-sonota{ grid-column:2; grid-row:1; align-self:end; gap:0 16px; }   /* 低い画面では、右の列のあいている所へ */
   .st-home .ha-gyo{ padding:4px 0 !important; } .st-home .a-komattara, .st-home .h-kyo{ min-height:58px; padding-block:4px; }
 }
+/* チラシを大きく出しているあいだは、上のタブを下げる（パソコン） */
+html.h-oo-aki .ha-tab, html.h-oo-aki .ha-bar{ visibility:hidden; }

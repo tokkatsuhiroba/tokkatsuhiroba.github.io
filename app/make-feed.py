@@ -10,7 +10,7 @@
   ・「いつ使うか」の月は、.md の tsuki: 欄 → なければ tools/jiki-an.json
   ・サイトの build.yml からも同じものを呼べるように、標準ライブラリだけで書く
 """
-import json, os, re, sys, glob, datetime
+import hashlib, json, os, re, sys, glob, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://tokkatsuhiroba.github.io/'
@@ -130,6 +130,15 @@ def main(site, out):
         if day and d.get('na'):
             nittei.append({'title': d['na'], 'day': day[:10], 'url': d.get('url', '')})
 
+    # みんなの学び（オープンチャットで教えあったことのまとめ）。お知らせの対象にしないよう、items とは別の表にする
+    manabi, mp = [], os.path.join(src, 'manabi/manabi.json')
+    BA = {'学級会・話し合い': 'gakkyu', '児童会・委員会': 'jido', 'クラブ活動': 'club', '学校行事': 'gyoji'}
+    if os.path.exists(mp):
+        for x in sorted(json.load(open(mp, encoding='utf-8'))['items'], key=lambda x: x.get('hi', ''), reverse=True):
+            i = hashlib.sha1(x['dai'].encode()).hexdigest()[:10]
+            manabi.append({'shu': 'manabi', 'id': i, 'title': x['dai'], 'desc': hon1(x.get('toi') or x['matome'], 60), 'nen': x['bunrui'],
+                           'k': BA.get(x['bunrui'], ''), 'url': 'manabi.html#m-' + i, **({'qa': 1} if x.get('toi') else {})})
+
     items.sort(key=lambda x: x.get('date', ''), reverse=True)
     feed = {
         'v': 1,
@@ -137,6 +146,7 @@ def main(site, out):
         'site': SITE,
         'tema': an.get('tema', {}),
         'items': items,
+        'manabi': manabi,
         'nittei': sorted(nittei, key=lambda x: x['day']),
     }
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

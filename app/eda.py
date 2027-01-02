@@ -4,9 +4,9 @@
   python3 eda.py <サイトのリポジトリ> <ページの置き場> <小さい絵の置き場>
 
   ・wakeru   … 実践のページに埋めこまれた写真を a/s/ の1枚ずつに分ける（見る1つぶんだけ読む。速さのため）
-  ・chirashi … 研究会のチラシから、ホーム用の小さい正方形を作る（上のほうを切る）
+  ・chirashi … 研究会のチラシから、ホーム用の小さい絵と、押したときの大きい絵（-dai）を作る（切らない）
 """
-import base64, glob, hashlib, json, os, re, sys
+import base64, glob, hashlib, json, os, re, shutil, sys
 
 WAKERU = ('bansho.html',)
 IMG = re.compile(r'(<img\b[^>]*?\bsrc=")data:image/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)(")')
@@ -60,17 +60,21 @@ def chirashi(site, oki):
         print('⚠ Pillow が無いので、チラシの小さい絵は前に作った分だけ使います')
         return 0
     os.makedirs(oki, exist_ok=True)
-    for k, f in jissen_ok(site).items():   # 実践の写真：まん中を正方形に切る
+    for k, f in jissen_ok(site).items():   # 実践の写真：切らずに小さくする
         im = Image.open(f).convert('RGB')
-        h = min(im.size)
-        x, y = (im.width - h) // 2, (im.height - h) // 2
-        im.crop((x, y, x + h, y + h)).resize((276, 276), Image.LANCZOS).save(os.path.join(oki, 'j-' + k + '.webp'), quality=78, method=6)
+        im.thumbnail((336, 336), Image.LANCZOS)
+        im.save(os.path.join(oki, 'j-' + k + '.webp'), quality=78, method=6)
+    koko = os.path.dirname(os.path.abspath(__file__))
+    for f in glob.glob(os.path.join(site, 'src/monka/*.webp')):   # 公式の資料の表紙（サイトの「特活とは」と同じ絵）
+        shutil.copy(f, os.path.join(oki, 's-' + os.path.basename(f)))
+    for f in glob.glob(os.path.join(koko, 'hyoshi/*.webp')):   # 答申の図解（PDF）の1ページ目
+        shutil.copy(f, oki)
     l = moto_no_e(site)
     for na, f in l.items():
         im = Image.open(f).convert('RGB')
-        h = min(im.size)
-        x = (im.width - h) // 2
-        im.crop((x, 0, x + h, h)).resize((168, 168), Image.LANCZOS).save(os.path.join(oki, na + '.webp'), quality=82, method=6)
+        dai = im.copy(); dai.thumbnail((1200, 1700), Image.LANCZOS); dai.save(os.path.join(oki, na + '-dai.webp'), quality=80, method=6)   # 押したときの大きいチラシ
+        im.thumbnail((168, 400), Image.LANCZOS)
+        im.save(os.path.join(oki, na + '.webp'), quality=82, method=6)
     return len(l)
 
 

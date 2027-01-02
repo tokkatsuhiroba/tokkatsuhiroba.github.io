@@ -42,7 +42,7 @@ moto = yomu(os.path.join(O, 'index.html'))
 kaku(os.path.join(O, 'annai.html'), moto.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">', 1))
 n = 0
 for f in sorted(os.listdir(O)):
-    if not f.endswith('.html') or f == 'index.html': continue
+    if not f.endswith('.html') or f in ('index.html', 'app-douga.html'): continue   # app-douga は動画の枠の中だけのページ。帯やタブを付けると、動画がかくれる
     p = os.path.join(O, f); t = yomu(p)
     if not re.match(r'(toshin|uta)', f): t = re.sub(r'<link[^>]+fonts\.googleapis\.com/css[^>]*>', '', t)   # アプリと同じ決まり（図解と歌だけ残す）
     kaku(p, HEAD.sub(lambda m: m[0] + TAG, t, count=1)); n += 1
