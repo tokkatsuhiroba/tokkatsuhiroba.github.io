@@ -18,7 +18,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'build.py', 'sumaho_haba.py', 'uta.py', 'app/**', '.github/workflows/build.yml']
+    paths: ['src/**', 'build.py', 'sumaho_haba.py', 'uta.py', 'kata_a.py', 'kata-a/**', 'app/**', '.github/workflows/build.yml']
   workflow_dispatch: {}
   # みんなの特活しらべ：毎朝6時（日本）に答えを読み直す（2026-12-13 公開）
   schedule:
@@ -218,6 +218,12 @@ jobs:
       - name: 組み立てる（検問に引っかかったら、ここで止まる）
         run: python3 build.py
 
+      # ══ 「A」の形（ホーム・学ぶ・お悩み）にする（2027-01-02）══════
+      #   部品は kata-a/ の中（iPhone アプリと同じ元）。元のホームは annai.html に残ります。
+      #   ★前の形に戻すときは、この1段と、下の「公開用/a」の1行を消すだけです。
+      - name: 「A」の形にする
+        run: python3 kata_a.py
+
       # PDFを画像にしたぶんと、写真をWebPにしたぶんを、まとめて書き戻します。
       #   ★1回の push にまとめます。2回に分けると、2つめが弾かれます
       #     （1つめで main が進むので、こちらの HEAD が古くなります）。
@@ -291,6 +297,7 @@ jobs:
           # PDFを塗る道具（pdf.js）。PDFを選んだ人だけが取りに行きます。
           # ページには入れていないので、ここで一緒に配らないと動きません。
           if [ -d 公開用/pdfjs ]; then cp -r 公開用/pdfjs _site/pdfjs; fi
+          if [ -d 公開用/a ]; then cp -r 公開用/a _site/a; fi   # 「A」の形の部品
           # 新しいホームの絵（src/iriguchi が 公開用/e/ に作ります）
           if [ -d 公開用/e ]; then cp -r 公開用/e _site/e; fi
           ls -l _site/pdfjs 2>/dev/null || echo '⚠ pdfjs がありません（PDFは塗れません）'

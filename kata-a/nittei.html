@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>研究会</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/home.css">
+<script src="/app/build.js"></script>
+<script src="/app/feed.js"></script>
+<script src="/app/icons.js"></script>
+<script src="/app/hiroba-app.js"></script>
+<script src="/app/owari.js" blocking="render" defer></script>
+<script src="/app/ui.js"></script>
+<style>
+  /* 研究会のカレンダー（2026-12-19）。月の表＋その月の日程。日を押すとその日だけ */
+  .nt-tsuki{ display:flex; align-items:center; justify-content:space-between; padding:12px max(12px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 4px max(12px, max(env(safe-area-inset-left), var(--ha-sl,0px))); }
+  .nt-tsuki h2{ margin:0; font-size:20px; }
+  .nt-tsuki button{ appearance:none; border:0; background:transparent; color:var(--ha-accent); min-width:48px; min-height:48px; display:grid; place-items:center; }
+  .nt-tsuki .nt-tsugi svg{ transform:rotate(180deg); }
+  .nt-hyo{ display:grid; grid-template-columns:repeat(7, 1fr); gap:2px; padding:0 max(8px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 8px max(8px, max(env(safe-area-inset-left), var(--ha-sl,0px))); }
+  .nt-yo{ text-align:center; font-size:15px; color:var(--ha-mute); padding:4px 0; }
+  .nt-hi{ appearance:none; border:0; background:transparent; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font:500 17px var(--ha-font); color:var(--ha-ink); border-radius:12px; font-variant-numeric:tabular-nums; }
+  .nt-hi[disabled]{ visibility:hidden; }
+  .nt-hi.nt-aru .nt-su{ width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:var(--ha-accent); color:#fff; font-weight:700; }
+  .nt-hi.nt-kyo .nt-su{ box-shadow:0 0 0 2px var(--ha-ink); border-radius:50%; width:34px; height:34px; display:grid; place-items:center; }
+  .nt-hi.nt-kyo.nt-aru .nt-su{ box-shadow:0 0 0 2px var(--ha-bg), 0 0 0 4px var(--ha-accent); }
+  .nt-hi[aria-pressed="true"]{ background:var(--ha-soft); outline:2px solid var(--ha-accent); }
+  .nt-ken{ font-size:15px; line-height:1; color:var(--ha-accent); font-weight:700; min-height:15px; }
+  .nt-list{ padding:4px max(20px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 24px max(20px, max(env(safe-area-inset-left), var(--ha-sl,0px))); border-top:1px solid var(--ha-rule); }
+  .nt-list h3{ font-size:17px; margin:16px 0 8px; color:var(--ha-mute); }
+  .nt-e{ padding:14px 0; border-bottom:1px solid var(--ha-rule); }
+  .nt-e:last-child{ border-bottom:0; }
+  .nt-e-hi{ font-size:15px; font-weight:700; color:var(--ha-accent); }
+  .nt-e-t{ font-size:18px; font-weight:700; line-height:1.5; margin:2px 0 10px; }
+  .nt-e-te{ display:flex; gap:8px; flex-wrap:wrap; }
+  .nt-e-te .ha-b{ display:flex; align-items:center; gap:6px; color:var(--ha-accent); text-decoration:none; }
+</style>
+</head>
+<body class="ha-shin">
+<header class="ha-bar"><button type="button" class="ha-bar-modoru" id="n-modoru"></button><h1 class="ha-bar-dai">研究会</h1></header>
+<main>
+  <div class="nt-tsuki">
+    <button type="button" id="nt-mae" aria-label="前の月"></button>
+    <h2 id="nt-midashi"></h2>
+    <button type="button" class="nt-tsugi" id="nt-tsugi" aria-label="次の月"></button>
+  </div>
+  <div class="nt-hyo" id="nt-hyo" role="grid" aria-label="研究会のカレンダー"></div>
+  <section class="nt-list" id="nt-list" aria-live="polite"></section>
+</main>
+<script src="/app/nittei.js"></script>
+</body>
+</html>

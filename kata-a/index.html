@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>特活ひろば</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/home.css">
+<script src="/app/build.js"></script>
+<script src="/app/feed.js"></script>
+<script src="/app/icons.js"></script>
+<script src="/app/hiroba-app.js"></script>
+<script src="/app/owari.js" blocking="render" defer></script>
+<script src="/app/ui.js"></script>
+</head>
+<body class="ha-shin">
+<!-- 2027-01-02 形「A」：先生が開く場面の順（お知らせ→困ったとき→放課後の準備→すきま時間）。見本 mock/katachi-A/
+     2026-12-19 作り直し：見本 mock/ui-mihon/mihon.html の「ホーム」（案1・説明の文は書かない） -->
+<header class="ha-bar"><a class="a-settei" id="h-settei" href="/app/settei.html" aria-label="設定"></a><h1 class="ha-bar-dai">特活ひろば</h1><a class="a-okuru" id="a-okuru" href="/site/okuru.html"></a></header>
+<main>
+  <p class="h-machi" id="h-machi" hidden></p>
+  <section class="h-sec" aria-labelledby="atarashii-h"><h2 id="atarashii-h">新しく届いたもの</h2><div id="atarashii-l"></div></section>
+  <section class="h-sec" aria-labelledby="koma-h"><h2 id="koma-h">困ったら</h2><a class="a-komattara" id="koma" href="/site/komari.html"></a></section>
+  <section class="h-sec" id="jiki" aria-labelledby="jiki-h"><h2 id="jiki-h">今月の準備</h2><p class="h-tema" id="jiki-tema"></p><nav class="h-katsudo" id="katsudo" aria-label="5つの活動"></nav><div class="h-rail" id="jiki-l"></div></section>
+  <section class="h-sec" aria-labelledby="kyo-h"><h2 id="kyo-h">今日の1つ</h2><a class="h-kyo" id="kyo" href="#"></a></section>
+</main>
+
+<div class="hj" id="hj" hidden role="dialog" aria-modal="true" aria-label="はじめに">
+  <div class="hj-ue"><button type="button" class="hj-tobasu" id="hj-tobasu">とばす</button></div>
+  <div class="hj-naka" id="hj-naka">
+    <div class="hj-e" id="hj-e"></div>
+    <p class="hj-bun" id="hj-bun"></p>
+  </div>
+  <div class="hj-shita">
+    <div class="hj-te" id="hj-te"></div>
+    <div class="hj-ten" id="hj-ten"></div>
+  </div>
+</div>
+<script src="/app/home.js"></script>
+</body>
+</html>

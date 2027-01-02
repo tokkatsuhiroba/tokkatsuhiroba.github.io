@@ -1,0 +1,227 @@
+/* 特活ひろば アプリだけの見た目
+   2027-01-01 決め直し：サイトと同じ見た目（クリーム色の地・墨の太い縁・ずらした影・見出しとボタンは丸ゴシック）。タブは案A（アイコン＋字）のまま。
+   見本は mock/ui-mihon/mihon.html。色・字の決まりはこの変数表1か所。
+   おばあちゃん先生でも使えるように：本文17px・小さい字でも15px・押す所48px以上 */
+:root{ --ha-bg:#FFFFFF; --ha-ink:#1C1C1A; --ha-mute:#63625C; --ha-rule:#E3E2DC; --ha-line:#1C1C1A; --ha-accent:#2A6B1F;
+       --ha-soft:#E9F4E0; --ha-men:#E9F4E0; --ha-ki:#FFF6DF; --ha-shu:#D2552A; --ha-obi:#CDE6B8; --ha-tab-h:72px; --ha-bar-h:60px;
+       --ha-waku:2px solid var(--ha-ink); --ha-kage:3px 3px 0 var(--ha-ink);
+       --ha-font:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",-apple-system,sans-serif;
+       --ha-maru:"Hiragino Maru Gothic ProN","Zen Maru Gothic","BIZ UDPGothic",sans-serif; }
+html.ha-app body{ padding-bottom: calc(var(--ha-tab-h) + max(env(safe-area-inset-bottom), var(--ha-sb,0px))) !important; }
+html.ha-app{ -webkit-text-size-adjust:100%; }
+/* 説明の節は初めの1回だけ（hiroba-app.js が2回目から付ける） */
+html.ha-igi-mita #igi{ display:none !important; }
+
+/* サイトのページをアプリで開いたとき：サイトの飾りを隠す（帯はアプリの .ha-bar が代わり） */
+html.ha-site #ue{ display:none !important; }
+html.ha-site nav.obi{ display:none !important; }
+html.ha-site nav.z5{ display:none !important; }   /* サイトの新しい帯。アプリの帯と二重になる（2027-01-02） */
+html.ha-site .bk-head{ top:calc(var(--ha-bar-h) + max(env(safe-area-inset-top), var(--ha-st,0px))) !important; }   /* 答申のページの操作の段は、アプリの帯のすぐ下で止める */
+html.ha-site footer.foot{ display:none !important; }
+html.ha-site a.skip{ display:none !important; }
+/* 2027-01-01 依頼「デザインは今のサイトの方がいい」→ サイトのページは、アプリの中でもサイトの見た目のまま。
+   （前の「すっきり白」への置きかえはやめた。アプリの帯・タブ・ホームのほうをサイトの色・縁・影・丸ゴシックにそろえる） */
+/* 送る画面：説明を短くした所（hiroba-app.js の OKURU_MIJIKAKU）。消した所は出さない */
+html.ha-site [data-ha-kakusu]{ display:none !important; }
+html.ha-site .ha-mijikai{ font-size:15px !important; color:var(--ha-mute) !important; margin:2px 0 8px !important; line-height:1.6 !important; }
+html.ha-site .okuru-kiwo.ha-mijikai{ font-size:17px !important; font-weight:700 !important; color:var(--ha-ink) !important;
+  background:var(--ha-soft) !important; border-radius:10px !important; padding:12px 14px !important; }
+
+/* サイトの「画面いっぱい」の窓（写真を大きく・塗る・メモ）は、アプリの帯とタブより上に出す。
+   下にあると［とじる］がタブに隠れて戻れない（2026-12-19 試し用 iPhone） */
+html.ha-app .zen, html.ha-app .nuru-ooki, html.ha-app .kanri-memo-mado{ z-index:9600 !important;
+  padding-top:max(env(safe-area-inset-top), var(--ha-st,0px)) !important; padding-bottom:max(env(safe-area-inset-bottom), var(--ha-sb,0px)) !important; box-sizing:border-box; }
+
+/* サイトに新しく増えた窓も、同じようにする（2027-01-02）
+   .bk-right 答申の原文の窓（［とじる］が帯に隠れた）／.gb-f 原文をことばで引く欄／.aiko 合いことばの札（どちらも下のタブに隠れた） */
+html.ha-app .bk-right{ z-index:9600 !important; }
+@media (max-width:1023px){ html.ha-app .bk-right.bk-open{ padding-top:max(env(safe-area-inset-top), var(--ha-st,0px)) !important; padding-bottom:max(env(safe-area-inset-bottom), var(--ha-sb,0px)) !important; box-sizing:border-box; } }
+html.ha-app .gb-f{ bottom:max(var(--kb,0px), calc(var(--ha-tab-h) + max(env(safe-area-inset-bottom), var(--ha-sb,0px)))) !important; }
+html.ha-app .aiko{ z-index:9400 !important; bottom:calc(var(--ha-tab-h) + max(env(safe-area-inset-bottom), var(--ha-sb,0px)) + 12px) !important; }
+
+/* 上の帯（左に戻る・まん中に題名・右に保存や日付）。iPhone の標準と同じく題名はまん中（2026-12-19 依頼） */
+.ha-bar{ view-transition-name:ha-bar; position:sticky; top:0; z-index:8500; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:4px; box-sizing:border-box;
+  min-height:calc(var(--ha-bar-h) + max(env(safe-area-inset-top), var(--ha-st,0px))); padding:max(env(safe-area-inset-top), var(--ha-st,0px)) 8px 0; background:var(--ha-obi);
+  border-bottom:var(--ha-waku); font-family:var(--ha-font); color:var(--ha-ink); }
+.ha-bar-dai{ grid-column:2; grid-row:1; min-width:0; max-width:56vw; margin:0; padding:0 4px; font-size:20px; font-weight:700; line-height:1.4; font-family:var(--ha-maru);
+  text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ha-bar-modoru{ grid-column:1; grid-row:1; justify-self:start; }
+.ha-bar-hozon, .ha-bar .h-hi{ grid-column:3; grid-row:1; justify-self:end; }
+.ha-bar button{ appearance:none; border:0; background:transparent; color:var(--ha-accent); min-height:48px; min-width:48px;
+  display:flex; align-items:center; gap:4px; padding:0 8px; font:700 17px/1 var(--ha-maru); }
+.ha-bar-hozon[aria-pressed="true"]{ background:var(--ha-soft); border-radius:10px; box-shadow:inset 0 -2px 0 var(--ha-accent); }
+
+/* 下のタブ（アイコン＋字。今いるタブは、丸い囲み・太字・下線でも分かる） */
+.ha-tab{ view-transition-name:ha-tab; position:fixed; left:0; right:0; bottom:0; z-index:9000; display:flex; gap:2px;
+  background:var(--ha-bg); border-top:var(--ha-waku);
+  padding:6px max(4px, max(env(safe-area-inset-right), var(--ha-sr,0px))) max(env(safe-area-inset-bottom), var(--ha-sb,0px)) max(4px, max(env(safe-area-inset-left), var(--ha-sl,0px))); }
+.ha-tab a{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:calc(var(--ha-tab-h) - 6px); font:700 15px/1.3 var(--ha-maru); color:var(--ha-mute); text-decoration:none; }
+.ha-tab-m{ width:48px; height:32px; display:grid; place-items:center; border-radius:16px; border:1px solid transparent; }
+.ha-tab a.ha-ima{ color:var(--ha-accent); font-weight:700; }
+.ha-tab a.ha-ima .ha-tab-m{ background:var(--ha-soft); border:2px solid var(--ha-ink); }
+.ha-tab a.ha-ima .ha-tab-ji{ box-shadow:0 2px 0 var(--ha-accent); }
+/* まん中の「送る」は大きな＋（押すと「実践を送る／相談する」を選ぶ。2026-12-19） */
+.ha-tab a.ha-tab-plus .ha-tab-m{ width:56px; height:38px; border-radius:19px; background:var(--ha-accent); color:#fff; border:2px solid var(--ha-ink); box-shadow:2px 2px 0 var(--ha-ink); }
+.ha-tab a.ha-tab-plus{ color:var(--ha-accent); }
+
+/* 一覧の1行（ホームとひろばで同じ。ui.js の gyo） */
+.ha-gyo{ display:flex; align-items:flex-start; gap:12px; padding:16px 0; min-height:72px; text-decoration:none; color:var(--ha-ink);
+  border-bottom:1px solid var(--ha-rule); font-family:var(--ha-font); }
+.ha-gyo:last-child{ border-bottom:0; }
+.ha-gyo-e{ flex:none; width:44px; height:44px; display:grid; place-items:center; border:2px solid var(--ha-ink);
+  border-radius:10px; background:var(--ha-soft); color:var(--ha-accent); }
+.ha-gyo-naka{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ha-gyo-shu{ font-size:15px; font-weight:600; color:var(--ha-accent); }
+.ha-gyo-t{ font-family:var(--ha-maru); font-size:17px; font-weight:700; line-height:1.5; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.ha-gyo-d{ font-size:15px; color:var(--ha-mute); line-height:1.6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ha-gyo-hi{ flex:none; font-size:15px; color:var(--ha-mute); padding-top:2px; font-variant-numeric:tabular-nums; }
+.ha-icon{ flex-shrink:0; }
+
+.ha-toast{ position:fixed; left:16px; right:16px; bottom:calc(var(--ha-tab-h) + max(env(safe-area-inset-bottom), var(--ha-sb,0px)) + 12px);
+  z-index:9500; background:var(--ha-ink); color:#fff; border-radius:12px; padding:14px 16px;
+  font:15px/1.6 -apple-system,"Hiragino Sans",sans-serif; opacity:0; transform:translateY(8px);
+  transition:opacity .2s, transform .2s; pointer-events:none; }
+.ha-toast--mie{ opacity:1; transform:none; }
+
+.ha-mado{ position:fixed; inset:0; z-index:9800; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; }
+.ha-mado-naka{ background:var(--ha-bg); width:100%; border-radius:18px 18px 0 0; border-top:var(--ha-waku); padding:22px 18px calc(18px + max(env(safe-area-inset-bottom), var(--ha-sb,0px)));
+  font-family:-apple-system,"Hiragino Sans",sans-serif; color:var(--ha-ink); }
+.ha-mado-h{ font-family:var(--ha-maru); font-weight:700; font-size:18px; margin:0 0 8px; }
+.ha-mado-b{ font-size:15px; line-height:1.7; margin:0 0 16px; color:var(--ha-mute); }
+.ha-mado-te{ display:flex; flex-direction:column; gap:10px; }
+
+.ha-b{ appearance:none; border:var(--ha-waku); background:var(--ha-bg); color:var(--ha-ink); border-radius:12px; box-shadow:var(--ha-kage);
+  min-height:48px; padding:10px 16px; font:700 16px/1.3 var(--ha-maru); }
+.ha-b:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ha-ink); }
+.ha-b--shu{ background:var(--ha-accent); border-color:var(--ha-accent); color:#fff; }
+.ha-camera{ margin:8px 0; width:100%; }
+
+.ha-tsuho{ float:right; appearance:none; border:0; background:transparent; color:var(--ha-mute);
+  font-size:22px; line-height:1; min-width:44px; min-height:44px; }
+article.komari-fuda, article.kotae-1, article.bfuda, [id^="goods-"]{ position:relative; }
+.ha-namae{ margin:6px 0 0; padding:8px 10px; background:var(--ha-ki); border-radius:8px; font-size:14px; line-height:1.6; }
+.ha-insatsu{ margin-left:8px; min-height:44px; padding:6px 14px; font-size:14px; }
+.ha-koe{ margin:4px 0 0; font-size:13px; color:var(--ha-mute); }
+
+/* ホームの右上の設定（2026-12-19 分け直し：設定はタブから外してここへ） */
+.ha-bar-settei{ grid-column:3; grid-row:1; justify-self:end; min-width:48px; min-height:48px; display:grid; place-items:center; color:var(--ha-ink); }
+/* 紙には、アプリの帯・タブ・［…］を出さない */
+@media print{ .ha-bar, .ha-tab, .ha-toast, .ha-tsuho, .ha-insatsu{ display:none !important; } html.ha-app body{ padding-bottom:0 !important; } }
+
+/* ── 形「A」（2027-01-02 依頼の決まり）：下のタブ3つ・右上の［送る］── */
+.ha-tab{max-width:none}
+.ha-tab .ha-tab-m{border:0!important;background:none!important;box-shadow:none!important;height:30px}
+.ha-tab .ha-tab-m svg{width:28px;height:28px;stroke-width:1.6}
+.ha-tab a.ha-ima{color:var(--ha-accent)!important}
+.ha-tab a.ha-ima svg{stroke-width:2.2}
+.ha-bar svg{stroke-width:1.6}
+.a-okuru{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border:var(--ha-waku);border-radius:999px;background:var(--ha-accent);color:#fff;font:700 16px/1 var(--ha-maru);text-decoration:none}
+.a-okuru svg{width:20px;height:20px;stroke-width:2}
+.a-settei{grid-column:1;grid-row:1;justify-self:start;min-width:48px;min-height:48px;display:grid;place-items:center;color:var(--ha-ink)}
+
+/* ── お悩み：1画面に1つだけ（一覧・1件・書く。hiroba-app.js の nayamiGamen）2027-01-02 ── */
+html.ha-nayami body [data-ha-yoso][data-ha-yoso], html.ha-nayami #kotae-f[hidden]{ display:none !important; }
+html.ha-nayami, html.ha-nayami body, html.ha-nayami .sec{ background:var(--ha-bg) !important; }
+html.ha-nayami .sec, html.ha-nayami .uchi{ padding:0 !important; margin:0 !important; max-width:none !important; border:0 !important; }
+.ha-n-l{ padding:4px max(20px, var(--ha-sr,0px)) 104px max(20px, var(--ha-sl,0px)); }
+.ha-n-l a{ display:flex; align-items:center; gap:12px; min-height:64px; padding:8px 0; border-bottom:1px solid var(--ha-rule); color:var(--ha-ink); text-decoration:none; }
+.ha-n-l b{ flex:1; min-width:0; font:700 18px/1.5 var(--ha-maru); }
+.ha-n-l i{ flex:none; font:700 15px/1 var(--ha-maru); color:var(--ha-mute); }
+.ha-n-l i.ha-n-ari{ color:var(--ha-accent); background:var(--ha-soft); border-radius:14px; padding:8px 11px; }
+.ha-n-b{ position:fixed; left:max(20px, var(--ha-sl,0px)); right:max(20px, var(--ha-sr,0px)); bottom:calc(var(--ha-tab-h) + max(env(safe-area-inset-bottom), var(--ha-sb,0px)) + 14px); z-index:8900;
+  box-sizing:border-box; height:60px; display:flex; align-items:center; justify-content:center; gap:10px; border:var(--ha-waku); border-radius:16px; box-shadow:var(--ha-kage);
+  background:var(--ha-accent); color:#fff; font:700 19px var(--ha-maru); text-decoration:none; }
+.ha-n-b svg{ width:24px; height:24px; }
+html.ha-n-kaku .ha-n-b, html:has(#kotae-f:not([hidden])) .ha-n-b{ display:none; }
+/* 1件：お悩みと答えを、ふきだしで */
+html.ha-n-ikken .komari-fuda:not([data-ha-yoso]){ display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:14px !important; border:0 !important; box-shadow:none !important; background:transparent !important;
+  padding:18px 20px 104px !important; margin:0 !important; max-width:none !important; }
+html.ha-n-ikken .komari-fuda > .cs-o, html.ha-n-ikken .komari-fuda > .cs-n, html.ha-n-ikken .kotae-kazu, html.ha-n-ikken .komari-kotaeru{ display:none !important; }
+html.ha-n-ikken .komari-hi{ font-size:15px !important; color:var(--ha-mute) !important; margin:0 !important; text-align:start !important; }
+html.ha-n-ikken .komari-dai{ font:700 22px/1.45 var(--ha-maru) !important; margin:0 !important; white-space:normal !important; }
+html.ha-n-ikken .komari-hon{ background:var(--ha-ki); border:var(--ha-waku); border-radius:18px; padding:14px 16px !important; margin:0 24px 0 0 !important; }
+html.ha-n-ikken .kotae-nami{ display:flex; flex-direction:column; gap:12px; border:0 !important; padding:0 !important; margin:0 !important; background:transparent !important; }
+html.ha-n-ikken .kotae-1{ background:var(--ha-soft) !important; border:0 !important; border-radius:18px !important; box-shadow:none !important; padding:14px 16px 10px !important; margin:0 0 0 24px !important; }
+html.ha-n-ikken .komari-hon p, html.ha-n-ikken .kotae-hon p{ font:17px/1.75 var(--ha-font) !important; margin:0 0 6px !important; max-width:none !important; }
+html.ha-n-ikken .kotae-ashi{ font-size:15px !important; color:var(--ha-mute) !important; margin:4px 0 0 !important; }
+html.ha-n-ikken .komari-te{ margin:0 !important; display:flex !important; justify-content:center; }
+html.ha-n-ikken .kotae-f{ margin:6px 0 0 !important; }
+/* 書く：大事な所だけ */
+html.ha-n-kaku #komari-f{ border:0 !important; box-shadow:none !important; background:transparent !important; border-radius:0 !important; padding:20px !important; margin:0 !important; max-width:none !important; }
+html.ha-n-kaku #komari-f .okuru-midashi{ font:700 22px/1.45 var(--ha-maru) !important; margin:0 0 10px !important; text-align:start !important; }
+html.ha-n-kaku #komari-f textarea{ min-height:150px; font-size:18px !important; line-height:1.7 !important; border:var(--ha-waku) !important; border-radius:14px !important; }
+html.ha-n-kaku #komari-nn{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:8px !important; }
+html.ha-n-kaku #komari-nn button{ min-height:48px !important; font-size:16px !important; }
+html.ha-n-kaku #komari-nn i{ display:none; }
+html.ha-n-kaku #komari-b{ width:100%; min-height:60px; font-size:19px !important; background:var(--ha-accent) !important; color:#fff !important; justify-content:center; }
+.ha-n-line{ min-height:48px; display:flex; align-items:center; justify-content:center; margin:6px 20px 24px; color:var(--ha-accent); font:700 17px var(--ha-maru); }
+
+/* ── 画面の切りかわり（2027-01-02）：帯とタブは動かさず、中身だけが横に進む。向きは hiroba-app.js の muki ── */
+@view-transition{ navigation:auto; }
+::view-transition-group(*){ animation-duration:.2s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+::view-transition-old(root), ::view-transition-new(root){ animation-duration:.2s; animation-timing-function:cubic-bezier(.2,.7,.2,1); mix-blend-mode:normal; }
+::view-transition-group(ha-bar), ::view-transition-group(ha-tab){ z-index:10; }
+@keyframes ha-deru-h{ to{ transform:translateX(-24%); opacity:.5; } }
+@keyframes ha-iru-m{ from{ transform:translateX(100%); } }
+@keyframes ha-deru-m{ to{ transform:translateX(100%); } }
+@keyframes ha-iru-h{ from{ transform:translateX(-24%); opacity:.5; } }
+html[data-ha-muki="susumu"]::view-transition-old(root){ animation-name:ha-deru-h; }
+html[data-ha-muki="susumu"]::view-transition-new(root){ animation-name:ha-iru-m; }
+html[data-ha-muki="tab"]::view-transition-old(root){ animation:none; opacity:0; }   /* タブは重ねずに入れかえる（字が二重に見えない） */
+html[data-ha-muki="tab"]::view-transition-new(root){ animation-duration:.12s; }
+html[data-ha-muki="modoru"]::view-transition-old(root){ animation-name:ha-deru-m; z-index:2; }
+html[data-ha-muki="modoru"]::view-transition-new(root){ animation-name:ha-iru-h; }
+@media (prefers-reduced-motion: reduce){ ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){ animation:none !important; } }
+
+/* ── 一覧から押した1つだけの画面（hiroba-app.js の hitotsuGamen）：地・題・字をアプリの一覧とそろえる ── */
+html.ha-hitotsu, html.ha-hitotsu body, html.ha-hitotsu [data-ha-oya]{ background:var(--ha-bg) !important; }
+html.ha-hitotsu [data-ha-oya]{ display:block !important; padding:0 !important; margin:0 !important; border:0 !important; box-shadow:none !important; max-width:none !important; min-height:0 !important; }
+html.ha-hitotsu body [data-ha-yoso][data-ha-yoso], html.ha-hitotsu .ha-h-naka > .cs-o{ display:none !important; }
+.ha-h{ padding:20px max(20px, var(--ha-sr,0px)) 4px max(20px, var(--ha-sl,0px)); }
+.ha-h-me{ display:flex; justify-content:space-between; gap:12px; margin:0 0 4px; font-size:15px; line-height:1.5; color:var(--ha-mute); }
+.ha-h-me b{ color:var(--ha-accent); font-weight:700; }
+.ha-h-dai{ margin:0; font:700 22px/1.45 var(--ha-maru); color:var(--ha-ink); letter-spacing:0; }
+html.ha-hitotsu .ha-h-naka{ display:block !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; background:transparent !important; margin:0 !important; max-width:none !important; min-height:0 !important;
+  padding:12px max(20px, var(--ha-sr,0px)) 32px max(20px, var(--ha-sl,0px)) !important; }
+html.ha-hitotsu .ha-h-naka > .bfuda-me, html.ha-hitotsu .ha-h-naka > .bfuda-h, html.ha-hitotsu .ha-h-naka .gt-na{ display:none !important; }
+html.ha-hitotsu .ha-h-naka p{ font-size:17px; line-height:1.75; }
+html.ha-hitotsu .ha-h-naka, html.ha-hitotsu [id]{ scroll-margin-top:100vh !important; }
+html.ha-hitotsu .ha-h-naka > .uchi{ padding:0 !important; margin:0 !important; max-width:none !important; }
+html.ha-hitotsu .ha-h-naka .gt-hidari, html.ha-hitotsu .ha-h-naka .gt-hon{ width:auto !important; max-width:none !important; padding:0 !important; margin:0 0 14px !important; border:0 !important; }
+html.ha-hitotsu .ha-h-naka .gt-mi, html.ha-hitotsu .ha-h-naka .gt-mi-b{ width:100% !important; height:auto !important; min-height:0 !important; aspect-ratio:auto !important; }
+html.ha-hitotsu .ha-h-naka .btn{ background:var(--ha-accent) !important; color:#fff !important; min-height:48px; }
+html.ha-hitotsu .ha-h-naka .sh-dl{ display:flex; flex-wrap:wrap; gap:10px; }
+html.ha-hitotsu .ha-h-naka .gt-mi img{ width:100% !important; height:auto !important; max-height:44vh; object-fit:contain !important; }
+.ha-h-de{ margin:0 0 16px; color:var(--ha-mute); }
+.ha-h-soto{ display:flex; align-items:center; justify-content:center; min-height:52px; margin-top:16px; text-decoration:none; }
+/* サイトの節の地（クリーム・水色・緑）も、アプリの中は白にそろえる（2027-01-02） */
+html.ha-site .sec{ background:var(--ha-bg) !important; }
+/* 研究会の一覧：字をそろえたら日付が題にくっついたので、日付の幅に収める（2027-01-02） */
+html.ha-site .hyo--ken .hizuke, html.ha-site .hyo--ken .hizuke *{ font-family:-apple-system,"Hiragino Sans",sans-serif !important; letter-spacing:-.03em !important; }
+html.ha-site .hyo--ken .hizuke b{ font-size:16px !important; }
+
+/* ── 答申のページ（2027-01-02）：図の中（.bk-zukai）はさわらず、まわりだけアプリの形にそろえる ── */
+html.ha-site body:has(.bk-wrap), html.ha-site .bk-head, html.ha-site .gb-ue{ background:var(--ha-bg) !important; }
+html.ha-site .bk-back{ display:none !important; }   /* 戻るは上の帯に1つ */
+html.ha-site .bk-midashi{ padding:10px max(20px, var(--ha-sr,0px)) 8px max(20px, var(--ha-sl,0px)) !important; gap:10px 8px !important; }
+html.ha-site .bk-head{ padding-inline:max(20px, var(--ha-sl,0px)) !important; }
+html.ha-site .bk-title, html.ha-site .kb-wrap > h1, html.ha-site .gb-ue h1{ font:700 21px/1.45 var(--ha-maru) !important; color:var(--ha-ink) !important; letter-spacing:0 !important; margin-inline:0 auto !important; }
+html.ha-site .gh input{ font-family:var(--ha-font) !important; border:var(--ha-waku) !important; border-radius:12px !important; font-size:17px !important; }
+html.ha-site .gh button{ background:var(--ha-accent) !important; color:#fff !important; border:var(--ha-waku) !important; border-radius:12px !important; font:700 17px var(--ha-maru) !important; }
+html.ha-site .bk-tabs{ border:0 !important; background:transparent !important; gap:6px !important; border-radius:0 !important; overflow:visible !important; }
+html.ha-site .bk-tab{ border:var(--ha-waku) !important; border-radius:12px !important; background:var(--ha-bg) !important; color:var(--ha-ink) !important; font-family:var(--ha-maru) !important; }   /* 字の大きさはさわらない（サイトは 0 にして短い字を ::after で出す） */
+html.ha-site .bk-tab[aria-selected="true"]{ background:var(--ha-accent) !important; color:#fff !important; text-decoration:underline; text-underline-offset:5px; }
+html.ha-site .bk-pdf{ border:var(--ha-waku) !important; border-radius:12px !important; box-shadow:var(--ha-kage); font-family:var(--ha-maru) !important; }
+html.ha-site .bk-hint b{ background:var(--ha-ki) !important; }
+html.ha-site .gb-kt{ background:var(--ha-soft) !important; color:var(--ha-accent) !important; border-color:var(--ha-accent) !important; font-family:var(--ha-maru) !important; }
+html.ha-site .gb-zu{ font-family:var(--ha-maru) !important; }
+html.ha-site #gb-c{ border:var(--ha-waku) !important; border-radius:12px !important; font-family:var(--ha-maru) !important; }
+html.ha-site .kb-wrap{ padding:12px max(20px, var(--ha-sr,0px)) 100px max(20px, var(--ha-sl,0px)) !important; max-width:none !important; }
+html.ha-site .kb-list{ display:block !important; margin:12px 0 !important; padding:0 !important; }
+html.ha-site .kb-list li{ display:flex !important; align-items:center; gap:12px; min-height:60px; border-bottom:1px solid var(--ha-rule); }
+html.ha-site .kb-ka{ flex:1; min-width:0; display:flex !important; align-items:center; min-height:56px; border:0 !important; box-shadow:none !important; background:transparent !important; padding:0 !important; }
+html.ha-site .kb-ka b{ font:700 18px/1.5 var(--ha-maru) !important; white-space:normal !important; }
+html.ha-site .kb-list .ha-insatsu{ flex:none; position:static !important; }
+html.ha-site .bk-midashi .bk-title{ flex:1 1 0 !important; min-width:0 !important; font-size:19px !important; white-space:normal !important; overflow-wrap:anywhere; }   /* 長い教科名は題の中で折る。［PDF］［印刷］は右に残す */
+html.ha-site .bk-midashi .gh{ flex:1 0 100% !important; }

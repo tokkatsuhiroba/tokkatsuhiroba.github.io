@@ -57,7 +57,7 @@ def main(site, out):
             continue
         items.append({'shu': 'news', 'id': os.path.basename(f)[:-3], 'date': d.get('date', ''),
                       'title': d.get('home') or d.get('title', ''), 'desc': d.get('source', ''),
-                      'url': 'news.html', 'tsuki': tsuki(d, {}, '')})
+                      'url': 'news.html#n-' + os.path.basename(f)[:-3], 'tsuki': tsuki(d, {}, '')})
 
     for f in files(src, 'jissen'):
         d, b = fm(f)
@@ -105,10 +105,11 @@ def main(site, out):
             na = re.search(r"\bja:'([^']*)'", blk)
             days = re.search(r"days:\[([^\]]*)\]", blk)
             url = re.search(r"\burl:'([^']*)'", blk)
+            shime = re.search(r"\bdeadline:'(\d{4}-\d\d-\d\d)'", blk)   # 申込みの締切（ホームに出す）
             if na and days:
                 ds = re.findall(r"'(\d{4}-\d\d-\d\d)'", days.group(1))
                 if ds:
-                    nittei.append({'title': na.group(1), 'day': ds[0], 'day2': ds[-1], 'url': url.group(1) if url else ''})
+                    nittei.append({'title': na.group(1), 'day': ds[0], 'day2': ds[-1], 'url': url.group(1) if url else '', **({'shime': shime.group(1)} if shime else {})})
     except OSError:
         pass
     for f in files(src, 'nittei'):

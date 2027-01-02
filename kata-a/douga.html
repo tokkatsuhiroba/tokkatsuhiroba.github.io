@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>動画｜特活ひろば</title>
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/home.css">
+<script src="/app/build.js"></script>
+<script src="/app/icons.js"></script>
+<script src="/app/hiroba-app.js"></script>
+<script src="/app/owari.js" blocking="render" defer></script>
+<script src="/app/ui.js"></script>
+<style>
+  /* 動画の画面（2026-12-20）。アプリの中で文科省の動画を見る。説明の文は書かない */
+  .ha-shin .dg{ padding:16px max(16px, max(env(safe-area-inset-right), var(--ha-sr,0px))) 24px max(16px, max(env(safe-area-inset-left), var(--ha-sl,0px))); }
+  .dg-waku{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; }
+  .dg-waku iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .dg-t{ font-size:19px; font-weight:700; line-height:1.5; margin:16px 0 4px; }
+  .dg-d{ font-size:15px; color:var(--ha-mute); margin:0 0 20px; }
+  .dg-soto{ width:100%; }
+</style>
+</head>
+<body class="ha-shin">
+<header class="ha-bar">
+  <button type="button" class="ha-bar-modoru" id="dg-modoru"><span id="dg-modoru-e"></span><span>戻る</span></button>
+  <h1 class="ha-bar-dai">動画</h1>
+</header>
+<main class="dg">
+  <div class="dg-waku" id="dg-waku"></div>
+  <p class="dg-t" id="dg-t"></p>
+  <p class="dg-d" id="dg-d"></p>
+  <a class="ha-b dg-soto" id="dg-soto" href="#">YouTube で開く</a>
+</main>
+<script src="/app/douga.js"></script>
+</body>
+</html>
